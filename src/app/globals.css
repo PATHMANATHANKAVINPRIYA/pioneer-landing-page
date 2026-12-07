@@ -56,11 +56,11 @@
 :root {
   --radius: 0.875rem;
 
-  --brand-blue: #0b2a4a;
-  --sky-blue: #31aee1;
-  --success-green: #22864a;
+  --brand-blue: #145ce5;
+  --sky-blue: #61c4f5;
+  --success-green: #20b77a;
   --neutral-white: #ffffff;
-  --neutral-light: #f1f6fa;
+  --neutral-light: #f3faff;
 
   --background: var(--neutral-light);
   --foreground: var(--brand-blue);
@@ -104,33 +104,33 @@
 }
 
 .dark {
-  --background: var(--brand-blue);
-  --foreground: var(--neutral-white);
-  --card: color-mix(in srgb, var(--brand-blue) 92%, var(--neutral-white));
-  --card-foreground: var(--neutral-white);
-  --popover: var(--card);
-  --popover-foreground: var(--neutral-white);
-  --primary: var(--sky-blue);
-  --primary-foreground: var(--brand-blue);
-  --secondary: color-mix(in srgb, var(--brand-blue) 72%, var(--sky-blue));
-  --secondary-foreground: var(--neutral-white);
-  --muted: color-mix(in srgb, var(--brand-blue) 92%, var(--neutral-white));
-  --muted-foreground: color-mix(in srgb, var(--brand-blue) 28%, var(--neutral-white));
+  --background: color-mix(in srgb, var(--sky-blue) 10%, var(--neutral-white));
+  --foreground: var(--brand-blue);
+  --card: var(--neutral-white);
+  --card-foreground: var(--brand-blue);
+  --popover: var(--neutral-white);
+  --popover-foreground: var(--brand-blue);
+  --primary: var(--brand-blue);
+  --primary-foreground: var(--neutral-white);
+  --secondary: color-mix(in srgb, var(--sky-blue) 18%, var(--neutral-white));
+  --secondary-foreground: var(--brand-blue);
+  --muted: color-mix(in srgb, var(--sky-blue) 14%, var(--neutral-white));
+  --muted-foreground: color-mix(in srgb, var(--brand-blue) 68%, var(--neutral-white));
   --accent: var(--sky-blue);
   --accent-foreground: var(--brand-blue);
-  --destructive: var(--sky-blue);
-  --border: color-mix(in srgb, var(--brand-blue) 82%, var(--neutral-white));
+  --destructive: var(--brand-blue);
+  --border: color-mix(in srgb, var(--sky-blue) 36%, var(--neutral-white));
   --input: var(--border);
-  --ring: var(--sky-blue);
+  --ring: var(--brand-blue);
   --success: var(--success-green);
   --success-foreground: var(--neutral-white);
 
-  --pioneer-ink: var(--neutral-white);
-  --pioneer-heading: var(--neutral-white);
-  --pioneer-text: color-mix(in srgb, var(--brand-blue) 12%, var(--neutral-white));
+  --pioneer-ink: var(--brand-blue);
+  --pioneer-heading: var(--brand-blue);
+  --pioneer-text: var(--brand-blue);
   --pioneer-muted: var(--muted-foreground);
   --pioneer-border: var(--border);
-  --pioneer-surface: var(--card);
+  --pioneer-surface: var(--neutral-white);
 }
 
 @layer base {
@@ -155,18 +155,34 @@
 }
 
 .pioneer-hero {
-  background-color: var(--pioneer-to);
-  color: var(--pioneer-foreground);
+  background-color: var(--brand-blue);
+  background-image:
+    linear-gradient(110deg, color-mix(in srgb, var(--brand-blue) 78%, transparent), color-mix(in srgb, var(--sky-blue) 46%, transparent)),
+    url("https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-qvQd604g8c6PBuWGgqOKxXCldz3Jyj.png");
+  background-position: center;
+  background-size: cover;
+  color: var(--neutral-white);
 }
 
 .pioneer-hero .text-pioneer-heading,
 .pioneer-hero .text-pioneer-text {
-  color: var(--pioneer-foreground);
+  color: var(--neutral-white);
+}
+
+.pioneer-contact-link {
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--brand-blue) 10%, transparent);
+}
+
+.pioneer-gradient-button {
+  background-image: linear-gradient(110deg, var(--brand-blue), var(--success-green));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--brand-blue) 20%, transparent);
+  color: var(--neutral-white);
 }
 
 main > section:not(.pioneer-hero) {
-  scroll-margin-top: 6rem;
+  scroll-margin-top: 7rem;
   border-bottom: 1px solid var(--pioneer-border);
+  background: var(--background);
 }
 
 @media (min-width: 64rem) {

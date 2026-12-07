@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pioneer International",
-  description: "Discovering Tomorrow",
+  title: "Pioneer International | Recognized Qualifications Worldwide",
+  description: "Pioneer International connects learners with recognized qualifications and global education opportunities."
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full bg-background antialiased`}
     >
-      <body className="flex min-h-full flex-col pt-16 lg:pt-20">
+      <body className="flex min-h-full flex-col pt-28 lg:pt-24">
         <ThemeProvider>
           <Header />
           {children}
