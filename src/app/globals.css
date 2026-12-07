@@ -176,8 +176,9 @@
   background-color: var(--brand-blue);
   background-image: linear-gradient(
     110deg,
-    var(--brand-blue),
-    color-mix(in srgb, var(--brand-blue) 78%, var(--sky-blue))
+    var(--brand-blue) 0%,
+    color-mix(in srgb, var(--brand-blue) 78%, var(--sky-blue)) 52%,
+    var(--brand-blue) 100%
   );
   box-shadow: 0 8px 20px color-mix(in srgb, var(--brand-blue) 20%, transparent);
   color: var(--neutral-white);
@@ -189,7 +190,7 @@ main > section:not(.pioneer-hero) {
   background: var(--background);
 }
 
-@media (min-width: 80rem) {
+@media (min-width: 64rem) {
   #primary-navigation li.group:hover > ul,
   #primary-navigation li.group:focus-within > ul {
     display: flex;

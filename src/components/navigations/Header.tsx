@@ -86,13 +86,13 @@ function getId(item: NavItem) {
 }
 
 const TOP_LIST =
-  "m-0 flex list-none flex-col gap-1 p-0 xl:flex-row xl:flex-nowrap xl:items-center xl:justify-center xl:gap-0";
+  "m-0 flex list-none flex-col gap-1 p-0 lg:flex-row lg:flex-nowrap lg:items-center lg:justify-center lg:gap-0";
 const DROPDOWN =
-  "m-0 flex list-none flex-col gap-1 border-l border-border pl-3 xl:absolute xl:left-0 xl:top-full xl:hidden xl:min-w-60 xl:rounded-xl xl:border xl:bg-popover xl:p-2 xl:text-popover-foreground xl:shadow-xl xl:ring-1 xl:ring-border/70";
+  "m-0 flex list-none flex-col gap-1 border-l border-border pl-3 lg:absolute lg:left-0 lg:top-full lg:hidden lg:min-w-60 lg:rounded-xl lg:border lg:bg-popover lg:p-2 lg:text-popover-foreground lg:shadow-xl lg:ring-1 lg:ring-border/70";
 
 function NavItems({ items, depth = 0 }: { items: Array<NavItem | string>; depth?: number }) {
   const isTop = depth === 0;
-  const position = depth === 1 ? "" : "xl:left-full xl:top-0";
+  const position = depth === 1 ? "" : "lg:left-full lg:top-0";
 
   return (
     <ul
@@ -105,13 +105,13 @@ function NavItems({ items, depth = 0 }: { items: Array<NavItem | string>; depth?
         const hasChildren = Boolean(item.children?.length);
 
         return (
-          <li key={id} className={hasChildren ? "group relative xl:shrink-0" : "relative xl:shrink-0"}>
+          <li key={id} className={hasChildren ? "group relative lg:shrink-0" : "relative lg:shrink-0"}>
             <a
               href={`#${id}`}
               className={
                 isTop
-                  ? "block rounded-lg px-3 py-2 text-sm font-normal text-foreground no-underline transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring xl:px-1 xl:whitespace-nowrap"
-                  : "block rounded-lg px-3 py-2 text-sm text-foreground no-underline transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring xl:px-2"
+                  ? "block rounded-lg px-3 py-2 text-sm font-normal text-foreground no-underline transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring lg:px-1 lg:whitespace-nowrap"
+                  : "block rounded-lg px-3 py-2 text-sm text-foreground no-underline transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring lg:px-2"
               }
             >
               {item.title}
@@ -225,7 +225,7 @@ export default function Header() {
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-1 px-3 py-2 sm:gap-2 sm:px-4 xl:flex-nowrap xl:gap-4">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-1 px-3 py-2 sm:gap-2 sm:px-4 lg:flex-nowrap lg:gap-4">
         <Link
           href="#home"
           className="order-1 max-w-24 text-xs font-semibold leading-tight tracking-wide text-pioneer-heading no-underline transition-colors hover:text-primary sm:max-w-none sm:text-base"
@@ -237,16 +237,16 @@ export default function Header() {
         <nav
           id="primary-navigation"
           aria-label="Primary navigation"
-          className={`${open ? "block" : "hidden"} order-3 max-h-[min(65vh,30rem)] w-full overflow-y-auto rounded-xl border border-border bg-popover p-2 text-popover-foreground shadow-xl xl:order-2 xl:block xl:max-h-none xl:w-auto xl:flex-1 xl:overflow-visible xl:rounded-none xl:border-0 xl:bg-transparent xl:p-0 xl:shadow-none`}
+          className={`${open ? "block" : "hidden"} order-3 max-h-[min(65vh,30rem)] w-full overflow-y-auto rounded-xl border border-border bg-popover p-2 text-popover-foreground shadow-xl lg:order-2 lg:block lg:max-h-none lg:w-auto lg:flex-1 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}
           onClick={() => setOpen(false)}
         >
           <NavItems items={NAV} />
         </nav>
 
-        <div className="order-2 flex shrink-0 items-center gap-1 xl:order-3 xl:gap-2">
+        <div className="order-2 flex shrink-0 items-center gap-1 lg:order-3 lg:gap-2">
           <a
             href="#admissions"
-            className="inline-flex min-h-9 items-center justify-center rounded-lg bg-primary px-2 text-xs font-semibold text-primary-foreground no-underline transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:px-3 sm:text-sm"
+            className="pioneer-gradient-button inline-flex min-h-9 items-center justify-center rounded-lg px-2 text-xs font-semibold no-underline transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:px-3 sm:text-sm"
             onClick={() => setOpen(false)}
           >
             Apply Now
@@ -258,7 +258,7 @@ export default function Header() {
             aria-expanded={open}
             aria-label={open ? "Close navigation" : "Open navigation"}
             onClick={() => setOpen((current) => !current)}
-            className="inline-flex size-9 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:hidden"
+            className="inline-flex size-9 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
           >
             {open ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
           </button>
