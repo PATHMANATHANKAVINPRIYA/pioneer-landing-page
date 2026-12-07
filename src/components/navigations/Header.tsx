@@ -28,7 +28,8 @@ const NAV: Array<NavItem | string> = [
     children: [
       { title: "About Pioneer International", id: "about-pioneer-international" },
       { title: "Mission & Values", id: "mission-and-values", href: "/mission-and-values" },
-      { title: "Rankings & Accreditations", id: "rankings-and-accreditations", href: "/rankings-and-accreditations" },
+      { title: "Our History & Heritage", id: "history-and-heritage", href: "/history-and-heritage" },
+  { title: "Rankings & Accreditations", id: "rankings-and-accreditations", href: "/rankings-and-accreditations" },
     ],
   },
   { title: "Programmes", id: "academics" },

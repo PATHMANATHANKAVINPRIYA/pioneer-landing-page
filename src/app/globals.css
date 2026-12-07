@@ -130,6 +130,7 @@
   --success-foreground: var(--neutral-ink);
   --green-text: var(--success-green);
 
+  --pioneer-brand: var(--sky-blue);
   --pioneer-ink: var(--neutral-white);
   --pioneer-heading: var(--neutral-white);
   --pioneer-text: color-mix(in srgb, var(--neutral-white) 84%, var(--neutral-ink));
