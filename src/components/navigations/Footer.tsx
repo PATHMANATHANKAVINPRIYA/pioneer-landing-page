@@ -18,7 +18,7 @@ const FOOTER_GROUPS = [
     links: [
       ["Practical learning", "practical-learning"],
       ["Industry connections", "industry-connections"],
-      ["Research & innovation", "research-and-innovation"],
+      ["Research & innovation", "/research-and-innovation"],
       ["Admissions", "admissions"],
     ],
   },
