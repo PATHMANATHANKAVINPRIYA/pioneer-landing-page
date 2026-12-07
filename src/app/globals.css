@@ -30,6 +30,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
 
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -37,11 +39,13 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
 
-  /* Green: minimal use */
-  --color-success: var(--success);
-  --color-success-foreground: var(--success-foreground);
-
-  /* Header tokens */
+  --color-pioneer-brand: var(--pioneer-brand);
+  --color-pioneer-ink: var(--pioneer-ink);
+  --color-pioneer-heading: var(--pioneer-heading);
+  --color-pioneer-text: var(--pioneer-text);
+  --color-pioneer-muted: var(--pioneer-muted);
+  --color-pioneer-border: var(--pioneer-border);
+  --color-pioneer-surface: var(--pioneer-surface);
   --color-pioneer-to: var(--pioneer-to);
   --color-pioneer-foreground: var(--pioneer-foreground);
   --color-pioneer-accent: var(--pioneer-accent);
@@ -50,87 +54,130 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.875rem;
 
-  /* Blue + sky blue */
-  --background: #f8fbff;
-  --foreground: #0b1f3a;
-  --card: #ffffff;
-  --card-foreground: #0b1f3a;
-  --popover: #ffffff;
-  --popover-foreground: #0b1f3a;
-  --primary: #1d4ed8;
-  --primary-foreground: #ffffff;
-  --secondary: #e0f2fe;
-  --secondary-foreground: #0c4a6e;
-  --muted: #eef5fc;
-  --muted-foreground: #4b6584;
-  --accent: #bae6fd;
-  --accent-foreground: #0c4a6e;
-  --destructive: #dc2626;
-  --border: #d4e4f5;
-  --input: #d4e4f5;
-  --ring: #38bdf8;
+  --brand-blue: #0b2a4a;
+  --sky-blue: #31aee1;
+  --success-green: #22864a;
+  --neutral-white: #ffffff;
+  --neutral-light: #f1f6fa;
 
-  /* Green: only success states and one chart color */
-  --success: #16a34a;
-  --success-foreground: #ffffff;
+  --background: var(--neutral-light);
+  --foreground: var(--brand-blue);
+  --card: var(--neutral-white);
+  --card-foreground: var(--brand-blue);
+  --popover: var(--neutral-white);
+  --popover-foreground: var(--brand-blue);
+  --primary: var(--brand-blue);
+  --primary-foreground: var(--neutral-white);
+  --secondary: var(--sky-blue);
+  --secondary-foreground: var(--brand-blue);
+  --muted: var(--neutral-light);
+  --muted-foreground: color-mix(in srgb, var(--brand-blue) 68%, var(--neutral-white));
+  --accent: var(--sky-blue);
+  --accent-foreground: var(--brand-blue);
+  --destructive: var(--brand-blue);
+  --border: color-mix(in srgb, var(--brand-blue) 12%, var(--neutral-white));
+  --input: var(--border);
+  --ring: var(--sky-blue);
+  --success: var(--success-green);
+  --success-foreground: var(--neutral-white);
 
-  --chart-1: #1d4ed8;
-  --chart-2: #0ea5e9;
-  --chart-3: #38bdf8;
-  --chart-4: #16a34a;
-  --chart-5: #1e3a8a;
+  --chart-1: var(--brand-blue);
+  --chart-2: var(--sky-blue);
+  --chart-3: var(--sky-blue);
+  --chart-4: var(--success-green);
+  --chart-5: var(--brand-blue);
 
-  /* Header */
-  --pioneer-to: #1d4ed8;
-  --pioneer-foreground: #ffffff;
-  --pioneer-accent: #1e40af;
-  --pioneer-ring: #7dd3fc;
-  --pioneer-glow: #bae6fd;
+  --pioneer-brand: var(--brand-blue);
+  --pioneer-ink: var(--brand-blue);
+  --pioneer-heading: var(--brand-blue);
+  --pioneer-text: color-mix(in srgb, var(--brand-blue) 88%, var(--neutral-white));
+  --pioneer-muted: var(--muted-foreground);
+  --pioneer-border: var(--border);
+  --pioneer-surface: var(--neutral-white);
+  --pioneer-to: var(--brand-blue);
+  --pioneer-foreground: var(--neutral-white);
+  --pioneer-accent: var(--sky-blue);
+  --pioneer-ring: var(--sky-blue);
+  --pioneer-glow: var(--sky-blue);
 }
 
 .dark {
-  --background: #07142b;
-  --foreground: #e6f1ff;
-  --card: #0d2040;
-  --card-foreground: #e6f1ff;
-  --popover: #0d2040;
-  --popover-foreground: #e6f1ff;
-  --primary: #38bdf8;
-  --primary-foreground: #06223a;
-  --secondary: #12305c;
-  --secondary-foreground: #e0f2fe;
-  --muted: #0f2547;
-  --muted-foreground: #9bb4d3;
-  --accent: #123a66;
-  --accent-foreground: #e0f2fe;
-  --destructive: #f87171;
-  --border: #1c3a66;
-  --input: #1c3a66;
-  --ring: #38bdf8;
+  --background: var(--brand-blue);
+  --foreground: var(--neutral-white);
+  --card: color-mix(in srgb, var(--brand-blue) 92%, var(--neutral-white));
+  --card-foreground: var(--neutral-white);
+  --popover: var(--card);
+  --popover-foreground: var(--neutral-white);
+  --primary: var(--sky-blue);
+  --primary-foreground: var(--brand-blue);
+  --secondary: color-mix(in srgb, var(--brand-blue) 72%, var(--sky-blue));
+  --secondary-foreground: var(--neutral-white);
+  --muted: color-mix(in srgb, var(--brand-blue) 92%, var(--neutral-white));
+  --muted-foreground: color-mix(in srgb, var(--brand-blue) 28%, var(--neutral-white));
+  --accent: var(--sky-blue);
+  --accent-foreground: var(--brand-blue);
+  --destructive: var(--sky-blue);
+  --border: color-mix(in srgb, var(--brand-blue) 82%, var(--neutral-white));
+  --input: var(--border);
+  --ring: var(--sky-blue);
+  --success: var(--success-green);
+  --success-foreground: var(--neutral-white);
 
-  --success: #4ade80;
-  --success-foreground: #052e16;
-
-  --chart-1: #60a5fa;
-  --chart-2: #38bdf8;
-  --chart-3: #7dd3fc;
-  --chart-4: #4ade80;
-  --chart-5: #3b82f6;
-
-  --pioneer-to: #0b1f4a;
-  --pioneer-foreground: #ffffff;
-  --pioneer-accent: #12306b;
-  --pioneer-ring: #38bdf8;
-  --pioneer-glow: #7dd3fc;
+  --pioneer-ink: var(--neutral-white);
+  --pioneer-heading: var(--neutral-white);
+  --pioneer-text: color-mix(in srgb, var(--brand-blue) 12%, var(--neutral-white));
+  --pioneer-muted: var(--muted-foreground);
+  --pioneer-border: var(--border);
+  --pioneer-surface: var(--card);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.2;
+  }
+}
+
+.pioneer-hero {
+  background-color: var(--pioneer-to);
+  color: var(--pioneer-foreground);
+}
+
+.pioneer-hero .text-pioneer-heading,
+.pioneer-hero .text-pioneer-text {
+  color: var(--pioneer-foreground);
+}
+
+main > section:not(.pioneer-hero) {
+  scroll-margin-top: 6rem;
+  border-bottom: 1px solid var(--pioneer-border);
+}
+
+@media (min-width: 64rem) {
+  #primary-navigation li.group:hover > ul,
+  #primary-navigation li.group:focus-within > ul {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

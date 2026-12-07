@@ -1,42 +1,68 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
+
+const THEME_CHANGE_EVENT = "pioneer-theme-change";
 
 const ThemeContext = createContext<{
   theme: Theme;
   toggle: () => void;
 }>({ theme: "light", toggle: () => {} });
 
+function getStoredTheme(): Theme | null {
+  if (typeof window === "undefined") return null;
+  const stored = window.localStorage.getItem("theme");
+  return stored === "dark" || stored === "light" ? stored : null;
+}
+
+function getThemeSnapshot(): Theme {
+  const stored = getStoredTheme();
+  if (stored) return stored;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function subscribeToTheme(onStoreChange: () => void) {
+  const syncTheme = () => {
+    const theme = getThemeSnapshot();
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    onStoreChange();
+  };
+  const handleSystemThemeChange = () => {
+    if (!getStoredTheme()) syncTheme();
+  };
+  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+  window.addEventListener("storage", syncTheme);
+  window.addEventListener(THEME_CHANGE_EVENT, syncTheme);
+  mediaQuery.addEventListener("change", handleSystemThemeChange);
+  document.documentElement.classList.toggle("dark", getThemeSnapshot() === "dark");
+
+  return () => {
+    window.removeEventListener("storage", syncTheme);
+    window.removeEventListener(THEME_CHANGE_EVENT, syncTheme);
+    mediaQuery.removeEventListener("change", handleSystemThemeChange);
+  };
+}
+
+function getServerThemeSnapshot(): Theme {
+  return "light";
+}
+
 export function useTheme() {
   return useContext(ThemeContext);
 }
 
 export default function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("light");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    const stored = localStorage.getItem("theme") as Theme | null;
-    if (stored === "dark" || stored === "light") {
-      setTheme(stored);
-      document.documentElement.classList.toggle("dark", stored === "dark");
-    } else {
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      setTheme(prefersDark ? "dark" : "light");
-      document.documentElement.classList.toggle("dark", prefersDark);
-    }
-  }, []);
+  const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerThemeSnapshot);
 
   const toggle = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    localStorage.setItem("theme", next);
+    const next = getThemeSnapshot() === "dark" ? "light" : "dark";
+    window.localStorage.setItem("theme", next);
     document.documentElement.classList.toggle("dark", next === "dark");
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   };
 
-  // avoid flash: still render children; class is toggled in effect
   return <ThemeContext.Provider value={{ theme, toggle }}>{children}</ThemeContext.Provider>;
 }
