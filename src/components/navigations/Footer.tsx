@@ -34,7 +34,7 @@ export default function Footer() {
   const year = 2026;
 
   return (
-    <footer className="mt-auto border-t border-pioneer-border bg-[var(--neutral-light)] text-pioneer-heading">
+    <footer className="mt-auto border-t border-pioneer-border bg-background text-pioneer-heading">
       <div className="mx-auto max-w-275 px-4 py-10 sm:py-12">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           <div className="flex flex-col items-start gap-3">

@@ -56,43 +56,45 @@
 :root {
   --radius: 0.875rem;
 
-  --brand-blue: #145ce5;
-  --sky-blue: #61c4f5;
-  --success-green: #20b77a;
+  --brand-blue: #123b5d;
+  --sky-blue: #41b6e6;
   --neutral-white: #ffffff;
-  --neutral-light: #f3faff;
+  --neutral-light: #f4f6f8;
+  --neutral-ink: #111827;
+  --success-green: var(--sky-blue);
 
-  --background: var(--neutral-light);
-  --foreground: var(--brand-blue);
+  color-scheme: light;
+  --background: var(--neutral-white);
+  --foreground: var(--neutral-ink);
   --card: var(--neutral-white);
-  --card-foreground: var(--brand-blue);
+  --card-foreground: var(--neutral-ink);
   --popover: var(--neutral-white);
-  --popover-foreground: var(--brand-blue);
+  --popover-foreground: var(--neutral-ink);
   --primary: var(--brand-blue);
   --primary-foreground: var(--neutral-white);
-  --secondary: var(--sky-blue);
+  --secondary: color-mix(in srgb, var(--sky-blue) 14%, var(--neutral-white));
   --secondary-foreground: var(--brand-blue);
   --muted: var(--neutral-light);
-  --muted-foreground: color-mix(in srgb, var(--brand-blue) 68%, var(--neutral-white));
+  --muted-foreground: color-mix(in srgb, var(--neutral-ink) 62%, var(--neutral-white));
   --accent: var(--sky-blue);
   --accent-foreground: var(--brand-blue);
   --destructive: var(--brand-blue);
-  --border: color-mix(in srgb, var(--brand-blue) 12%, var(--neutral-white));
+  --border: color-mix(in srgb, var(--neutral-ink) 13%, var(--neutral-white));
   --input: var(--border);
   --ring: var(--sky-blue);
   --success: var(--success-green);
-  --success-foreground: var(--neutral-white);
+  --success-foreground: var(--brand-blue);
 
   --chart-1: var(--brand-blue);
   --chart-2: var(--sky-blue);
-  --chart-3: var(--sky-blue);
+  --chart-3: var(--neutral-ink);
   --chart-4: var(--success-green);
-  --chart-5: var(--brand-blue);
+  --chart-5: var(--neutral-light);
 
   --pioneer-brand: var(--brand-blue);
-  --pioneer-ink: var(--brand-blue);
+  --pioneer-ink: var(--neutral-ink);
   --pioneer-heading: var(--brand-blue);
-  --pioneer-text: color-mix(in srgb, var(--brand-blue) 88%, var(--neutral-white));
+  --pioneer-text: var(--neutral-ink);
   --pioneer-muted: var(--muted-foreground);
   --pioneer-border: var(--border);
   --pioneer-surface: var(--neutral-white);
@@ -104,33 +106,34 @@
 }
 
 .dark {
-  --background: color-mix(in srgb, var(--sky-blue) 10%, var(--neutral-white));
-  --foreground: var(--brand-blue);
-  --card: var(--neutral-white);
-  --card-foreground: var(--brand-blue);
-  --popover: var(--neutral-white);
-  --popover-foreground: var(--brand-blue);
-  --primary: var(--brand-blue);
-  --primary-foreground: var(--neutral-white);
-  --secondary: color-mix(in srgb, var(--sky-blue) 18%, var(--neutral-white));
-  --secondary-foreground: var(--brand-blue);
-  --muted: color-mix(in srgb, var(--sky-blue) 14%, var(--neutral-white));
-  --muted-foreground: color-mix(in srgb, var(--brand-blue) 68%, var(--neutral-white));
+  color-scheme: dark;
+  --background: var(--neutral-ink);
+  --foreground: var(--neutral-white);
+  --card: color-mix(in srgb, var(--brand-blue) 38%, var(--neutral-ink));
+  --card-foreground: var(--neutral-white);
+  --popover: color-mix(in srgb, var(--brand-blue) 38%, var(--neutral-ink));
+  --popover-foreground: var(--neutral-white);
+  --primary: var(--sky-blue);
+  --primary-foreground: var(--brand-blue);
+  --secondary: color-mix(in srgb, var(--brand-blue) 46%, var(--neutral-ink));
+  --secondary-foreground: var(--neutral-white);
+  --muted: color-mix(in srgb, var(--brand-blue) 35%, var(--neutral-ink));
+  --muted-foreground: color-mix(in srgb, var(--neutral-white) 70%, var(--neutral-ink));
   --accent: var(--sky-blue);
   --accent-foreground: var(--brand-blue);
-  --destructive: var(--brand-blue);
-  --border: color-mix(in srgb, var(--sky-blue) 36%, var(--neutral-white));
+  --destructive: var(--sky-blue);
+  --border: color-mix(in srgb, var(--neutral-white) 16%, var(--neutral-ink));
   --input: var(--border);
-  --ring: var(--brand-blue);
+  --ring: var(--sky-blue);
   --success: var(--success-green);
-  --success-foreground: var(--neutral-white);
+  --success-foreground: var(--brand-blue);
 
-  --pioneer-ink: var(--brand-blue);
-  --pioneer-heading: var(--brand-blue);
-  --pioneer-text: var(--brand-blue);
+  --pioneer-ink: var(--neutral-white);
+  --pioneer-heading: var(--neutral-white);
+  --pioneer-text: color-mix(in srgb, var(--neutral-white) 84%, var(--neutral-ink));
   --pioneer-muted: var(--muted-foreground);
   --pioneer-border: var(--border);
-  --pioneer-surface: var(--neutral-white);
+  --pioneer-surface: var(--card);
 }
 
 @layer base {
@@ -169,12 +172,13 @@
   color: var(--neutral-white);
 }
 
-.pioneer-contact-link {
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--brand-blue) 10%, transparent);
-}
-
 .pioneer-gradient-button {
-  background-image: linear-gradient(110deg, var(--brand-blue), var(--success-green));
+  background-color: var(--brand-blue);
+  background-image: linear-gradient(
+    110deg,
+    var(--brand-blue),
+    color-mix(in srgb, var(--brand-blue) 78%, var(--sky-blue))
+  );
   box-shadow: 0 8px 20px color-mix(in srgb, var(--brand-blue) 20%, transparent);
   color: var(--neutral-white);
 }
@@ -185,7 +189,7 @@ main > section:not(.pioneer-hero) {
   background: var(--background);
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 80rem) {
   #primary-navigation li.group:hover > ul,
   #primary-navigation li.group:focus-within > ul {
     display: flex;

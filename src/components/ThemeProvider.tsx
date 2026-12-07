@@ -2,42 +2,75 @@
 
 import { createContext, useContext, useSyncExternalStore } from "react";
 
-type Theme = "light" | "dark";
+export type ThemePreference = "light" | "dark" | "system";
+type Theme = Exclude<ThemePreference, "system">;
 
 const THEME_CHANGE_EVENT = "pioneer-theme-change";
 
 const ThemeContext = createContext<{
   theme: Theme;
-  toggle: () => void;
-}>({ theme: "light", toggle: () => {} });
+  preference: ThemePreference;
+  setTheme: (preference: ThemePreference) => void;
+}>({
+  theme: "light",
+  preference: "system",
+  setTheme: () => {},
+});
 
-function getStoredTheme(): Theme | null {
-  if (typeof window === "undefined") return null;
-  const stored = window.localStorage.getItem("theme");
-  return stored === "dark" || stored === "light" ? stored : null;
+function getStoredPreference(): ThemePreference {
+  if (typeof window === "undefined") return "system";
+
+  try {
+    const stored = window.localStorage.getItem("theme");
+    if (stored === "light" || stored === "dark" || stored === "system") return stored;
+  } catch {
+    return "system";
+  }
+
+  return "system";
+}
+
+function getPreferenceSnapshot(): ThemePreference {
+  return getStoredPreference();
+}
+
+function getSystemTheme(): Theme {
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
 function getThemeSnapshot(): Theme {
-  const stored = getStoredTheme();
-  if (stored) return stored;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const preference = getStoredPreference();
+  return preference === "system" ? getSystemTheme() : preference;
+}
+
+function applyTheme(theme: Theme) {
+  document.documentElement.classList.toggle("dark", theme === "dark");
+}
+
+function subscribeToPreference(onStoreChange: () => void) {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener(THEME_CHANGE_EVENT, onStoreChange);
+
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener(THEME_CHANGE_EVENT, onStoreChange);
+  };
 }
 
 function subscribeToTheme(onStoreChange: () => void) {
   const syncTheme = () => {
-    const theme = getThemeSnapshot();
-    document.documentElement.classList.toggle("dark", theme === "dark");
+    applyTheme(getThemeSnapshot());
     onStoreChange();
   };
   const handleSystemThemeChange = () => {
-    if (!getStoredTheme()) syncTheme();
+    if (getStoredPreference() === "system") syncTheme();
   };
   const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
   window.addEventListener("storage", syncTheme);
   window.addEventListener(THEME_CHANGE_EVENT, syncTheme);
   mediaQuery.addEventListener("change", handleSystemThemeChange);
-  document.documentElement.classList.toggle("dark", getThemeSnapshot() === "dark");
+  syncTheme();
 
   return () => {
     window.removeEventListener("storage", syncTheme);
@@ -50,19 +83,35 @@ function getServerThemeSnapshot(): Theme {
   return "light";
 }
 
+function getServerPreferenceSnapshot(): ThemePreference {
+  return "system";
+}
+
 export function useTheme() {
   return useContext(ThemeContext);
 }
 
 export default function ThemeProvider({ children }: { children: React.ReactNode }) {
   const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerThemeSnapshot);
+  const preference = useSyncExternalStore(
+    subscribeToPreference,
+    getPreferenceSnapshot,
+    getServerPreferenceSnapshot,
+  );
 
-  const toggle = () => {
-    const next = getThemeSnapshot() === "dark" ? "light" : "dark";
-    window.localStorage.setItem("theme", next);
-    document.documentElement.classList.toggle("dark", next === "dark");
+  function setTheme(nextPreference: ThemePreference) {
+    try {
+      window.localStorage.setItem("theme", nextPreference);
+    } catch {
+      // Keep theme selection functional when browser storage is unavailable.
+    }
+    applyTheme(nextPreference === "system" ? getSystemTheme() : nextPreference);
     window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
-  };
+  }
 
-  return <ThemeContext.Provider value={{ theme, toggle }}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={{ theme, preference, setTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
 }

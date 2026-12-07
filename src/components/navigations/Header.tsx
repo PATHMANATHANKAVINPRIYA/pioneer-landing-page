@@ -1,9 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { Mail, Menu, Moon, Phone, Sun, X } from "lucide-react";
-import { useTheme } from "@/components/ThemeProvider";
+import { useEffect, useRef, useState } from "react";
+import {
+  ChevronDown,
+  Mail,
+  Menu,
+  Monitor,
+  Moon,
+  Phone,
+  Sun,
+  X,
+} from "lucide-react";
+import { useTheme, type ThemePreference } from "@/components/ThemeProvider";
 
 type NavItem = {
   title: string;
@@ -54,6 +63,12 @@ const NAV: Array<NavItem | string> = [
   { title: "Stay Connected" },
 ];
 
+const THEME_OPTIONS = [
+  { value: "light", label: "Light Mode", Icon: Sun },
+  { value: "dark", label: "Dark Mode", Icon: Moon },
+  { value: "system", label: "System Default", Icon: Monitor },
+] as const;
+
 function slug(s: string) {
   return s
     .toLowerCase()
@@ -71,13 +86,13 @@ function getId(item: NavItem) {
 }
 
 const TOP_LIST =
-  "m-0 flex list-none flex-col gap-1 p-0 lg:flex-row lg:flex-nowrap lg:items-center lg:justify-center lg:gap-0";
+  "m-0 flex list-none flex-col gap-1 p-0 xl:flex-row xl:flex-nowrap xl:items-center xl:justify-center xl:gap-0";
 const DROPDOWN =
-  "m-0 flex list-none flex-col gap-1 border-l border-border pl-3 lg:absolute lg:left-0 lg:top-full lg:hidden lg:min-w-60 lg:rounded-xl lg:border lg:bg-popover lg:p-2 lg:text-popover-foreground lg:shadow-xl lg:ring-1 lg:ring-border/70";
+  "m-0 flex list-none flex-col gap-1 border-l border-border pl-3 xl:absolute xl:left-0 xl:top-full xl:hidden xl:min-w-60 xl:rounded-xl xl:border xl:bg-popover xl:p-2 xl:text-popover-foreground xl:shadow-xl xl:ring-1 xl:ring-border/70";
 
 function NavItems({ items, depth = 0 }: { items: Array<NavItem | string>; depth?: number }) {
   const isTop = depth === 0;
-  const position = depth === 1 ? "" : "lg:left-full lg:top-0";
+  const position = depth === 1 ? "" : "xl:left-full xl:top-0";
 
   return (
     <ul
@@ -90,13 +105,13 @@ function NavItems({ items, depth = 0 }: { items: Array<NavItem | string>; depth?
         const hasChildren = Boolean(item.children?.length);
 
         return (
-          <li key={id} className={hasChildren ? "group relative lg:shrink-0" : "relative lg:shrink-0"}>
+          <li key={id} className={hasChildren ? "group relative xl:shrink-0" : "relative xl:shrink-0"}>
             <a
               href={`#${id}`}
               className={
                 isTop
-                  ? "block rounded-lg px-3 py-2 text-sm font-medium text-foreground no-underline transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring lg:px-1 lg:whitespace-nowrap"
-                  : "block rounded-lg px-3 py-2 text-sm text-foreground no-underline transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring lg:px-2"
+                  ? "block rounded-lg px-3 py-2 text-sm font-normal text-foreground no-underline transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring xl:px-1 xl:whitespace-nowrap"
+                  : "block rounded-lg px-3 py-2 text-sm text-foreground no-underline transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring xl:px-2"
               }
             >
               {item.title}
@@ -112,31 +127,108 @@ function NavItems({ items, depth = 0 }: { items: Array<NavItem | string>; depth?
 }
 
 const utilityLink =
-  "pioneer-contact-link inline-flex min-h-6 items-center justify-center gap-1.5 rounded-full border border-pioneer-border bg-background px-2 py-0 text-[11px] font-semibold leading-4 text-pioneer-heading no-underline transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring sm:text-xs";
+  "inline-flex min-h-7 items-center justify-center gap-1.5 rounded-md px-1 text-[11px] font-medium leading-4 text-muted-foreground no-underline transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
+function ThemeMenu() {
+  const { preference, setTheme } = useTheme();
+  const menuRef = useRef<HTMLDetailsElement>(null);
+  const selectedOption = THEME_OPTIONS.find((option) => option.value === preference) ?? THEME_OPTIONS[2];
+  const CurrentIcon = selectedOption.Icon;
+
+  useEffect(() => {
+    function closeWhenOutside(event: MouseEvent) {
+      if (event.target instanceof Node && !menuRef.current?.contains(event.target)) {
+        if (menuRef.current) menuRef.current.open = false;
+      }
+    }
+
+    document.addEventListener("mousedown", closeWhenOutside);
+    return () => document.removeEventListener("mousedown", closeWhenOutside);
+  }, []);
+
+  function handleKeyDown(event: React.KeyboardEvent<HTMLDetailsElement>) {
+    if (event.key === "Escape" && menuRef.current?.open) {
+      menuRef.current.open = false;
+      menuRef.current.querySelector("summary")?.focus();
+    }
+  }
+
+  function chooseTheme(value: ThemePreference) {
+    setTheme(value);
+    if (menuRef.current) menuRef.current.open = false;
+  }
+
+  return (
+    <details ref={menuRef} className="group relative" onKeyDown={handleKeyDown}>
+      <summary
+        aria-label={`Theme preference: ${selectedOption.label}. Choose theme`}
+        className="flex size-9 cursor-pointer list-none items-center justify-center gap-1 rounded-lg text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden sm:w-auto sm:px-2"
+      >
+        <CurrentIcon aria-hidden="true" className="size-4 shrink-0 text-primary" />
+        <span className="hidden text-xs font-medium sm:inline">Theme</span>
+        <ChevronDown aria-hidden="true" className="hidden size-3.5 sm:block" />
+      </summary>
+      <div
+        aria-label="Theme preference"
+        className="absolute right-0 top-full z-50 mt-2 hidden w-48 flex-col gap-1 rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-xl group-open:flex"
+      >
+        {THEME_OPTIONS.map(({ value, label, Icon }) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={preference === value}
+            onClick={() => chooseTheme(value)}
+            className={`flex min-h-10 items-center gap-3 rounded-lg px-3 text-left text-sm transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${preference === value ? "bg-muted font-medium text-primary" : "text-foreground"}`}
+          >
+            <Icon aria-hidden="true" className="size-4 shrink-0" />
+            {label}
+          </button>
+        ))}
+      </div>
+    </details>
+  );
+}
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const { theme, toggle } = useTheme();
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-pioneer-border bg-background/95 text-foreground shadow-[0_6px_24px_color-mix(in_srgb,var(--brand-blue)_9%,transparent)] backdrop-blur">
-      <div className="border-b border-pioneer-border/70 bg-muted/70">
-        <div className="mx-auto flex max-w-275 flex-col items-center justify-center gap-1 px-3 py-1.5 sm:flex-row sm:justify-end sm:gap-3">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 text-foreground shadow-sm backdrop-blur">
+      <div className="border-b border-border bg-muted/70">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-end gap-x-2 px-3 py-1 sm:gap-x-3 sm:px-4">
           <a className={utilityLink} href="tel:+94777784784">
-            <Phone aria-hidden="true" className="size-3.5" />
+            <Phone aria-hidden="true" className="size-3.5 shrink-0 text-primary" />
             <span>Hotline +94 777 784 784</span>
           </a>
-          <a className={utilityLink} href="mailto:info@pioneereducations.com">
-            <Mail aria-hidden="true" className="size-3.5" />
-            <span>Email | info@pioneereducations.com</span>
+          <a
+            className={utilityLink}
+            href="mailto:info@pioneereducations.com"
+            aria-label="Email info@pioneereducations.com"
+          >
+            <Mail aria-hidden="true" className="size-3.5 shrink-0 text-primary" />
+            <span>info@pioneereducations.com</span>
           </a>
+          <div className="flex items-center gap-1">
+            <a
+              className="inline-flex min-h-7 items-center rounded-md px-1 text-xs font-semibold text-primary no-underline transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              href="#academics"
+            >
+              LMS
+            </a>
+            <a
+              className="inline-flex min-h-7 items-center rounded-md px-1 text-xs font-semibold text-primary no-underline transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              href="#community"
+            >
+              CSR
+            </a>
+          </div>
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-275 flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-4 lg:flex-nowrap lg:gap-4">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-1 px-3 py-2 sm:gap-2 sm:px-4 xl:flex-nowrap xl:gap-4">
         <Link
           href="#home"
-          className="order-1 max-w-36 text-sm font-bold leading-tight tracking-wide text-pioneer-heading no-underline transition-colors hover:text-pioneer-brand sm:max-w-none sm:text-base"
+          className="order-1 max-w-24 text-xs font-semibold leading-tight tracking-wide text-pioneer-heading no-underline transition-colors hover:text-primary sm:max-w-none sm:text-base"
           onClick={() => setOpen(false)}
         >
           Pioneer International
@@ -145,52 +237,28 @@ export default function Header() {
         <nav
           id="primary-navigation"
           aria-label="Primary navigation"
-          className={`${open ? "block" : "hidden"} order-3 max-h-[min(65vh,30rem)] w-full overflow-y-auto rounded-xl border border-pioneer-border bg-popover p-2 text-popover-foreground shadow-xl lg:order-2 lg:block lg:max-h-none lg:w-auto lg:flex-1 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}
+          className={`${open ? "block" : "hidden"} order-3 max-h-[min(65vh,30rem)] w-full overflow-y-auto rounded-xl border border-border bg-popover p-2 text-popover-foreground shadow-xl xl:order-2 xl:block xl:max-h-none xl:w-auto xl:flex-1 xl:overflow-visible xl:rounded-none xl:border-0 xl:bg-transparent xl:p-0 xl:shadow-none`}
           onClick={() => setOpen(false)}
         >
           <NavItems items={NAV} />
-          <div className="mt-2 grid grid-cols-2 gap-2 border-t border-pioneer-border p-2 lg:hidden">
-            <a className="rounded-lg border border-pioneer-border bg-background px-3 py-2 text-center text-sm font-semibold text-pioneer-heading no-underline shadow-sm" href="#academics">
-              LMS
-            </a>
-            <a className="rounded-lg border border-pioneer-border bg-background px-3 py-2 text-center text-sm font-semibold text-pioneer-heading no-underline shadow-sm" href="#community">
-              CSR
-            </a>
-            <a className="pioneer-gradient-button col-span-2 rounded-lg px-3 py-2 text-center text-sm font-semibold no-underline" href="#admissions">
-              Apply Now
-            </a>
-          </div>
         </nav>
 
-        <div className="order-2 flex shrink-0 items-center gap-1 lg:order-3 lg:gap-2">
-          <a href="#academics" className="hidden rounded-lg border border-pioneer-border bg-background px-3 py-2 text-sm font-semibold text-pioneer-heading no-underline shadow-sm transition hover:bg-muted lg:inline-flex">
-            LMS
-          </a>
-          <a href="#community" className="hidden rounded-lg border border-pioneer-border bg-background px-3 py-2 text-sm font-semibold text-pioneer-heading no-underline shadow-sm transition hover:bg-muted lg:inline-flex">
-            CSR
-          </a>
+        <div className="order-2 flex shrink-0 items-center gap-1 xl:order-3 xl:gap-2">
           <a
             href="#admissions"
-            className="pioneer-gradient-button hidden items-center rounded-lg px-4 py-2 text-sm font-semibold no-underline transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring focus-visible:ring-offset-2 sm:inline-flex"
+            className="inline-flex min-h-9 items-center justify-center rounded-lg bg-primary px-2 text-xs font-semibold text-primary-foreground no-underline transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:px-3 sm:text-sm"
             onClick={() => setOpen(false)}
           >
             Apply Now
           </a>
-          <button
-            type="button"
-            onClick={toggle}
-            aria-label={theme === "dark" ? "Switch to bright mode" : "Switch to soft blue mode"}
-            className="inline-flex size-9 items-center justify-center rounded-lg text-pioneer-heading transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring"
-          >
-            {theme === "dark" ? <Sun aria-hidden="true" className="size-5" /> : <Moon aria-hidden="true" className="size-5" />}
-          </button>
+          <ThemeMenu />
           <button
             type="button"
             aria-controls="primary-navigation"
             aria-expanded={open}
             aria-label={open ? "Close navigation" : "Open navigation"}
             onClick={() => setOpen((current) => !current)}
-            className="inline-flex size-9 items-center justify-center rounded-lg text-pioneer-heading transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring lg:hidden"
+            className="inline-flex size-9 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:hidden"
           >
             {open ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
           </button>
