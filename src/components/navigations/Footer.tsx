@@ -6,6 +6,7 @@ const FOOTER_GROUPS = [
     links: [
       ["About", "about"],
       ["Mission & Values", "/mission-and-values"],
+      ["Rankings & Accreditations", "/rankings-and-accreditations"],
       ["Programmes", "academics"],
       ["Learning approach", "learning-approach"],
       ["Campus life", "campus-life"],
