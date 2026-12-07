@@ -97,7 +97,7 @@ export default function Home() {
                 <div className="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row">
                   <a
                     href="#academics"
-                    className="pioneer-gradient-button inline-flex min-h-11 items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold no-underline transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+                    className="pioneer-gradient-button inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold no-underline transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
                   >
                     Open LMS
                   </a>

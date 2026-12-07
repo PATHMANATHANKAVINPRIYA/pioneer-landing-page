@@ -176,9 +176,8 @@
   background-color: var(--brand-blue);
   background-image: linear-gradient(
     110deg,
-    color-mix(in srgb, var(--success-green) 72%, var(--brand-blue)) 0%,
-    color-mix(in srgb, var(--sky-blue) 42%, var(--brand-blue)) 52%,
-    var(--brand-blue) 100%
+    color-mix(in srgb, var(--brand-blue) 55%, var(--sky-blue)) 0%,
+    var(--success-green) 100%
   );
   box-shadow: 0 8px 20px color-mix(in srgb, var(--brand-blue) 20%, transparent);
   color: var(--neutral-white);
