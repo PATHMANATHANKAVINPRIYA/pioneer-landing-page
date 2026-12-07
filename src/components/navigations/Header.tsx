@@ -17,6 +17,7 @@ import { useTheme, type ThemePreference } from "@/components/ThemeProvider";
 type NavItem = {
   title: string;
   id?: string;
+  href?: string;
   children?: Array<NavItem | string>;
 };
 
@@ -26,7 +27,7 @@ const NAV: Array<NavItem | string> = [
     title: "About",
     children: [
       { title: "About Pioneer International", id: "about-pioneer-international" },
-      { title: "Mission & Values", id: "mission-and-values" },
+      { title: "Mission & Values", id: "mission-and-values", href: "/mission-and-values" },
     ],
   },
   { title: "Programmes", id: "academics" },
@@ -142,13 +143,13 @@ function NavEntry({
       }}
     >
       <div className="flex min-h-10 items-center">
-        <a
-          href={`#${itemId}`}
+        <Link
+          href={item.href ?? `/#${itemId}`}
           onClick={onNavigate}
           className={`min-h-10 ${hasChildren ? "flex-none" : "flex-1"} rounded-lg px-3 py-2 text-sm text-foreground no-underline transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring ${isTop ? "font-normal lg:whitespace-nowrap lg:px-1.5" : "lg:px-3"}`}
         >
           {item.title}
-        </a>
+        </Link>
         {hasChildren && (
           <button
             type="button"
@@ -263,13 +264,13 @@ export default function Header() {
           <div className="flex items-center gap-1">
             <a
               className="inline-flex min-h-7 items-center rounded-md px-1 text-xs font-semibold text-primary no-underline transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              href="#academics"
+              href="/#academics"
             >
               LMS
             </a>
             <a
               className="inline-flex min-h-7 items-center rounded-md px-1 text-xs font-semibold text-primary no-underline transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              href="#campus-life"
+              href="/#campus-life"
             >
               CSR
             </a>
@@ -279,7 +280,7 @@ export default function Header() {
 
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-1 px-3 py-2 sm:gap-2 sm:px-4 lg:flex-nowrap lg:gap-4">
         <Link
-          href="#home"
+          href="/#home"
           className="order-1 max-w-24 text-xs font-semibold leading-tight tracking-wide text-pioneer-heading no-underline transition-colors hover:text-primary sm:max-w-none sm:text-base"
           onClick={() => setOpen(false)}
         >
@@ -296,7 +297,7 @@ export default function Header() {
 
         <div className="order-2 flex shrink-0 items-center gap-1 lg:order-3 lg:gap-2">
           <a
-            href="#admissions"
+            href="/#admissions"
             className="pioneer-gradient-button inline-flex min-h-9 items-center justify-center rounded-full px-2 text-xs font-semibold no-underline transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:px-3 sm:text-sm"
             onClick={() => setOpen(false)}
           >

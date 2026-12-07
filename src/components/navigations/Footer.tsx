@@ -5,6 +5,7 @@ const FOOTER_GROUPS = [
     title: "Explore",
     links: [
       ["About", "about"],
+      ["Mission & Values", "/mission-and-values"],
       ["Programmes", "academics"],
       ["Learning approach", "learning-approach"],
       ["Campus life", "campus-life"],
@@ -30,7 +31,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
           <div className="flex flex-col items-start gap-3">
             <a
-              href="#home"
+              href="/#home"
               className="w-fit text-lg font-bold tracking-wide text-pioneer-heading no-underline transition-colors hover:text-pioneer-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring"
             >
               Pioneer International Campus
@@ -63,7 +64,7 @@ export default function Footer() {
                 {group.links.map(([label, id]) => (
                   <li key={label}>
                     <a
-                      href={`#${id}`}
+                      href={id.startsWith("/") ? id : `/#${id}`}
                       className="text-sm text-pioneer-text no-underline transition-colors hover:text-pioneer-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring"
                     >
                       {label}
@@ -78,7 +79,7 @@ export default function Footer() {
         <div className="mt-8 flex flex-col gap-2 border-t border-pioneer-border pt-4 text-xs text-pioneer-muted sm:flex-row sm:items-center sm:justify-between">
           <p className="m-0">© {year} Pioneer International Campus. All rights reserved.</p>
           <a
-            href="#home"
+            href="/#home"
             className="w-fit text-pioneer-text no-underline transition-colors hover:text-pioneer-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring"
           >
             Back to top
