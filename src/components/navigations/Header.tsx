@@ -139,12 +139,32 @@ function NavEntry({
   const isTop = depth === 0;
 
   return (
-    <li className={`relative ${isTop ? "lg:shrink-0" : ""}`}>
+    <li
+      className={`relative ${isTop ? "lg:shrink-0" : ""}`}
+      onPointerEnter={(event) => {
+        if (
+          hasChildren &&
+          event.pointerType === "mouse" &&
+          window.matchMedia("(min-width: 64rem)").matches
+        ) {
+          setSubmenuOpen(true);
+        }
+      }}
+      onPointerLeave={(event) => {
+        if (
+          hasChildren &&
+          event.pointerType === "mouse" &&
+          window.matchMedia("(min-width: 64rem)").matches
+        ) {
+          setSubmenuOpen(false);
+        }
+      }}
+    >
       <div className="flex min-h-10 items-center">
         <a
           href={`#${itemId}`}
           onClick={onNavigate}
-          className={`min-h-10 flex-1 rounded-lg px-3 py-2 text-sm text-foreground no-underline transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring ${isTop ? "font-normal lg:whitespace-nowrap lg:px-1.5" : "lg:px-3"}`}
+          className={`min-h-10 ${hasChildren ? "flex-none" : "flex-1"} rounded-lg px-3 py-2 text-sm text-foreground no-underline transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring ${isTop ? "font-normal lg:whitespace-nowrap lg:px-1.5" : "lg:px-3"}`}
         >
           {item.title}
         </a>
@@ -155,7 +175,7 @@ function NavEntry({
             aria-expanded={submenuOpen}
             aria-controls={submenuId}
             onClick={() => setSubmenuOpen((current) => !current)}
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring lg:size-8"
+            className="-ml-2 inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring lg:size-7"
           >
             <ChevronDown
               aria-hidden="true"
