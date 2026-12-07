@@ -16,8 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pioneer International | Recognized Qualifications Worldwide",
-  description: "Pioneer International connects learners with recognized qualifications and global education opportunities."
+  title: "Pioneer International Campus | Higher Education in Kandy",
+  description:
+    "Explore undergraduate, postgraduate, and professional pathways at Pioneer International Campus in Kandy, Sri Lanka.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

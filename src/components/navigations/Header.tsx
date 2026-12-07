@@ -25,42 +25,23 @@ const NAV: Array<NavItem | string> = [
   {
     title: "About",
     children: [
-      "About Pioneer International",
-      "Mission & Values",
-      "Rankings & Recognition",
-      "Virtual Campus Tour",
-      "Vision",
-      "Our History & Heritage",
-      "Discovering Tomorrow",
+      { title: "About Pioneer International", id: "about-pioneer-international" },
+      { title: "Mission & Values", id: "mission-and-values" },
     ],
   },
-  { title: "Academics" },
-  { title: "Campus Life" },
-  { title: "Admissions" },
+  { title: "Programmes", id: "academics" },
   {
-    title: "Research",
+    title: "Learning & Research",
+    id: "learning-approach",
     children: [
-      "Research & Innovation",
-      "Research Centers",
-      "Research Resources",
-      {
-        title: "Research Focus Areas",
-        children: [
-          "Artificial Intelligence",
-          "Climate & Sustainability",
-          "Biomedical Sciences",
-          "Quantum Computing",
-          "Global Health",
-          "Space Exploration",
-        ],
-      },
-      "Featured Research Projects",
-      "Pioneer Innovation Hub",
-      "Join Our Research Community",
+      { title: "Practical Learning", id: "practical-learning" },
+      { title: "Industry Connections", id: "industry-connections" },
+      { title: "Research & Innovation", id: "research-and-innovation" },
     ],
   },
-  { title: "Community" },
-  { title: "Stay Connected" },
+  { title: "Campus Life", id: "campus-life" },
+  { title: "Admissions", id: "admissions" },
+  { title: "Contact", id: "contact" },
 ];
 
 const THEME_OPTIONS = [
@@ -269,7 +250,7 @@ export default function Header() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-end gap-x-2 px-3 py-1 sm:gap-x-3 sm:px-4">
           <a className={utilityLink} href="tel:+94777784784">
             <Phone aria-hidden="true" className="size-3.5 shrink-0 text-primary" />
-            <span>Hotline +94 777 784 784</span>
+            <span>Hotline +94 77 778 4784</span>
           </a>
           <a
             className={utilityLink}
@@ -288,7 +269,7 @@ export default function Header() {
             </a>
             <a
               className="inline-flex min-h-7 items-center rounded-md px-1 text-xs font-semibold text-primary no-underline transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              href="#community"
+              href="#campus-life"
             >
               CSR
             </a>
