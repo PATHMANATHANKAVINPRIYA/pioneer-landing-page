@@ -61,7 +61,7 @@
   --neutral-white: #ffffff;
   --neutral-light: #f4f6f8;
   --neutral-ink: #111827;
-  --success-green: var(--sky-blue);
+  --success-green: #16845b;
 
   color-scheme: light;
   --background: var(--neutral-white);
@@ -93,7 +93,7 @@
 
   --pioneer-brand: var(--brand-blue);
   --pioneer-ink: var(--neutral-ink);
-  --pioneer-heading: var(--brand-blue);
+  --pioneer-heading: var(--neutral-ink);
   --pioneer-text: var(--neutral-ink);
   --pioneer-muted: var(--muted-foreground);
   --pioneer-border: var(--border);
@@ -160,8 +160,8 @@
 .pioneer-hero {
   background-color: var(--brand-blue);
   background-image:
-    linear-gradient(110deg, color-mix(in srgb, var(--brand-blue) 78%, transparent), color-mix(in srgb, var(--sky-blue) 46%, transparent)),
-    url("https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-qvQd604g8c6PBuWGgqOKxXCldz3Jyj.png");
+    linear-gradient(110deg, color-mix(in srgb, var(--brand-blue) 40%, transparent), color-mix(in srgb, var(--sky-blue) 25%, transparent)),
+    url("https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-C5TEEHxO0T0ZZKws1UTIMIYfZwT03A.png");
   background-position: center;
   background-size: cover;
   color: var(--neutral-white);
@@ -176,8 +176,8 @@
   background-color: var(--brand-blue);
   background-image: linear-gradient(
     110deg,
-    var(--brand-blue) 0%,
-    color-mix(in srgb, var(--brand-blue) 78%, var(--sky-blue)) 52%,
+    color-mix(in srgb, var(--success-green) 72%, var(--brand-blue)) 0%,
+    color-mix(in srgb, var(--sky-blue) 42%, var(--brand-blue)) 52%,
     var(--brand-blue) 100%
   );
   box-shadow: 0 8px 20px color-mix(in srgb, var(--brand-blue) 20%, transparent);
