@@ -103,7 +103,7 @@ export default function Home() {
                   </a>
                   <a
                     href="#community"
-                    className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/70 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white no-underline transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="pioneer-image-button inline-flex min-h-11 items-center justify-center rounded-xl border border-white/70 px-5 py-2.5 text-sm font-semibold no-underline transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
                     Explore CSR
                   </a>

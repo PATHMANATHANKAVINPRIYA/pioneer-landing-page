@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   ChevronDown,
   Mail,
@@ -86,43 +86,94 @@ function getId(item: NavItem) {
 }
 
 const TOP_LIST =
-  "m-0 flex list-none flex-col gap-1 p-0 lg:flex-row lg:flex-nowrap lg:items-center lg:justify-center lg:gap-0";
-const DROPDOWN =
-  "m-0 flex list-none flex-col gap-1 border-l border-border pl-3 lg:absolute lg:left-0 lg:top-full lg:hidden lg:min-w-60 lg:rounded-xl lg:border lg:bg-popover lg:p-2 lg:text-popover-foreground lg:shadow-xl lg:ring-1 lg:ring-border/70";
+  "m-0 flex list-none flex-col gap-1 p-0 lg:flex-row lg:flex-nowrap lg:items-center lg:justify-center lg:gap-1.5 xl:gap-2";
+const SUBMENU_LIST = "nav-submenu m-0 flex list-none flex-col gap-1 border-l border-border pl-3";
 
-function NavItems({ items, depth = 0 }: { items: Array<NavItem | string>; depth?: number }) {
+function NavItems({
+  items,
+  depth = 0,
+  id,
+  open,
+  onNavigate,
+}: {
+  items: Array<NavItem | string>;
+  depth?: number;
+  id?: string;
+  open?: boolean;
+  onNavigate: () => void;
+}) {
   const isTop = depth === 0;
-  const position = depth === 1 ? "" : "lg:left-full lg:top-0";
 
   return (
     <ul
-      className={isTop ? TOP_LIST : `${DROPDOWN} ${position}`.trim()}
+      id={id}
+      className={isTop ? TOP_LIST : SUBMENU_LIST}
       aria-label={isTop ? undefined : "Submenu"}
+      aria-hidden={isTop ? undefined : !open}
+      inert={isTop ? undefined : !open}
+      data-submenu={isTop ? undefined : "true"}
+      data-open={isTop ? undefined : open}
+      data-depth={isTop ? undefined : depth}
     >
-      {items.map((raw) => {
-        const item = normalize(raw);
-        const id = getId(item);
-        const hasChildren = Boolean(item.children?.length);
-
-        return (
-          <li key={id} className={hasChildren ? "group relative lg:shrink-0" : "relative lg:shrink-0"}>
-            <a
-              href={`#${id}`}
-              className={
-                isTop
-                  ? "block rounded-lg px-3 py-2 text-sm font-normal text-foreground no-underline transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring lg:px-1 lg:whitespace-nowrap"
-                  : "block rounded-lg px-3 py-2 text-sm text-foreground no-underline transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring lg:px-2"
-              }
-            >
-              {item.title}
-            </a>
-            {hasChildren && (
-              <NavItems items={item.children as Array<NavItem | string>} depth={depth + 1} />
-            )}
-          </li>
-        );
-      })}
+      {items.map((raw) => (
+        <NavEntry key={getId(normalize(raw))} raw={raw} depth={depth} onNavigate={onNavigate} />
+      ))}
     </ul>
+  );
+}
+
+function NavEntry({
+  raw,
+  depth,
+  onNavigate,
+}: {
+  raw: NavItem | string;
+  depth: number;
+  onNavigate: () => void;
+}) {
+  const item = normalize(raw);
+  const itemId = getId(item);
+  const hasChildren = Boolean(item.children?.length);
+  const [submenuOpen, setSubmenuOpen] = useState(false);
+  const submenuId = useId();
+  const isTop = depth === 0;
+
+  return (
+    <li className={`relative ${isTop ? "lg:shrink-0" : ""}`}>
+      <div className="flex min-h-10 items-center">
+        <a
+          href={`#${itemId}`}
+          onClick={onNavigate}
+          className={`min-h-10 flex-1 rounded-lg px-3 py-2 text-sm text-foreground no-underline transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring ${isTop ? "font-normal lg:whitespace-nowrap lg:px-1.5" : "lg:px-3"}`}
+        >
+          {item.title}
+        </a>
+        {hasChildren && (
+          <button
+            type="button"
+            aria-label={`Toggle ${item.title} submenu`}
+            aria-expanded={submenuOpen}
+            aria-controls={submenuId}
+            onClick={() => setSubmenuOpen((current) => !current)}
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring lg:size-8"
+          >
+            <ChevronDown
+              aria-hidden="true"
+              className={`size-4 transition-transform duration-200 motion-reduce:transition-none ${submenuOpen ? "rotate-180" : ""}`}
+            />
+          </button>
+        )}
+      </div>
+      {hasChildren && (
+        <NavItems
+          items={item.children as Array<NavItem | string>}
+          depth={depth + 1}
+          id={submenuId}
+          open={submenuOpen}
+          onNavigate={onNavigate}
+        />
+      )}
+    </li>
   );
 }
 
@@ -237,10 +288,9 @@ export default function Header() {
         <nav
           id="primary-navigation"
           aria-label="Primary navigation"
-          className={`${open ? "block" : "hidden"} order-3 max-h-[min(65vh,30rem)] w-full overflow-y-auto rounded-xl border border-border bg-popover p-2 text-popover-foreground shadow-xl lg:order-2 lg:block lg:max-h-none lg:w-auto lg:flex-1 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}
-          onClick={() => setOpen(false)}
+          className={`${open ? "block" : "hidden"} order-3 max-h-[min(75vh,36rem)] w-full overflow-y-auto rounded-xl border border-border bg-popover p-2 text-popover-foreground shadow-xl lg:order-2 lg:block lg:max-h-none lg:w-auto lg:flex-1 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}
         >
-          <NavItems items={NAV} />
+          <NavItems items={NAV} onNavigate={() => setOpen(false)} />
         </nav>
 
         <div className="order-2 flex shrink-0 items-center gap-1 lg:order-3 lg:gap-2">
