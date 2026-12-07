@@ -56,12 +56,13 @@
 :root {
   --radius: 0.875rem;
 
-  --brand-blue: #0f4ced;
-  --sky-blue: #41b6e6;
+  --brand-blue: #045da2;
+  --sky-blue: color-mix(in srgb, var(--brand-blue) 55%, #ffffff);
   --neutral-white: #ffffff;
   --neutral-light: #f4f6f8;
   --neutral-ink: #111827;
-  --success-green: #16845b;
+  --success-green: #00ac54;
+  --green-text: color-mix(in srgb, var(--success-green) 70%, var(--neutral-ink));
 
   color-scheme: light;
   --background: var(--neutral-white);
@@ -83,7 +84,7 @@
   --input: var(--border);
   --ring: var(--sky-blue);
   --success: var(--success-green);
-  --success-foreground: var(--neutral-white);
+  --success-foreground: var(--neutral-ink);
 
   --chart-1: var(--brand-blue);
   --chart-2: var(--sky-blue);
@@ -126,7 +127,8 @@
   --input: var(--border);
   --ring: var(--sky-blue);
   --success: var(--success-green);
-  --success-foreground: var(--neutral-white);
+  --success-foreground: var(--neutral-ink);
+  --green-text: var(--success-green);
 
   --pioneer-ink: var(--neutral-white);
   --pioneer-heading: var(--neutral-white);
@@ -198,7 +200,7 @@
 
 .home-hero .home-primary-link {
   background-color: var(--success-green);
-  color: var(--neutral-white);
+  color: var(--neutral-ink);
 }
 
 .home-hero .home-secondary-link,
@@ -211,7 +213,7 @@
 }
 
 .home-kicker {
-  color: var(--success-green);
+  color: var(--green-text);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -299,7 +301,7 @@
 
 .home-icon-frame {
   background-color: var(--success-green);
-  color: var(--neutral-white);
+  color: var(--neutral-ink);
 }
 
 .home-learning-item {
@@ -368,7 +370,7 @@
 }
 
 .home-contact-row svg {
-  color: var(--success-green);
+  color: var(--green-text);
 }
 
 .home-reveal {
@@ -403,8 +405,8 @@
   background-color: var(--brand-blue);
   background-image: linear-gradient(
     110deg,
-    color-mix(in srgb, var(--brand-blue) 55%, var(--sky-blue)) 0%,
-    var(--success-green) 100%
+    var(--brand-blue) 0%,
+    color-mix(in srgb, var(--success-green) 45%, var(--brand-blue)) 100%
   );
   box-shadow: 0 8px 20px color-mix(in srgb, var(--brand-blue) 20%, transparent);
   color: var(--neutral-white);
