@@ -56,7 +56,7 @@
 :root {
   --radius: 0.875rem;
 
-  --brand-blue: #123b5d;
+  --brand-blue: #0f4ced;
   --sky-blue: #41b6e6;
   --neutral-white: #ffffff;
   --neutral-light: #f4f6f8;
@@ -77,13 +77,13 @@
   --muted: var(--neutral-light);
   --muted-foreground: color-mix(in srgb, var(--neutral-ink) 62%, var(--neutral-white));
   --accent: var(--sky-blue);
-  --accent-foreground: var(--brand-blue);
+  --accent-foreground: var(--neutral-ink);
   --destructive: var(--brand-blue);
   --border: color-mix(in srgb, var(--neutral-ink) 13%, var(--neutral-white));
   --input: var(--border);
   --ring: var(--sky-blue);
   --success: var(--success-green);
-  --success-foreground: var(--brand-blue);
+  --success-foreground: var(--neutral-white);
 
   --chart-1: var(--brand-blue);
   --chart-2: var(--sky-blue);
@@ -113,20 +113,20 @@
   --card-foreground: var(--neutral-white);
   --popover: color-mix(in srgb, var(--brand-blue) 38%, var(--neutral-ink));
   --popover-foreground: var(--neutral-white);
-  --primary: var(--sky-blue);
-  --primary-foreground: var(--brand-blue);
+  --primary: var(--brand-blue);
+  --primary-foreground: var(--neutral-white);
   --secondary: color-mix(in srgb, var(--brand-blue) 46%, var(--neutral-ink));
   --secondary-foreground: var(--neutral-white);
   --muted: color-mix(in srgb, var(--brand-blue) 35%, var(--neutral-ink));
   --muted-foreground: color-mix(in srgb, var(--neutral-white) 70%, var(--neutral-ink));
   --accent: var(--sky-blue);
-  --accent-foreground: var(--brand-blue);
+  --accent-foreground: var(--neutral-ink);
   --destructive: var(--sky-blue);
   --border: color-mix(in srgb, var(--neutral-white) 16%, var(--neutral-ink));
   --input: var(--border);
   --ring: var(--sky-blue);
   --success: var(--success-green);
-  --success-foreground: var(--brand-blue);
+  --success-foreground: var(--neutral-white);
 
   --pioneer-ink: var(--neutral-white);
   --pioneer-heading: var(--neutral-white);
@@ -278,7 +278,7 @@
 }
 
 .home-values-panel .home-kicker {
-  color: var(--sky-blue);
+  color: var(--neutral-white);
 }
 
 .home-pathway-card {
@@ -321,7 +321,7 @@
 }
 
 .home-campus-section .home-kicker {
-  color: var(--sky-blue);
+  color: var(--neutral-white);
 }
 
 .home-campus-link {
