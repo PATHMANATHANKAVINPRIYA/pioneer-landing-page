@@ -35,6 +35,7 @@ function getPreferenceSnapshot(): ThemePreference {
 }
 
 function getSystemTheme(): Theme {
+  if (typeof window === "undefined") return "light";
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
@@ -48,6 +49,7 @@ function applyTheme(theme: Theme) {
 }
 
 function subscribeToPreference(onStoreChange: () => void) {
+  if (typeof window === "undefined") return () => {};
   window.addEventListener("storage", onStoreChange);
   window.addEventListener(THEME_CHANGE_EVENT, onStoreChange);
 
@@ -58,6 +60,7 @@ function subscribeToPreference(onStoreChange: () => void) {
 }
 
 function subscribeToTheme(onStoreChange: () => void) {
+  if (typeof window === "undefined") return () => {};
   const syncTheme = () => {
     applyTheme(getThemeSnapshot());
     onStoreChange();
