@@ -1,4 +1,5 @@
-import { ArrowRight, BookOpen, CheckCircle2, Clock3, Globe2, GraduationCap } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BookOpen, Globe2, GraduationCap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -11,6 +12,7 @@ const courses = [
       "Build strong English communication skills for academic, professional, and everyday success.",
     Icon: BookOpen,
     level: "Diploma",
+    href: "/language-studies/diploma-in-english",
   },
   {
     title: "IELTS",
@@ -18,6 +20,7 @@ const courses = [
       "Prepare for the IELTS exam with focused training to improve your confidence and performance.",
     Icon: GraduationCap,
     level: "Test Preparation",
+    href: "/language-studies/ielts",
   },
   {
     title: "JAPAN - JFT",
@@ -25,22 +28,8 @@ const courses = [
       "Develop Japanese language skills and prepare for the JFT with practical, structured learning.",
     Icon: Globe2,
     level: "Language Programme",
+    href: "/language-studies/japan-jft-ssw",
   },
-];
-
-const progressSteps = [
-  { period: "1–5 months", title: "Japan Language Studies", note: "Build your Japanese language foundation." },
-  { period: "6th month", title: "JFT Exam – Pass", note: "Prepare for and complete the JFT exam." },
-  { period: "7–8 months", title: "Skill Training Program", note: "Develop practical skills for your next step." },
-  { period: "9th month", title: "Interview", note: "Get ready for interviews and opportunities." },
-  { period: "10th month", title: "Placement / VISA", note: "Move forward with placement and visa support." },
-];
-
-const entryRequirements = [
-  "Working experience",
-  "Age 20+ in the year of registration",
-  "GCSE Advanced Level",
-  "We will accept every application on its own terms even if you don’t meet the standard specifications. Our Admissions Panel will assess whether you have any alternative / incomplete credentials or work experience appropriate for program entry.",
 ];
 
 export default function LanguageStudiesPage() {
@@ -94,8 +83,8 @@ export default function LanguageStudiesPage() {
             Choose a pathway that helps you build skills for study, work, and international opportunities.
           </p>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {courses.map(({ title, description, Icon, level }) => (
+          <div className="mt-8 grid gap-5 sm:grid-cols-3">
+            {courses.map(({ title, description, Icon, level, href }) => (
               <Card key={title} className="gap-0 border-pioneer-border py-0 shadow-sm transition-shadow hover:shadow-md motion-reduce:transition-none">
                 <CardContent className="flex h-full flex-col p-6">
                   <div className="flex items-start justify-between gap-4">
@@ -114,78 +103,13 @@ export default function LanguageStudiesPage() {
                     {description}
                   </p>
 
-                  <div className="mt-6 flex items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-pioneer-brand">
+                  <Link href={href} className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-pioneer-brand no-underline">
                     <span>Learn more</span>
                     <ArrowRight aria-hidden="true" className="size-4" />
-                  </div>
+                  </Link>
                 </CardContent>
               </Card>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-muted px-4 py-12 sm:px-8 sm:py-20" aria-labelledby="jft-heading">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
-            <div>
-              <Badge variant="secondary" className="bg-success/15 text-success">JAPAN - JFT SSW Exam</Badge>
-              <h2 id="jft-heading" className="mt-4 mb-0 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl">
-                Our mission is to help you achieve your Japan dream!
-              </h2>
-              <p className="mb-0 mt-5 text-base leading-relaxed text-pioneer-text text-pretty">
-                Pioneer specializes in Japanese language education, facilitating and providing job opportunities for Sri Lankans in Japan, and consultancy in studying, working, and living in Japan.
-              </p>
-              <p className="mb-0 mt-4 text-base leading-relaxed text-pioneer-text text-pretty">
-                We have a sophisticated digital platform for Japanese language education programmes focused on JLPT, NAT, JFT, and SSW exams.
-              </p>
-
-              <Card className="mt-8 gap-0 border-pioneer-border py-0 shadow-sm">
-                <CardContent className="p-6">
-                  <p className="m-0 text-sm font-semibold uppercase tracking-[0.14em] text-pioneer-brand">Entry Requirements</p>
-                  <ul className="m-0 mt-4 space-y-3 p-0 list-none">
-                    {entryRequirements.map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-pioneer-text">
-                        <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            </div>
-
-            <div>
-              <p className="home-kicker m-0 mb-3">Course Overview</p>
-              <h3 className="m-0 text-2xl font-bold leading-tight text-pioneer-heading sm:text-3xl">Your Pathway to Japan</h3>
-              <p className="mb-0 mt-4 text-base leading-relaxed text-pioneer-text text-pretty">
-                A clear step-by-step journey from language learning to placement and visa support.
-              </p>
-
-              <div className="mt-6 space-y-4">
-                {progressSteps.map((step, index) => (
-                  <Card key={step.title} className="gap-0 border-pioneer-border py-0 shadow-sm">
-                    <CardContent className="flex gap-4 p-5">
-                      <div className="flex flex-col items-center">
-                        <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
-                          {index + 1}
-                        </span>
-                      </div>
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <p className="m-0 text-base font-semibold text-pioneer-heading">{step.title}</p>
-                          <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-[11px] font-medium text-pioneer-text">
-                            <Clock3 aria-hidden="true" className="size-3" />
-                            {step.period}
-                          </span>
-                        </div>
-                        <p className="mb-0 mt-2 text-sm leading-relaxed text-pioneer-text">{step.note}</p>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </section>

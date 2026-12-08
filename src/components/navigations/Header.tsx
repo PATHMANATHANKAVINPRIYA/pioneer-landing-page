@@ -376,13 +376,13 @@ export default function Header() {
         {/* Actions */}
         <div className="order-2 flex shrink-0 items-center gap-1 lg:order-3 lg:gap-2">
 
-          <a
-            href="/#admissions"
+          <Link
+            href="/apply-now"
             className="pioneer-gradient-button inline-flex min-h-9 items-center justify-center rounded-full px-2 text-xs font-semibold no-underline transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:px-3 sm:text-sm"
             onClick={() => setOpen(false)}
           >
             Apply Now
-          </a>
+          </Link>
 
           <ThemeMenu />
 
