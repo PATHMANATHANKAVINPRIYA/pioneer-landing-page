@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -395,19 +395,21 @@ export default function EventsCalendarPage() {
             {/* Calendar */}
             <div className="mx-auto w-fit">
               <div className="rounded-2xl border border-pioneer-border bg-card p-3 shadow-lg">
-                <Calendar
-                  mode="single"
-                  today={today}
-                  selected={date}
-                  onSelect={(d) => d && setDate(d)}
-                  month={month}
-                  onMonthChange={setMonth}
-                  modifiers={{ hasEvent: eventDates }}
-                  modifiersClassNames={{
-                    hasEvent:
-                      "relative after:absolute after:bottom-0.5 after:left-1/2 after:size-1.5 after:-translate-x-1/2 after:rounded-full after:bg-success",
-                  }}
-                />
+                <Suspense>
+                  <Calendar
+                    mode="single"
+                    today={today}
+                    selected={date}
+                    onSelect={(d) => d && setDate(d)}
+                    month={month}
+                    onMonthChange={setMonth}
+                    modifiers={{ hasEvent: eventDates }}
+                    modifiersClassNames={{
+                      hasEvent:
+                        "relative after:absolute after:bottom-0.5 after:left-1/2 after:size-1.5 after:-translate-x-1/2 after:rounded-full after:bg-success",
+                    }}
+                  />
+                </Suspense>
               </div>
               <div className="mt-3 flex items-center justify-between gap-3 px-1">
                 <span className="inline-flex items-center gap-2 text-xs text-pioneer-text">
