@@ -273,7 +273,13 @@ export default function ResearchOverviewPage() {
       {/* Featured projects */}
       <section className="border-t border-pioneer-border bg-muted px-4 py-12 sm:px-8 sm:py-20" aria-labelledby="projects-heading">
         <div className="mx-auto max-w-6xl">
-          <SectionHead kicker="Featured Research Projects" id="projects-heading" title="Research in Action" />
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHead kicker="Featured Research Projects" id="projects-heading" title="Research in Action" />
+            <Link href="/research/featured-research-projects" className="inline-flex items-center gap-2 text-sm font-semibold text-pioneer-brand no-underline">
+              View all projects
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+          </div>
           <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-4 p-0 lg:grid-cols-3">
             {projects.map((project) => (
               <li key={project.title}>

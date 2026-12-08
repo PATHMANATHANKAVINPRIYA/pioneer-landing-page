@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { ComponentType } from "react";
+import { Suspense, type ComponentType } from "react";
+import FeaturedResearchProjectsPage from "@/components/research/featured-research-projects-page";
 import FundingOpportunitiesPage from "@/components/research/funding-opportunities-page";
 import IndustryPartnershipsPage from "@/components/research/industry-partnerships-page";
 import InnovationHubPage from "@/components/research/innovation-hub-page";
@@ -14,6 +15,12 @@ type ResearchEntry = {
 };
 
 const pages: Record<string, ResearchEntry> = {
+  "featured-research-projects": {
+    title: "Featured Research Projects",
+    description:
+      "Explore featured research projects at Pioneer International Campus, from climate modeling to neural interfaces and quantum cryptography.",
+    Page: FeaturedResearchProjectsPage,
+  },
   publications: {
     title: "Publications",
     description:
@@ -65,7 +72,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function ResearchSubPage({ params }: Props) {
+async function ResearchSubPageInner({ params }: Props) {
   const { slug } = await params;
   const entry = pages[slug];
 
@@ -73,4 +80,12 @@ export default async function ResearchSubPage({ params }: Props) {
 
   const { Page } = entry;
   return <Page />;
+}
+
+export default function ResearchSubPage({ params }: Props) {
+  return (
+    <Suspense>
+      <ResearchSubPageInner params={params} />
+    </Suspense>
+  );
 }

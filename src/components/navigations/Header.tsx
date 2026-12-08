@@ -36,16 +36,37 @@ const NAV: Array<NavItem | string> = [
       { title: "Research & Innovation", id: "research-and-innovation", href: "/research" },
     ],
   },
-  { title: "Programmes", id: "academics" },
+  {
+    title: "Programmes",
+    children: [
+      { title: "Programmes Overview", id: "academics", href: "/#academics" },
+      { title: "Language Studies", id: "language-studies", href: "/language-studies" },
+    ],
+  },
   {
     title: "Research",
     children: [
       { title: "Research Overview", id: "research-overview", href: "/research" },
+      { title: "Featured Research Projects", id: "featured-research-projects", href: "/research/featured-research-projects" },
       { title: "Publications", id: "publications", href: "/research/publications" },
       { title: "Funding Opportunities", id: "funding-opportunities", href: "/research/funding-opportunities" },
       { title: "Research Centers", id: "research-centers", href: "/research/research-centers" },
       { title: "Industry Partnerships", id: "industry-partnerships", href: "/research/industry-partnerships" },
       { title: "Innovation Hub", id: "innovation-hub", href: "/research/innovation-hub" },
+      {
+        title: "Research Focus Areas",
+        id: "research-focus-areas",
+        href: "/research/focus-areas",
+        children: [
+          { title: "Artificial Intelligence", id: "focus-artificial-intelligence", href: "/research/focus-areas/artificial-intelligence" },
+          { title: "Climate & Sustainability", id: "focus-climate-sustainability", href: "/research/focus-areas/climate-sustainability" },
+          { title: "Biomedical Sciences", id: "focus-biomedical-sciences", href: "/research/focus-areas/biomedical-sciences" },
+          { title: "Quantum Computing", id: "focus-quantum-computing", href: "/research/focus-areas/quantum-computing" },
+          { title: "Global Health", id: "focus-global-health", href: "/research/focus-areas/global-health" },
+          { title: "Space Exploration", id: "focus-space-exploration", href: "/research/focus-areas/space-exploration" },
+        ],
+      },
+      
     ],
   },
   {
