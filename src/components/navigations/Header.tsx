@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import {
@@ -281,17 +282,20 @@ function ThemeMenu() {
   );
 }
 
+
 export default function Header() {
   const [open, setOpen] = useState(false);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 text-foreground shadow-sm backdrop-blur">
+      {/* Top Utility Bar */}
       <div className="border-b border-border bg-muted/70">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-end gap-x-2 px-3 py-1 sm:gap-x-3 sm:px-4">
           <a className={utilityLink} href="tel:+94777784784">
             <Phone aria-hidden="true" className="size-3.5 shrink-0 text-primary" />
             <span>Hotline +94 77 778 4784</span>
           </a>
+
           <a
             className={utilityLink}
             href="mailto:info@pioneereducations.com"
@@ -300,6 +304,7 @@ export default function Header() {
             <Mail aria-hidden="true" className="size-3.5 shrink-0 text-primary" />
             <span>info@pioneereducations.com</span>
           </a>
+
           <div className="flex items-center gap-1">
             <a
               className="inline-flex min-h-7 items-center rounded-md px-1 text-xs font-semibold text-primary no-underline transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -307,6 +312,7 @@ export default function Header() {
             >
               LMS
             </a>
+
             <a
               className="inline-flex min-h-7 items-center rounded-md px-1 text-xs font-semibold text-primary no-underline transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               href="/#campus-life"
@@ -317,15 +323,27 @@ export default function Header() {
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-1 px-3 py-2 sm:gap-2 sm:px-4 lg:flex-nowrap lg:gap-4">
+      {/* Main Navigation */}
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-4 lg:flex-nowrap lg:gap-4">
+
+        {/* Logo */}
         <Link
           href="/#home"
-          className="order-1 max-w-24 text-xs font-semibold leading-tight tracking-wide text-pioneer-heading no-underline transition-colors hover:text-primary sm:max-w-none sm:text-base"
+          aria-label="Pioneer International Campus home"
+          className="order-1 flex shrink-0 items-center no-underline"
           onClick={() => setOpen(false)}
         >
-          Pioneer International
+          <Image
+            src="/pioneer-logo.png"
+            alt="Pioneer International Campus"
+            width={220}
+            height={75}
+            priority
+            className="h-11 w-auto object-contain object-left sm:h-14 lg:h-14"
+          />
         </Link>
 
+        {/* Navigation Links */}
         <nav
           id="primary-navigation"
           aria-label="Primary navigation"
@@ -334,7 +352,9 @@ export default function Header() {
           <NavItems items={NAV} onNavigate={() => setOpen(false)} />
         </nav>
 
+        {/* Actions */}
         <div className="order-2 flex shrink-0 items-center gap-1 lg:order-3 lg:gap-2">
+
           <a
             href="/#admissions"
             className="pioneer-gradient-button inline-flex min-h-9 items-center justify-center rounded-full px-2 text-xs font-semibold no-underline transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:px-3 sm:text-sm"
@@ -342,7 +362,10 @@ export default function Header() {
           >
             Apply Now
           </a>
+
           <ThemeMenu />
+
+          {/* Mobile Menu Button */}
           <button
             type="button"
             aria-controls="primary-navigation"
@@ -351,10 +374,15 @@ export default function Header() {
             onClick={() => setOpen((current) => !current)}
             className="inline-flex size-9 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
           >
-            {open ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
+            {open ? (
+              <X aria-hidden="true" className="size-5" />
+            ) : (
+              <Menu aria-hidden="true" className="size-5" />
+            )}
           </button>
         </div>
       </div>
     </header>
   );
 }
+
