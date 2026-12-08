@@ -74,7 +74,7 @@ function HomeHero() {
   return (
     <section id="home" className="pioneer-hero home-hero">
       <Image
-        src="/images/pioneer-learning-hero.png"
+        src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1800&q=80"
         alt="University students collaborating in a campus study space"
         fill
         priority

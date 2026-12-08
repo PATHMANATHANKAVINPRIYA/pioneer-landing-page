@@ -117,7 +117,7 @@ function HistoryHero() {
         </div>
         <div className="home-reveal home-reveal-delay-2 relative aspect-[4/3] w-full overflow-hidden rounded-2xl sm:aspect-[16/10]">
           <Image
-            src="/images/history-campus.png"
+            src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1600&q=80"
             alt="Students walking and gathering in the courtyard of the Pioneer campus building"
             fill
             priority

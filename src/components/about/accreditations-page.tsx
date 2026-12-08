@@ -11,6 +11,7 @@ import {
   Landmark,
   type LucideIcon,
 } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 
 const registeredCourses = [
   "Computer Applications Assistant",
@@ -85,7 +86,7 @@ function AccreditationHero() {
         </div>
         <div className="home-reveal home-reveal-delay-2 relative aspect-[4/3] w-full overflow-hidden rounded-2xl sm:aspect-[16/10]">
           <Image
-            src="/images/accreditation-library.png"
+            src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1600&q=80"
             alt="Students studying together in a bright, multi-level university library"
             fill
             priority
@@ -102,11 +103,12 @@ function RegistrationSection() {
   return (
     <section className="bg-background px-4 py-12 sm:px-8 sm:py-20" aria-label="Registration and partnerships">
       <div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-[1.15fr_1fr]">
-        <article className="mv-reveal flex flex-col items-start gap-4 rounded-2xl border border-pioneer-border bg-card p-6 text-card-foreground sm:p-8">
-          <div className="flex w-full flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-pioneer-brand">
-              TVEC Registration · P09/0319
-            </span>
+        <Card className="mv-reveal gap-0 border-pioneer-border py-0 shadow-sm">
+          <CardContent className="flex flex-col items-start gap-4 p-6 text-card-foreground sm:p-8">
+            <div className="flex w-full flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-pioneer-brand">
+                TVEC Registration · P09/0319
+              </span>
             <span className="text-xs font-medium text-pioneer-text">Valid until 23 April 2028</span>
           </div>
           <h2 className="m-0 text-2xl font-bold leading-tight text-pioneer-heading text-balance sm:text-3xl">
@@ -134,7 +136,8 @@ function RegistrationSection() {
               ))}
             </ul>
           </div>
-        </article>
+          </CardContent>
+        </Card>
 
         <article className="mv-reveal flex flex-col items-start gap-4 rounded-2xl bg-primary p-6 text-primary-foreground sm:p-8">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
