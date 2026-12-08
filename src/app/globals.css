@@ -518,6 +518,29 @@ main > section:not(.pioneer-hero) {
   }
 }
 
+.home-logo-marquee {
+  position: relative;
+}
+
+.home-logo-marquee-track {
+  animation: home-logo-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.home-logo-marquee:hover .home-logo-marquee-track,
+.home-logo-marquee:focus-within .home-logo-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes home-logo-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -528,7 +551,8 @@ main > section:not(.pioneer-hero) {
   .mv-reveal,
   .home-pathway-card,
   .home-primary-link,
-  .home-secondary-link {
+  .home-secondary-link,
+  .home-logo-marquee-track {
     animation: none;
     transition: none;
   }

@@ -257,6 +257,200 @@ function AdmissionsSection() {
   );
 }
 
+const qualificationAreas = [
+  { title: "Business", href: "/admissions/undergraduate-admissions" },
+  { title: "Computing", href: "/admissions/undergraduate-admissions" },
+  { title: "Accountancy", href: "/admissions/undergraduate-admissions" },
+  { title: "Education", href: "/admissions/undergraduate-admissions" },
+  { title: "Health", href: "/admissions/undergraduate-admissions" },
+  { title: "Language", href: "/language-studies" },
+  { title: "Modeling", href: "/admissions/undergraduate-admissions" },
+];
+
+function QualificationsSection() {
+  return (
+    <section className="home-section bg-background px-4 py-14 sm:px-8 sm:py-20" aria-labelledby="qualifications-heading">
+      <div className="mx-auto max-w-7xl">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-3xl">
+            <p className="home-kicker m-0 mb-3">UK Qualifications</p>
+            <h2 id="qualifications-heading" className="m-0 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl">
+              We&apos;re offering internationally recognized UK qualifications
+            </h2>
+          </div>
+          <a href="/admissions" className="inline-flex items-center gap-2 text-sm font-semibold text-pioneer-brand no-underline">
+            More Details
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </a>
+        </div>
+
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {qualificationAreas.map((area) => (
+            <a
+              key={area.title}
+              href={area.href}
+              className="group rounded-2xl border border-pioneer-border bg-card p-5 text-card-foreground no-underline shadow-sm transition-shadow hover:shadow-md motion-reduce:transition-none"
+            >
+              <h3 className="m-0 text-lg font-semibold text-pioneer-heading">{area.title}</h3>
+              <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-pioneer-brand">
+                {area.title === "Modeling" ? "More Details" : "Read More"}
+                <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CareerGuidanceSection() {
+  return (
+    <section className="home-section bg-muted px-4 py-14 sm:px-8 sm:py-20">
+      <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_1fr] lg:items-center">
+        <div className="relative overflow-hidden rounded-3xl border border-pioneer-border bg-card shadow-sm">
+          <Image
+            src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80"
+            alt="Students receiving guidance and support"
+            width={1200}
+            height={800}
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <div>
+          <p className="home-kicker m-0 mb-3">Career Guidance</p>
+          <h2 className="m-0 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl">
+            We position our students at the forefront of their field by career guidance.
+          </h2>
+          <p className="mb-0 mt-5 text-base leading-relaxed text-pioneer-text text-pretty">
+            We bring more than 5 years’ senior experience forging collaborations across government, private sector and international forums.
+          </p>
+          <a href="/about" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-pioneer-brand no-underline">
+            READ MORE
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function EventsSection() {
+  return (
+    <section className="home-section bg-background px-4 py-14 sm:px-8 sm:py-20" aria-labelledby="events-heading">
+      <div className="mx-auto max-w-7xl">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="home-kicker m-0 mb-3">Upcoming Events</p>
+            <h2 id="events-heading" className="m-0 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl">
+              What&apos;s happening at Pioneer
+            </h2>
+          </div>
+          <a href="/community/events-calendar" className="hidden items-center gap-2 text-sm font-semibold text-pioneer-brand no-underline sm:inline-flex">
+            SEE ALL EVENTS
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </a>
+        </div>
+
+        <div className="mt-8 grid gap-4 lg:grid-cols-2">
+          {[
+            { day: "15", month: "Jan", title: "HND IN CYBER SECURITY", location: "ONLINE / PHYSICAL" },
+            { day: "10", month: "Jan", title: "Diploma in Fashion Modeling", location: "PIONEER INTERNATIONAL CAMPUS - KANDY , SRI LANKA" },
+          ].map((event) => (
+            <article key={event.title} className="flex gap-5 rounded-2xl border border-pioneer-border bg-card p-5 shadow-sm">
+              <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-2xl bg-primary text-primary-foreground">
+                <span className="text-2xl font-bold leading-none">{event.day}</span>
+                <span className="mt-1 text-xs font-semibold uppercase tracking-wide">{event.month}</span>
+              </div>
+              <div>
+                <h3 className="m-0 text-lg font-semibold leading-snug text-pioneer-heading">{event.title}</h3>
+                <p className="m-0 mt-2 text-sm leading-relaxed text-pioneer-text">{event.location}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <a href="/community/events-calendar" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-pioneer-brand no-underline sm:hidden">
+          SEE ALL EVENTS
+          <ArrowRight aria-hidden="true" className="size-4" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function WhyChooseUsSection() {
+  const items = [
+    { title: "Recognition", description: "Pioneer education is currently accredited in the UK to run Level 3,4, 5, 6 and 7 leading to both Bachelors Degree and Masters Degree Programme from top UK Universities." },
+    { title: "Flexible delivery model", description: "Balance Work, Family & Study With Flexible Learning Options ---Blended Learning Option ---" },
+    { title: "Low Tuition Fees", description: "Low Tuition Fees for local and International Students with easy payment method." },
+    { title: "Interpersonal skills", description: "Forging relationships between multi-national corporations, governments and global NGOs begins with connections between students." },
+  ];
+
+  return (
+    <section className="home-section bg-muted px-4 py-14 sm:px-8 sm:py-20" aria-labelledby="why-choose-heading">
+      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+        <div>
+          <p className="home-kicker m-0 mb-3">Working Together</p>
+          <h2 id="why-choose-heading" className="m-0 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl">
+            Why Choose Us
+          </h2>
+          <p className="mb-0 mt-5 text-base leading-relaxed text-pioneer-text text-pretty">
+            Working together, a professor and two students do world-class research in the lab, in the field, and even over breakfast.
+          </p>
+          <p className="mb-0 mt-4 text-base leading-relaxed text-pioneer-text text-pretty">
+            The reputed higher education institute; offering on and off-campus education in Management, Leisure, Psychology, Languages and Information Technology, in partnership with UK awarding bodies.
+          </p>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          {items.map((item) => (
+            <div key={item.title} className="rounded-2xl border border-pioneer-border bg-card p-5 shadow-sm">
+              <h3 className="m-0 text-lg font-semibold text-pioneer-heading">{item.title}</h3>
+              <p className="mb-0 mt-3 text-sm leading-relaxed text-pioneer-text text-pretty">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const partnerLogos = [
+  { src: "/Home-logos/qualifi_logo-1.jpg", alt: "Qualifi" },
+  { src: "/Home-logos/mycampus_logo.jpg", alt: "MyCampus" },
+  { src: "/Home-logos/salasar_logo.jpg", alt: "Salasar" },
+  { src: "/Home-logos/Logo2-1.png", alt: "Partner logo" },
+  { src: "/Home-logos/pioneer_logo.jpg", alt: "Pioneer" },
+];
+
+function PartnersMarquee() {
+  const logos = [...partnerLogos, ...partnerLogos];
+
+  return (
+    <section className="bg-background px-4 py-10 sm:px-8 sm:py-14 border-t border-pioneer-border" aria-label="Partners and recognitions">
+      <div className="mx-auto max-w-7xl">
+        <p className="home-kicker m-0 mb-6 text-center">Working Together</p>
+        <div className="home-logo-marquee overflow-hidden">
+          <div className="home-logo-marquee-track flex w-max items-center gap-10 sm:gap-14">
+            {logos.map((logo, index) => (
+              <div key={`${logo.src}-${index}`} className="flex h-16 w-28 shrink-0 items-center justify-center sm:h-20 sm:w-36">
+                <Image
+                  src={logo.src}
+                  alt={logo.alt}
+                  width={180}
+                  height={90}
+                  className="h-auto max-h-16 w-auto max-w-full object-contain sm:max-h-20"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function ContactSection() {
   return (
     <section id="contact" className="home-section bg-background px-4 py-14 sm:px-8 sm:py-20">
@@ -294,10 +488,15 @@ export default function HomePage() {
     <main>
       <HomeHero />
       <AboutSection />
+      <QualificationsSection />
       <PathwaysSection />
       <LearningSection />
+      <CareerGuidanceSection />
+      <WhyChooseUsSection />
+      <EventsSection />
       <CampusSection />
       <AdmissionsSection />
+      <PartnersMarquee />
       <ContactSection />
     </main>
   );

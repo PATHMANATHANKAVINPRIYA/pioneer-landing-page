@@ -23,7 +23,6 @@ type NavItem = {
 };
 
 const NAV: Array<NavItem | string> = [
-  { title: "Home", id: "home" },
   {
     title: "About",
     children: [
@@ -89,6 +88,7 @@ const NAV: Array<NavItem | string> = [
       { title: "Alumni Network", id: "alumni-network", href: "/community/alumni-network" },
       { title: "Events Calendar", id: "events-calendar", href: "/community/events-calendar" },
       { title: "Student Organizations", id: "community-student-organizations", href: "/community/student-organizations" },
+      { title: "Corporate Partnerships", id: "corporate-partnerships", href: "/corporate-partnerships" },
     ],
   },
   {
@@ -103,7 +103,23 @@ const NAV: Array<NavItem | string> = [
       { title: "Tuition & Costs", id: "tuition-costs", href: "/admissions/tuition-costs" },
     ],
   },
-  { title: "Contact", id: "contact" },
+  {
+    title: "Study Abroad",
+    children: [
+      { title: "Study Abroad Overview", id: "study-abroad", href: "/study-abroad" },
+      { title: "Australia", id: "study-abroad-australia", href: "/study-abroad/australia" },
+      { title: "UK", id: "study-abroad-uk", href: "/study-abroad/uk" },
+      { title: "Canada", id: "study-abroad-canada", href: "/study-abroad/canada" },
+    ],
+  },
+  {
+    title: "Branches",
+    children: [
+      { title: "Branch Network", id: "branches", href: "/branches" },
+      { title: "Hatton (Now Open)", id: "hatton-branch", href: "/branches/hatton" },
+    ],
+  },
+  { title: "Contact", id: "contact", href: "/contact" },
 ];
 
 const THEME_OPTIONS = [
@@ -329,17 +345,20 @@ export default function Header() {
           <div className="flex items-center gap-1">
             <a
               className="inline-flex min-h-7 items-center rounded-md px-1 text-xs font-semibold text-primary no-underline transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              href="/#academics"
+              href="https://lms.pioneereducations.com/login/index.php"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               LMS
             </a>
 
             <a
               className="inline-flex min-h-7 items-center rounded-md px-1 text-xs font-semibold text-primary no-underline transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              href="/#campus-life"
+              href="/csr"
             >
               CSR
             </a>
+            <ThemeMenu />
           </div>
         </div>
       </div>
@@ -349,7 +368,7 @@ export default function Header() {
 
         {/* Logo */}
         <Link
-          href="/#home"
+          href="/"
           aria-label="Pioneer International Campus home"
           className="order-1 flex shrink-0 items-center no-underline"
           onClick={() => setOpen(false)}
@@ -383,8 +402,6 @@ export default function Header() {
           >
             Apply Now
           </Link>
-
-          <ThemeMenu />
 
           {/* Mobile Menu Button */}
           <button
