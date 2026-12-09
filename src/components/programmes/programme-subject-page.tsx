@@ -12,10 +12,16 @@ export default function ProgrammeSubjectPage({ subject }: { subject: ProgrammeSu
     <main>
       <section className="bg-muted px-4 py-10 sm:px-8 sm:py-16">
         <div className="mx-auto max-w-7xl">
-          <Link href="/programmes" className="inline-flex items-center gap-2 text-sm font-medium text-pioneer-brand no-underline">
-            <ArrowLeft aria-hidden="true" className="size-4" />
-            Back to Programmes
-          </Link>
+          <div className="flex flex-wrap items-center gap-3 text-sm font-medium">
+            <Link href="/programmes" className="inline-flex items-center gap-2 text-pioneer-brand no-underline">
+              <ArrowLeft aria-hidden="true" className="size-4" />
+              Programmes
+            </Link>
+            <span className="text-muted-foreground">/</span>
+            <Link href={`/programmes/${subject.areaSlug}`} className="text-pioneer-brand no-underline hover:underline">
+              {subject.area}
+            </Link>
+          </div>
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <Badge variant="secondary" className="bg-success/15 text-success">{subject.area}</Badge>
             <Badge variant="secondary" className="bg-primary/10 text-pioneer-brand">{subject.level}</Badge>
@@ -65,6 +71,20 @@ export default function ProgrammeSubjectPage({ subject }: { subject: ProgrammeSu
           </div>
 
           <div className="space-y-5">
+            <Card className="gap-0 border-pioneer-border py-0 shadow-sm">
+              <CardContent className="p-6">
+                <p className="m-0 text-sm font-semibold uppercase tracking-[0.14em] text-pioneer-brand">Qualification</p>
+                <p className="mb-0 mt-3 text-base font-semibold text-pioneer-heading">{subject.level}</p>
+                <p className="mb-0 mt-2 text-sm leading-relaxed text-pioneer-text">
+                  View all subjects and qualification pathways within <span className="font-medium text-pioneer-heading">{subject.area}</span>.
+                </p>
+                <Link href={`/programmes/${subject.areaSlug}`} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-pioneer-brand no-underline">
+                  View Qualification
+                  <ArrowRight aria-hidden="true" className="size-4" />
+                </Link>
+              </CardContent>
+            </Card>
+
             <Card className="gap-0 border-pioneer-border py-0 shadow-sm">
               <CardContent className="p-6">
                 <p className="m-0 text-sm font-semibold uppercase tracking-[0.14em] text-pioneer-brand">Programme Details</p>
@@ -119,10 +139,10 @@ export default function ProgrammeSubjectPage({ subject }: { subject: ProgrammeSu
             <h2 className="m-0 text-2xl font-bold text-pioneer-heading sm:text-3xl">More in {subject.area}</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {related.map((item) => (
-                <Link key={item.slug} href={`/programmes/${item.slug}`} className="rounded-2xl border border-pioneer-border bg-card p-5 no-underline shadow-sm transition-shadow hover:shadow-md">
+                <Link key={item.slug} href={`/programmes/${item.areaSlug}/${item.slug}`} className="rounded-2xl border border-pioneer-border bg-card p-5 no-underline shadow-sm transition-shadow hover:shadow-md">
                   <p className="m-0 text-base font-semibold text-pioneer-heading">{item.title}</p>
                   <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-pioneer-brand">
-                    View Programme <ArrowRight aria-hidden="true" className="size-4" />
+                    View Subject <ArrowRight aria-hidden="true" className="size-4" />
                   </span>
                 </Link>
               ))}

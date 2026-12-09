@@ -14,6 +14,14 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { allProgrammeSubjects } from "@/components/programmes/programmes-data";
+
+const subjectByTitle = new Map(allProgrammeSubjects.map((s) => [s.title, s]));
+
+function subjectHref(areaSlug: string, title: string) {
+  const subject = subjectByTitle.get(title);
+  return subject ? `/programmes/${subject.areaSlug}/${subject.slug}` : `/programmes/${areaSlug}`;
+}
 
 type Area = {
   id: string;
@@ -204,16 +212,19 @@ export default function QualificationsPage() {
                     <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Related Subjects</p>
                     <ul className="m-0 mt-3 space-y-2 p-0 list-none">
                       {subjects.map((subject) => (
-                        <li key={subject} className="flex items-start gap-2 text-sm text-pioneer-text">
-                          <BookOpen aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-pioneer-brand" />
-                          <span>{subject}</span>
+                        <li key={subject}>
+                          <Link href={subjectHref(id, subject)} className="flex items-start gap-2 text-sm text-pioneer-text no-underline transition-colors hover:text-pioneer-brand">
+                            <BookOpen aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-pioneer-brand" />
+                            <span>{subject}</span>
+                            <ArrowRight aria-hidden="true" className="ml-auto mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+                          </Link>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <Link href={href} className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-pioneer-brand no-underline">
-                    {cta}
+                  <Link href={`/programmes/${id}`} className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-pioneer-brand no-underline">
+                    View Qualification
                     <ArrowRight aria-hidden="true" className="size-4" />
                   </Link>
                 </CardContent>

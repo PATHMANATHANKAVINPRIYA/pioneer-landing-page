@@ -1,27 +1,27 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ProgrammeSubjectPage from "@/components/programmes/programme-subject-page";
-import { allProgrammeSubjects, getProgrammeSubject } from "@/components/programmes/programmes-data";
+import ProgrammeAreaPage from "@/components/programmes/programme-area-page";
+import { programmeAreas } from "@/components/programmes/programmes-data";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return allProgrammeSubjects.map((s) => ({ slug: s.slug }));
+  return programmeAreas.map((area) => ({ slug: area.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const subject = getProgrammeSubject(slug);
-  if (!subject) return {};
+  const area = programmeAreas.find((a) => a.slug === slug);
+  if (!area) return {};
   return {
-    title: `${subject.title} | Programmes`,
-    description: subject.description,
+    title: `${area.title} Qualification | Programmes`,
+    description: area.description,
   };
 }
 
 export default async function Page({ params }: Props) {
   const { slug } = await params;
-  const subject = getProgrammeSubject(slug);
-  if (!subject) notFound();
-  return <ProgrammeSubjectPage subject={subject} />;
+  const area = programmeAreas.find((a) => a.slug === slug);
+  if (!area) notFound();
+  return <ProgrammeAreaPage area={area} />;
 }

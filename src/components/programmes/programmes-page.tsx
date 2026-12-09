@@ -58,15 +58,21 @@ export default function ProgrammesPage() {
                           </div>
                         </div>
                         <Link
-                          href={`/programmes/${subject.slug}`}
+                          href={`/programmes/${area.slug}/${subject.slug}`}
                           className="mt-5 inline-flex items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-pioneer-brand no-underline"
                         >
-                          View Programme
+                          View Subject
                           <ArrowRight aria-hidden="true" className="size-4" />
                         </Link>
                       </CardContent>
                     </Card>
                   ))}
+                </div>
+                <div className="mt-5">
+                  <Link href={`/programmes/${area.slug}`} className="inline-flex items-center gap-2 text-sm font-semibold text-pioneer-brand no-underline">
+                    View {area.title} Qualification
+                    <ArrowRight aria-hidden="true" className="size-4" />
+                  </Link>
                 </div>
               </div>
             );
