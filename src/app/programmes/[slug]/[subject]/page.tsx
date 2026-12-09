@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+
+export const instant = false;
 import ProgrammeSubjectPage from "@/components/programmes/programme-subject-page";
 import { programmeAreas } from "@/components/programmes/programmes-data";
 

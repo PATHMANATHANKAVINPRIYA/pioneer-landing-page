@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -226,10 +226,10 @@ function ContactButtons({ subject }: { subject: string }) {
 /* ---------- page ---------- */
 
 export default function EventsCalendarPage() {
-  // Compute on first client render to avoid a server/client date mismatch.
-  const [today] = useState<Date>(() => new Date());
-  const [date, setDate] = useState<Date | undefined>(() => new Date());
-  const [month, setMonth] = useState<Date | undefined>(() => new Date());
+  const [today, setToday] = useState<Date | undefined>(undefined);
+  const [date, setDate] = useState<Date | undefined>(undefined);
+  const [month, setMonth] = useState<Date | undefined>(undefined);
+  useEffect(() => { const now = new Date(); setToday(now); setDate(now); setMonth(now); }, []);
   const [category, setCategory] = useState<"all" | Category>("all");
 
   const filtered = useMemo(

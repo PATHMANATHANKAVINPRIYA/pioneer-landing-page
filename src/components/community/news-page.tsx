@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -107,8 +107,8 @@ function EventTile({ event }: { event: CampusEvent }) {
 
 export default function NewsPage() {
   const [filter, setFilter] = useState("all");
-  // Compute on first client render to avoid a server/client date mismatch.
-  const [today] = useState<Date>(() => new Date());
+  const [today, setToday] = useState<Date | null>(null);
+  useEffect(() => { setToday(new Date()); }, []);
 
   const visible = useMemo(
     () => (filter === "all" ? stories : stories.filter((s) => s.id === filter)),

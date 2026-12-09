@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -24,9 +25,20 @@ export default function ProgrammesPage() {
         <div className="mx-auto max-w-7xl space-y-14">
           {programmeAreas.map((area) => {
             const Icon = area.Icon;
+            const subjects = area.subjects.filter((subject) => !subject.hidden);
             return (
               <div key={area.slug} id={area.slug} className="scroll-mt-28">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+                  <Link href={`/programmes/${area.slug}`} className="group relative block aspect-[16/10] overflow-hidden rounded-2xl border border-pioneer-border bg-muted shadow-sm">
+                    <Image
+                      src={area.image}
+                      alt={`${area.title} programmes at Pioneer International Campus`}
+                      fill
+                      sizes="(min-width: 1024px) 40vw, 100vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+                    />
+                  </Link>
+
                   <div className="max-w-3xl">
                     <div className="flex items-center gap-3">
                       <span className="inline-flex size-11 items-center justify-center rounded-xl bg-primary/10 text-pioneer-brand">
@@ -38,14 +50,20 @@ export default function ProgrammesPage() {
                       </div>
                     </div>
                     <p className="mb-0 mt-4 text-base leading-relaxed text-pioneer-text text-pretty">{area.description}</p>
+                    <div className="mt-4 flex flex-wrap items-center gap-3">
+                      <Badge variant="secondary" className="w-fit bg-primary/10 text-pioneer-brand">
+                        {subjects.length} Subjects
+                      </Badge>
+                      <Link href={`/programmes/${area.slug}`} className="inline-flex items-center gap-2 text-sm font-semibold text-pioneer-brand no-underline">
+                        View {area.title} Qualification
+                        <ArrowRight aria-hidden="true" className="size-4" />
+                      </Link>
+                    </div>
                   </div>
-                  <Badge variant="secondary" className="w-fit bg-primary/10 text-pioneer-brand">
-                    {area.subjects.length} Subjects
-                  </Badge>
                 </div>
 
                 <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {area.subjects.map((subject) => (
+                  {subjects.map((subject) => (
                     <Card key={subject.slug} className="h-full gap-0 border-pioneer-border py-0 shadow-sm transition-shadow hover:shadow-md motion-reduce:transition-none">
                       <CardContent className="flex h-full flex-col p-5">
                         <div className="flex items-start gap-3">
@@ -67,12 +85,6 @@ export default function ProgrammesPage() {
                       </CardContent>
                     </Card>
                   ))}
-                </div>
-                <div className="mt-5">
-                  <Link href={`/programmes/${area.slug}`} className="inline-flex items-center gap-2 text-sm font-semibold text-pioneer-brand no-underline">
-                    View {area.title} Qualification
-                    <ArrowRight aria-hidden="true" className="size-4" />
-                  </Link>
                 </div>
               </div>
             );

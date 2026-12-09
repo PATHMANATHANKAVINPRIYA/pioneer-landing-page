@@ -1,8 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   BadgeCheck,
-  BookOpen,
   BriefcaseBusiness,
   Calculator,
   GraduationCap,
@@ -14,14 +14,9 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { allProgrammeSubjects } from "@/components/programmes/programmes-data";
+import { programmeAreas } from "@/components/programmes/programmes-data";
 
-const subjectByTitle = new Map(allProgrammeSubjects.map((s) => [s.title, s]));
-
-function subjectHref(areaSlug: string, title: string) {
-  const subject = subjectByTitle.get(title);
-  return subject ? `/programmes/${subject.areaSlug}/${subject.slug}` : `/programmes/${areaSlug}`;
-}
+const areaImageById = new Map(programmeAreas.map((area) => [area.slug, area.image]));
 
 type Area = {
   id: string;
@@ -40,13 +35,7 @@ const areas: Area[] = [
     description:
       "Build practical business knowledge and leadership skills for modern workplaces and entrepreneurship.",
     Icon: BriefcaseBusiness,
-    subjects: [
-      "Business Management",
-      "Human Resource Management",
-      "Marketing & Sales",
-      "Entrepreneurship",
-      "Project Management",
-    ],
+    subjects: ["Business Management"],
     href: "/admissions/undergraduate-admissions",
     cta: "Explore Business",
   },
@@ -57,13 +46,18 @@ const areas: Area[] = [
       "Develop in-demand digital and technical skills for the fast-growing technology sector.",
     Icon: Monitor,
     subjects: [
-      "Information Technology",
-      "Cyber Security",
-      "Web Design",
-      "Software Development",
-      "Networking Fundamentals",
+      "BSc (Hons) in Management Information Technology",
+      "Certificate in Information Communication Technology",
+      "Level 3 Diploma in Information Communication Technology",
+      "Diploma In Graphic Designing",
+      "MCSA 70-740",
+      "Web Development",
+      "Certificate in Web Development",
+      "Level 4/5 Cyber Security",
+      "Level 4/5 Information Technology",
+      "Level 4/5 Networking",
     ],
-    href: "/admissions/undergraduate-admissions",
+    href: "/programmes/computing",
     cta: "Explore Computing",
   },
   {
@@ -193,43 +187,44 @@ export default function QualificationsPage() {
           </div>
 
           <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {areas.map(({ id, title, description, Icon, subjects }) => (
-              <Card key={id} id={id} className="h-full gap-0 border-pioneer-border py-0 shadow-sm">
-                <CardContent className="flex h-full flex-col p-6">
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-pioneer-brand">
-                      <Icon aria-hidden="true" className="size-6" />
-                    </span>
-                    <Badge variant="secondary" className="bg-success/15 text-success">
-                      {subjects.length} Subjects
-                    </Badge>
-                  </div>
+            {areas.map(({ id, title, description, Icon, subjects }) => {
+              const image = areaImageById.get(id);
+              return (
+                <Link key={id} id={id} href={`/programmes/${id}`} className="group block h-full no-underline">
+                  <Card className="h-full gap-0 overflow-hidden border-pioneer-border py-0 shadow-sm transition-shadow group-hover:shadow-md motion-reduce:transition-none">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted">
+                      {image && (
+                        <Image
+                          src={image}
+                          alt={`${title} qualifications at Pioneer International Campus`}
+                          fill
+                          sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+                        />
+                      )}
+                    </div>
+                    <CardContent className="flex h-full flex-col p-6">
+                      <div className="flex items-start justify-between gap-4">
+                        <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-pioneer-brand">
+                          <Icon aria-hidden="true" className="size-6" />
+                        </span>
+                        <Badge variant="secondary" className="bg-success/15 text-success">
+                          {subjects.length} Subjects
+                        </Badge>
+                      </div>
 
-                  <h3 className="mt-5 mb-0 text-2xl font-bold text-pioneer-heading">{title}</h3>
-                  <p className="mb-0 mt-3 text-sm leading-relaxed text-pioneer-text text-pretty">{description}</p>
+                      <h3 className="mt-5 mb-0 text-2xl font-bold text-pioneer-heading group-hover:text-pioneer-brand">{title}</h3>
+                      <p className="mb-0 mt-3 text-sm leading-relaxed text-pioneer-text text-pretty">{description}</p>
 
-                  <div className="mt-5">
-                    <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Related Subjects</p>
-                    <ul className="m-0 mt-3 space-y-2 p-0 list-none">
-                      {subjects.map((subject) => (
-                        <li key={subject}>
-                          <Link href={subjectHref(id, subject)} className="flex items-start gap-2 text-sm text-pioneer-text no-underline transition-colors hover:text-pioneer-brand">
-                            <BookOpen aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-pioneer-brand" />
-                            <span>{subject}</span>
-                            <ArrowRight aria-hidden="true" className="ml-auto mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <Link href={`/programmes/${id}`} className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-pioneer-brand no-underline">
-                    View Qualification
-                    <ArrowRight aria-hidden="true" className="size-4" />
-                  </Link>
-                </CardContent>
-              </Card>
-            ))}
+                      <span className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-pioneer-brand">
+                        View Qualification
+                        <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+                      </span>
+                    </CardContent>
+                  </Card>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

@@ -23,5 +23,6 @@ export default async function Page({ params }: Props) {
   const { slug } = await params;
   const area = programmeAreas.find((a) => a.slug === slug);
   if (!area) notFound();
-  return <ProgrammeAreaPage area={area} />;
+  const { Icon: _Icon, ...serializableArea } = area;
+  return <ProgrammeAreaPage area={serializableArea} />;
 }
