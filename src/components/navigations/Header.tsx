@@ -43,6 +43,7 @@ const NAV: Array<NavItem | string> = [
     children: [
       { title: "Programmes Overview", id: "academics", href: "/#academics" },
       { title: "Language Studies", id: "language-studies", href: "/language-studies" },
+      { title: "Qualifications", id: "qualifications", href: "/qualifications" },
     ],
   },
   {
