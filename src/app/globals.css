@@ -497,7 +497,7 @@ main > section:not(.pioneer-hero) {
   border-bottom: 2px solid color-mix(in srgb, var(--success-green) 70%, transparent);
 }
 
-@media (min-width: 80rem) {
+@media (min-width: 48rem) {
   #primary-navigation > ul {
     gap: 0.125rem;
   }
