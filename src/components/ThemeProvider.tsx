@@ -44,8 +44,21 @@ function getThemeSnapshot(): Theme {
   return preference === "system" ? getSystemTheme() : preference;
 }
 
+let themeTransitionTimer: ReturnType<typeof setTimeout> | undefined;
+
 function applyTheme(theme: Theme) {
-  document.documentElement.classList.toggle("dark", theme === "dark");
+  const root = document.documentElement;
+
+  // Freeze color/background transitions while the palette flips so navbar and
+  // dropdown text never lags behind its background (which makes it invisible).
+  root.classList.add("theme-switching");
+  if (themeTransitionTimer) clearTimeout(themeTransitionTimer);
+  themeTransitionTimer = setTimeout(() => {
+    root.classList.remove("theme-switching");
+    themeTransitionTimer = undefined;
+  }, 250);
+
+  root.classList.toggle("dark", theme === "dark");
 }
 
 function subscribeToPreference(onStoreChange: () => void) {

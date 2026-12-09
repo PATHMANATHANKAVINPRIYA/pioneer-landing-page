@@ -181,7 +181,7 @@ function MissionSection() {
           </p>
           <Link
             href="/about/mission-and-values"
-            className="group mt-auto inline-flex w-fit items-center gap-2 rounded-md bg-background px-4 py-2 text-xs font-semibold text-pioneer-brand transition-colors hover:bg-muted"
+            className="group mt-auto inline-flex w-fit items-center gap-2 rounded-lg bg-background px-4 py-2 text-xs font-semibold text-pioneer-brand transition-colors hover:bg-muted"
           >
             Read Full Mission Statement
             <ArrowRight

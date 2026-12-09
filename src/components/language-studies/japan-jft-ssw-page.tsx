@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowLeft, CheckCircle2, Clock3 } from "lucide-react";
+import { CheckCircle2, Clock3 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";

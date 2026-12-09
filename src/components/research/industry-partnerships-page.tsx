@@ -33,7 +33,7 @@ export default function IndustryPartnershipsPage() {
             </p>
             <h1
               id="partnerships-heading"
-              className="m-0 font-serif text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
+              className="m-0 text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
             >
               Industry Partnerships
             </h1>
@@ -44,7 +44,7 @@ export default function IndustryPartnershipsPage() {
             <dl className="m-0 mt-6 grid max-w-md grid-cols-2 gap-3">
               {stats.map(({ value, label }) => (
                 <div key={label} className="rounded-xl border border-pioneer-border bg-card px-4 py-3 shadow-sm">
-                  <dt className="font-serif text-2xl font-bold leading-none text-primary">{value}</dt>
+                  <dt className="text-2xl font-bold leading-none text-primary">{value}</dt>
                   <dd className="m-0 mt-1.5 text-xs text-pioneer-text">{label}</dd>
                 </div>
               ))}
@@ -53,7 +53,7 @@ export default function IndustryPartnershipsPage() {
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-pioneer-border shadow-md">
             <Image
-              src="/images/industry-hero.jpg"
+              src="/images/vision-mentoring.png"
               alt="Students and industry professionals collaborating at a table"
               fill
               priority
@@ -72,7 +72,7 @@ export default function IndustryPartnershipsPage() {
           </Badge>
           <h2
             id="partnerships-impact-heading"
-            className="mb-0 mt-4 font-serif text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
+            className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
           >
             Stronger Together With Industry
           </h2>

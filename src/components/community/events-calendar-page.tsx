@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -164,7 +164,7 @@ function EventCard({ event }: { event: CampusEvent }) {
 
   return (
     <li>
-      <Card className="gap-0 rounded-xl border-pioneer-border py-0 shadow-sm">
+      <Card className="gap-0 rounded-2xl border-pioneer-border py-0 shadow-sm">
         <CardContent className="flex gap-4 p-4">
           <div className="flex size-14 shrink-0 flex-col items-center justify-center rounded-xl bg-pioneer-to text-white" aria-hidden="true">
             <span className="text-lg font-bold leading-none">{start.getDate()}</span>
@@ -226,18 +226,11 @@ function ContactButtons({ subject }: { subject: string }) {
 /* ---------- page ---------- */
 
 export default function EventsCalendarPage() {
-  // Set on the client to avoid a server/client date mismatch.
-  const [today, setToday] = useState<Date | undefined>(undefined);
-  const [date, setDate] = useState<Date | undefined>(undefined);
-  const [month, setMonth] = useState<Date | undefined>(undefined);
+  // Compute on first client render to avoid a server/client date mismatch.
+  const [today] = useState<Date>(() => new Date());
+  const [date, setDate] = useState<Date | undefined>(() => new Date());
+  const [month, setMonth] = useState<Date | undefined>(() => new Date());
   const [category, setCategory] = useState<"all" | Category>("all");
-
-  useEffect(() => {
-    const now = new Date();
-    setToday(now);
-    setDate(now);
-    setMonth(now);
-  }, []);
 
   const filtered = useMemo(
     () => events.filter((e) => category === "all" || e.category === category),
@@ -277,7 +270,7 @@ export default function EventsCalendarPage() {
             </p>
             <h1
               id="events-heading"
-              className="m-0 font-serif text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
+              className="m-0 text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
             >
               Events Calendar
             </h1>
@@ -345,7 +338,7 @@ export default function EventsCalendarPage() {
                     <Icon aria-hidden="true" className="size-5" />
                   </span>
                   <div>
-                    <h2 className="m-0 font-serif text-xl font-bold leading-snug text-pioneer-heading">{title}</h2>
+                    <h2 className="m-0 text-xl font-bold leading-snug text-pioneer-heading">{title}</h2>
                     <p className="mb-0 mt-1.5 text-sm leading-relaxed text-pioneer-text text-pretty">{description}</p>
                   </div>
                 </CardContent>
@@ -361,7 +354,7 @@ export default function EventsCalendarPage() {
           <Badge variant="secondary" className="bg-success/15 text-success">Plan Your Month</Badge>
           <h2
             id="events-plan-heading"
-            className="mb-0 mt-4 font-serif text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
+            className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
           >
             What’s on campus
           </h2>
@@ -437,7 +430,7 @@ export default function EventsCalendarPage() {
               <p className="m-0 text-xs font-semibold uppercase tracking-[0.16em] text-success">
                 {isToday ? "Today" : "Selected date"}
               </p>
-              <h3 className="mb-0 mt-1 font-serif text-2xl font-bold text-pioneer-heading">
+              <h3 className="mb-0 mt-1 text-2xl font-bold text-pioneer-heading">
                 {selectedLabel ?? "Select a date"}
               </h3>
 
@@ -449,7 +442,7 @@ export default function EventsCalendarPage() {
                 </ul>
               ) : (
                 selectedKey && (
-                  <Card className="mt-5 gap-0 rounded-xl border-dashed border-pioneer-border bg-muted py-0 shadow-none">
+                  <Card className="mt-5 gap-0 rounded-2xl border-dashed border-pioneer-border bg-muted py-0 shadow-none">
                     <CardContent className="p-6">
                       <p className="m-0 text-base font-semibold text-pioneer-heading">
                         {isToday ? "No programmes scheduled for today" : "No programmes scheduled for this date"}
@@ -465,7 +458,7 @@ export default function EventsCalendarPage() {
 
               {/* Upcoming */}
               <div className="mt-10">
-                <h3 className="m-0 font-serif text-xl font-bold text-pioneer-heading">Upcoming programmes</h3>
+                <h3 className="m-0 text-xl font-bold text-pioneer-heading">Upcoming programmes</h3>
                 {upcoming.length > 0 ? (
                   <ul className="m-0 mt-4 flex list-none flex-col gap-3 p-0">
                     {upcoming.map((e) => (
@@ -486,7 +479,7 @@ export default function EventsCalendarPage() {
       {/* Related pages */}
       <section className="border-t border-pioneer-border bg-muted px-4 py-12 sm:px-8 sm:py-16" aria-labelledby="events-related-heading">
         <div className="mx-auto max-w-6xl">
-          <h2 id="events-related-heading" className="m-0 font-serif text-2xl font-bold text-pioneer-heading sm:text-3xl">
+          <h2 id="events-related-heading" className="m-0 text-2xl font-bold text-pioneer-heading sm:text-3xl">
             Keep exploring
           </h2>
           <ul className="m-0 mt-6 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
@@ -494,7 +487,7 @@ export default function EventsCalendarPage() {
               <li key={title}>
                 <Link
                   href={href}
-                  className="group flex h-full items-center gap-4 rounded-xl border border-pioneer-border bg-card p-4 no-underline shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
+                  className="group flex h-full items-center gap-4 rounded-2xl border border-pioneer-border bg-card p-4 no-underline shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
                 >
                   <span
                     className={cn(

@@ -81,7 +81,7 @@ export default function AlumniNetworkPage() {
     <main>
       {/* Full-bleed hero */}
       <section className="relative isolate overflow-hidden bg-pioneer-to text-white" aria-labelledby="alumni-heading">
-        <Image src="/images/alumni-hero.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
+        <Image src="/images/mission-campus.png" alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-pioneer-to via-pioneer-to/80 to-pioneer-to/20" />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-pioneer-to/60 to-transparent" />
 
@@ -93,7 +93,7 @@ export default function AlumniNetworkPage() {
 
           <h1
             id="alumni-heading"
-            className="mb-0 mt-5 max-w-3xl font-serif text-5xl font-bold leading-[1.02] text-white text-balance sm:text-7xl"
+            className="mb-0 mt-5 max-w-3xl text-5xl font-bold leading-[1.02] text-white text-balance sm:text-7xl"
           >
             One Pioneer journey, a{" "}
             <span className="relative inline-block">
@@ -138,7 +138,7 @@ export default function AlumniNetworkPage() {
                 <article className="group relative h-full overflow-hidden rounded-2xl border border-pioneer-border bg-card p-6 shadow-lg transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                   <span
                     className={cn(
-                      "pointer-events-none absolute right-4 top-2 select-none font-serif text-6xl font-bold leading-none",
+                      "pointer-events-none absolute right-4 top-2 select-none text-6xl font-bold leading-none",
                       a.num
                     )}
                     aria-hidden="true"
@@ -148,7 +148,7 @@ export default function AlumniNetworkPage() {
                   <span className={cn("relative inline-flex size-11 items-center justify-center rounded-xl", a.chip)}>
                     <Icon aria-hidden="true" className="size-5" />
                   </span>
-                  <h2 className="mb-0 mt-5 font-serif text-xl font-bold leading-snug text-pioneer-heading">{title}</h2>
+                  <h2 className="mb-0 mt-5 text-xl font-bold leading-snug text-pioneer-heading">{title}</h2>
                   <p className="mb-0 mt-2 text-sm leading-relaxed text-pioneer-text text-pretty">{description}</p>
                   <span
                     className={cn(
@@ -178,7 +178,7 @@ export default function AlumniNetworkPage() {
             </p>
             <h2
               id="alumni-touch-heading"
-              className="mb-0 mt-4 font-serif text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
+              className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
             >
               Be part of the Pioneer story
             </h2>
@@ -190,7 +190,7 @@ export default function AlumniNetworkPage() {
               <li>
                 <a
                   href={CONTACT_PHONE_HREF}
-                  className="group flex items-center gap-4 rounded-xl border border-pioneer-border bg-card p-4 no-underline shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
+                  className="group flex items-center gap-4 rounded-2xl border border-pioneer-border bg-card p-4 no-underline shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
                 >
                   <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                     <Phone aria-hidden="true" className="size-5" />
@@ -204,7 +204,7 @@ export default function AlumniNetworkPage() {
               <li>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="group flex items-center gap-4 rounded-xl border border-pioneer-border bg-card p-4 no-underline shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
+                  className="group flex items-center gap-4 rounded-2xl border border-pioneer-border bg-card p-4 no-underline shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
                 >
                   <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-success/10 text-success">
                     <Mail aria-hidden="true" className="size-5" />
@@ -223,7 +223,7 @@ export default function AlumniNetworkPage() {
             className="rounded-2xl border border-pioneer-border bg-card p-6 shadow-lg sm:p-8"
             aria-labelledby="alumni-form-heading"
           >
-            <h3 id="alumni-form-heading" className="m-0 font-serif text-2xl font-bold text-pioneer-heading">
+            <h3 id="alumni-form-heading" className="m-0 text-2xl font-bold text-pioneer-heading">
               Share an alumni update
             </h3>
             <p className="mb-0 mt-1.5 text-sm text-pioneer-text">
@@ -270,7 +270,7 @@ export default function AlumniNetworkPage() {
       {/* Keep exploring */}
       <section className="border-t border-pioneer-border bg-muted px-4 py-14 sm:px-8 sm:py-16" aria-labelledby="alumni-related-heading">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <h2 id="alumni-related-heading" className="m-0 font-serif text-2xl font-bold text-pioneer-heading sm:text-3xl">
+          <h2 id="alumni-related-heading" className="m-0 text-2xl font-bold text-pioneer-heading sm:text-3xl">
             Keep exploring Pioneer
           </h2>
           <ul className="m-0 flex list-none flex-wrap gap-3 p-0">

@@ -52,7 +52,7 @@ export default function VisitCampusPage() {
             </p>
             <h1
               id="visit-campus-heading"
-              className="m-0 font-serif text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
+              className="m-0 text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
             >
               Visit Campus
             </h1>
@@ -92,7 +92,7 @@ export default function VisitCampusPage() {
             </Badge>
             <h2
               id="visit-future-heading"
-              className="mb-0 mt-4 font-serif text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
+              className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
             >
               See Your Future
               <br className="hidden sm:block" /> Up Close
@@ -140,7 +140,7 @@ export default function VisitCampusPage() {
         <div className="mx-auto max-w-6xl">
           <h2
             id="visit-related-heading"
-            className="m-0 font-serif text-2xl font-bold text-pioneer-heading sm:text-3xl"
+            className="m-0 text-2xl font-bold text-pioneer-heading sm:text-3xl"
           >
             Before You Visit
           </h2>
@@ -152,7 +152,7 @@ export default function VisitCampusPage() {
               <li key={title}>
                 <Link
                   href={href}
-                  className="group flex h-full flex-col gap-3 rounded-xl border border-pioneer-border bg-card p-4 no-underline shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
+                  className="group flex h-full flex-col gap-3 rounded-2xl border border-pioneer-border bg-card p-4 no-underline shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
                 >
                   <span className={cn("inline-flex size-9 items-center justify-center rounded-lg", CHIP[i % 2])}>
                     <Icon aria-hidden="true" className="size-4" />
@@ -179,7 +179,7 @@ export default function VisitCampusPage() {
       <section className="bg-pioneer-to px-4 py-12 text-pioneer-foreground sm:px-8 sm:py-14" aria-labelledby="visit-cta-heading">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div>
-            <h2 id="visit-cta-heading" className="m-0 font-serif text-3xl font-bold text-white text-balance">
+            <h2 id="visit-cta-heading" className="m-0 text-3xl font-bold text-white text-balance">
               Ready to step inside Pioneer?
             </h2>
             <p className="mb-0 mt-2 max-w-xl text-white/85 text-pretty">

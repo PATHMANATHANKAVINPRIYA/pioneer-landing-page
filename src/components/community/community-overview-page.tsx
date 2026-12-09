@@ -124,7 +124,7 @@ function initials(name: string) {
 
 function FacultyPanel({ faculty }: { faculty: Faculty }) {
   const [query, setQuery] = useState("");
-  const members = faculty.members ?? [];
+  const members = useMemo(() => faculty.members ?? [], [faculty.members]);
 
   const visibleMembers = useMemo(() => {
     const q = query.trim().toLowerCase();

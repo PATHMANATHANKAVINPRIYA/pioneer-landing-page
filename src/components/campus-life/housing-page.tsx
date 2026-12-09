@@ -100,7 +100,7 @@ function HousingHero() {
           <div className="home-reveal home-reveal-delay-2 mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/#contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground no-underline transition-colors hover:bg-primary/90"
+              className="group inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground no-underline transition-colors hover:bg-primary/90"
             >
               Ask about accommodation
               <ArrowRight

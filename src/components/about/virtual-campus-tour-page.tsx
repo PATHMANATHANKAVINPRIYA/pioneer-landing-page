@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Building2, GraduationCap, MapPin, PlayCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -43,10 +44,12 @@ export default function VirtualCampusTourPage() {
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-start">
           <Card className="gap-0 overflow-hidden border-pioneer-border py-0 shadow-sm">
             <div className="relative aspect-video w-full bg-primary/10">
-              <img
-                src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80"
+              <Image
+                src="/images/mission-campus.png"
                 alt="Pioneer campus building and learning environment"
-                className="h-full w-full object-cover"
+                fill
+                sizes="(min-width: 1024px) 720px, 100vw"
+                className="object-cover"
               />
               <div className="absolute inset-0 flex items-center justify-center bg-primary/20">
                 <div className="inline-flex items-center gap-3 rounded-full bg-background/95 px-5 py-3 text-pioneer-heading shadow-sm">

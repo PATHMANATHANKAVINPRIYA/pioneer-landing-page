@@ -29,7 +29,7 @@ export default function FinancialAidPage() {
             </p>
             <h1
               id="financial-aid-heading"
-              className="m-0 font-serif text-4xl font-bold leading-[1.08] text-white text-balance sm:text-6xl"
+              className="m-0 text-4xl font-bold leading-[1.08] text-white text-balance sm:text-6xl"
             >
               Financial Aid
               <br className="hidden sm:block" /> &amp; Scholarships
@@ -68,7 +68,7 @@ export default function FinancialAidPage() {
             </Badge>
             <h2
               id="financial-support-heading"
-              className="mb-0 mt-4 font-serif text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
+              className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
             >
               Support That Helps
               <br className="hidden sm:block" /> You Move Forward

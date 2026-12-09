@@ -273,7 +273,7 @@ export default function StudyAbroadPage() {
           </div>
           <Link
             href="/apply-now"
-            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-pioneer-brand no-underline transition-colors hover:bg-white/90"
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-primary no-underline transition-colors hover:bg-white/90"
           >
             Apply Now
             <ArrowRight aria-hidden="true" className="size-4" />

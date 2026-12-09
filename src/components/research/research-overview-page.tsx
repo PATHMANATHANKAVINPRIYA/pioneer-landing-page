@@ -101,7 +101,7 @@ function SectionHead({
       <Badge variant="secondary" className="bg-success/15 text-success">{kicker}</Badge>
       <h2
         id={id}
-        className="mb-0 mt-4 font-serif text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
+        className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
       >
         {title}
       </h2>
@@ -128,7 +128,7 @@ export default function ResearchOverviewPage() {
             </p>
             <h1
               id="research-overview-heading"
-              className="m-0 font-serif text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
+              className="m-0 text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
             >
               Research Overview
             </h1>
@@ -154,7 +154,7 @@ export default function ResearchOverviewPage() {
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-pioneer-border shadow-md">
             <Image
-              src="/images/research-overview-hero.jpg"
+              src="/images/accreditation-library.png"
               alt="Researchers collaborating around a table with laptops"
               fill
               priority
@@ -174,7 +174,7 @@ export default function ResearchOverviewPage() {
             </Badge>
             <h2
               id="innovation-tomorrow-heading"
-              className="mb-0 mt-4 font-serif text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
+              className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
             >
               Turning Knowledge Into Meaningful Impact
             </h2>
@@ -191,7 +191,7 @@ export default function ResearchOverviewPage() {
               <li key={item.label}>
                 <Card className="h-full gap-0 border-pioneer-border bg-muted py-0 shadow-sm">
                   <CardContent className="flex flex-col gap-1 p-4">
-                    <p className={cn("m-0 font-serif text-2xl font-bold leading-tight", TEXT[tone(i)])}>
+                    <p className={cn("m-0 text-2xl font-bold leading-tight", TEXT[tone(i)])}>
                       {item.value}
                     </p>
                     <p className="m-0 text-xs leading-snug text-pioneer-text">{item.label}</p>
@@ -286,7 +286,7 @@ export default function ResearchOverviewPage() {
                 <Card className="h-full gap-0 border-pioneer-border py-0 shadow-sm transition-shadow hover:shadow-md motion-reduce:transition-none">
                   <CardContent className="flex h-full flex-col gap-3 p-6">
                     <Badge variant="secondary" className="w-fit bg-success/15 text-success">Featured Project</Badge>
-                    <h3 className="m-0 font-serif text-xl font-bold leading-snug text-pioneer-heading">{project.title}</h3>
+                    <h3 className="m-0 text-xl font-bold leading-snug text-pioneer-heading">{project.title}</h3>
                     <p className="m-0 text-sm leading-relaxed text-pioneer-text text-pretty">{project.description}</p>
                     <p className="m-0 mt-auto flex items-center gap-2 border-t border-pioneer-border pt-4 text-xs font-medium text-primary">
                       <UserRound aria-hidden="true" className="size-4 shrink-0" />
@@ -309,7 +309,7 @@ export default function ResearchOverviewPage() {
             </p>
             <h2
               id="innovation-hub-heading"
-              className="mb-0 mt-3 font-serif text-3xl font-bold leading-tight text-white text-balance sm:text-4xl"
+              className="mb-0 mt-3 text-3xl font-bold leading-tight text-white text-balance sm:text-4xl"
             >
               From Research to Real-World Impact
             </h2>
@@ -340,8 +340,8 @@ export default function ResearchOverviewPage() {
             </div>
             <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0">
               {innovationStats.map((item) => (
-                <li key={item.label} className="rounded-xl border border-white/15 bg-white/10 p-4">
-                  <p className="m-0 font-serif text-2xl font-bold leading-tight text-white">{item.value}</p>
+                <li key={item.label} className="rounded-2xl border border-white/15 bg-white/10 p-4">
+                  <p className="m-0 text-2xl font-bold leading-tight text-white">{item.value}</p>
                   <p className="m-0 mt-1 text-xs text-white/80">{item.label}</p>
                 </li>
               ))}

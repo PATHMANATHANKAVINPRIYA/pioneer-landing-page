@@ -46,7 +46,7 @@ export default function InnovationHubPage() {
             </p>
             <h1
               id="innovation-hub-heading"
-              className="m-0 font-serif text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
+              className="m-0 text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
             >
               Innovation Hub
             </h1>
@@ -61,7 +61,7 @@ export default function InnovationHubPage() {
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-pioneer-border shadow-md">
             <Image
-              src="/images/innovation-hero.jpg"
+              src="/images/pioneer-learning-hero.png"
               alt="Students and faculty collaborating at the Innovation Hub"
               fill
               priority
@@ -81,7 +81,7 @@ export default function InnovationHubPage() {
             </Badge>
             <h2
               id="innovation-impact-heading"
-              className="mb-0 mt-4 font-serif text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
+              className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
             >
               Pioneer Innovation Hub
             </h2>
@@ -110,7 +110,7 @@ export default function InnovationHubPage() {
               <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0">
                 {stats.map(({ value, label, tone }) => (
                   <li key={label} className="rounded-xl border border-pioneer-border bg-muted px-4 py-4">
-                    <p className={`m-0 font-serif text-2xl font-bold leading-tight ${TEXT[tone]}`}>{value}</p>
+                    <p className={`m-0 text-2xl font-bold leading-tight ${TEXT[tone]}`}>{value}</p>
                     <p className="m-0 mt-1 text-xs leading-snug text-pioneer-text">{label}</p>
                   </li>
                 ))}

@@ -1,17 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 import {
   ArrowRight,
   CalendarDays,
   ChevronDown,
   CircleCheckBig,
-  FileText,
-  GraduationCap,
-  Landmark,
-  MapPin,
-  Users,
-  Wallet,
-  type LucideIcon,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -22,57 +14,6 @@ const stats: Array<{ value: string; label: string; percent?: number }> = [
   { value: "85,000+", label: "Applications Annually" },
   { value: "92%", label: "Receive Financial Aid", percent: 92 },
   { value: "50+", label: "Countries Represented" },
-];
-
-const exploreItems: Array<{ title: string; subtitle: string; description: string; href: string; Icon: LucideIcon }> = [
-  {
-    title: "Undergraduate",
-    subtitle: "Diploma, HND & Degree Pathways",
-    description:
-      "Explore foundation, diploma, HND, and undergraduate pathways designed to build practical knowledge and prepare you for further academic progression.",
-    href: "/admissions/undergraduate-admissions",
-    Icon: GraduationCap,
-  },
-  {
-    title: "Graduate",
-    subtitle: "Master’s, PGD & Doctorate Programmes",
-    description:
-      "Advance your academic and professional journey through postgraduate diplomas, Master’s programmes, MBA pathways, and doctoral studies.",
-    href: "/admissions/graduate-admissions",
-    Icon: Landmark,
-  },
-  {
-    title: "International Students",
-    subtitle: "International Study Opportunities",
-    description:
-      "Discover internationally aligned qualifications and academic pathways designed to support learners seeking globally focused education and progression opportunities.",
-    href: "/admissions/international-students",
-    Icon: Users,
-  },
-  {
-    title: "Financial Aid",
-    subtitle: "Flexible Fees & Support Options",
-    description:
-      "Explore available fee structures, payment options, special offers, and financial support opportunities to help you plan your education.",
-    href: "/admissions/financial-aid-scholarships",
-    Icon: Wallet,
-  },
-  {
-    title: "Experience Pioneer in Kandy",
-    subtitle: "Visit Campus",
-    description:
-      "Visit Pioneer International Campus, explore our learning environment, meet our team, and discover the opportunities available to you.",
-    href: "/admissions/visit-campus",
-    Icon: MapPin,
-  },
-  {
-    title: "Tuition & Costs",
-    subtitle: "Understand Your Study Investment",
-    description:
-      "Get clear information about programme fees, payment options, duration, and other costs to help you plan your studies with confidence.",
-    href: "/admissions/tuition-costs",
-    Icon: FileText,
-  },
 ];
 
 const steps = [
@@ -114,7 +55,6 @@ const optionalMaterials = [
 type Tone = "blue" | "green";
 const tone = (i: number): Tone => (i % 2 === 0 ? "blue" : "green");
 
-const CHIP: Record<Tone, string> = { blue: "bg-primary/10 text-primary", green: "bg-success/10 text-success" };
 const TEXT: Record<Tone, string> = { blue: "text-primary", green: "text-success" };
 const SOLID: Record<Tone, string> = { blue: "bg-primary text-primary-foreground", green: "bg-success text-success-foreground" };
 const DOT: Record<Tone, string> = { blue: "bg-primary", green: "bg-success" };
@@ -157,7 +97,7 @@ function SectionHead({ kicker, id, title, text }: { kicker: string; id: string; 
       <Badge variant="secondary" className="bg-success/15 text-success">{kicker}</Badge>
       <h2
         id={id}
-        className="mb-0 mt-4 font-serif text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
+        className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
       >
         {title}
       </h2>
@@ -200,7 +140,7 @@ export default function AdmissionsOverviewPage() {
             </p>
             <h1
               id="admissions-heading"
-              className="m-0 font-serif text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
+              className="m-0 text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
             >
               How to Apply
             </h1>
@@ -230,7 +170,7 @@ export default function AdmissionsOverviewPage() {
             <Badge variant="secondary" className="bg-success/15 text-success">Admissions</Badge>
             <h2
               id="future-starts-heading"
-              className="mb-0 mt-4 font-serif text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
+              className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
             >
               Your Future Starts with Pioneer
             </h2>
@@ -250,14 +190,14 @@ export default function AdmissionsOverviewPage() {
                         <div className="flex items-center gap-3">
                           <Ring percent={item.percent} color={t} />
                           <div>
-                            <p className={cn("m-0 font-serif text-2xl font-bold leading-tight", TEXT[t])}>{item.value}</p>
+                            <p className={cn("m-0 text-2xl font-bold leading-tight", TEXT[t])}>{item.value}</p>
                             <p className="m-0 text-xs leading-snug text-pioneer-text">{item.label}</p>
                           </div>
                         </div>
                       ) : (
                         <>
                           <div className="flex items-baseline justify-between gap-3">
-                            <p className={cn("m-0 font-serif text-2xl font-bold leading-tight", TEXT[t])}>{item.value}</p>
+                            <p className={cn("m-0 text-2xl font-bold leading-tight", TEXT[t])}>{item.value}</p>
                             <p className="m-0 text-right text-xs leading-snug text-pioneer-text">{item.label}</p>
                           </div>
                           {/* decorative only, not data */}
@@ -297,7 +237,7 @@ export default function AdmissionsOverviewPage() {
                     <li key={step.title} className="contents">
                       <div
                         className={cn(
-                          "relative flex h-full flex-col gap-2.5 rounded-xl border p-4",
+                          "relative flex h-full flex-col gap-2.5 rounded-2xl border p-4",
                           isLast ? "border-success/50 bg-success/10" : "border-pioneer-border bg-muted"
                         )}
                       >
@@ -355,7 +295,7 @@ export default function AdmissionsOverviewPage() {
             </span>
             <h2
               id="deadlines-heading"
-              className="m-0 font-serif text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
+              className="m-0 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
             >
               Important Deadlines
             </h2>
@@ -419,7 +359,7 @@ export default function AdmissionsOverviewPage() {
           <Card className="gap-0 border-pioneer-border py-0 shadow-sm">
             <CardContent className="p-6 sm:p-8">
               <p className="m-0 text-[11px] font-semibold uppercase tracking-wider text-success">Application Requirements</p>
-              <h2 className="mb-0 mt-2 font-serif text-2xl font-bold leading-tight text-pioneer-heading text-balance sm:text-3xl">
+              <h2 className="mb-0 mt-2 text-2xl font-bold leading-tight text-pioneer-heading text-balance sm:text-3xl">
                 Required Materials
               </h2>
               <ul className="m-0 mt-5 flex list-none flex-col gap-3 p-0">
@@ -436,7 +376,7 @@ export default function AdmissionsOverviewPage() {
           <Card className="gap-0 border-pioneer-border py-0 shadow-sm">
             <CardContent className="p-6 sm:p-8">
               <p className="m-0 text-[11px] font-semibold uppercase tracking-wider text-primary">Application Requirements</p>
-              <h2 className="mb-0 mt-2 font-serif text-2xl font-bold leading-tight text-pioneer-heading text-balance sm:text-3xl">
+              <h2 className="mb-0 mt-2 text-2xl font-bold leading-tight text-pioneer-heading text-balance sm:text-3xl">
                 Optional Materials
               </h2>
               <ul className="m-0 mt-5 flex list-none flex-col gap-3 p-0">
