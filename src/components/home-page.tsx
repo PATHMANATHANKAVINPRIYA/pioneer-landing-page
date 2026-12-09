@@ -293,12 +293,12 @@ function AdmissionsSection() {
 
 const qualificationAreas = [
   { title: "Business", href: "/qualifications#business" },
-  { title: "Computing", href: "/qualifications#computing" },
-  { title: "Accountancy", href: "/qualifications#accountancy" },
-  { title: "Education", href: "/qualifications#education" },
-  { title: "Health", href: "/qualifications#health" },
+  { title: "Computing", href: "/qualifications/computing" },
+  { title: "Accountancy", href: "/qualifications/accountancy" },
+  { title: "Education", href: "/qualifications/education" },
+  { title: "Health", href: "/qualifications/health" },
   { title: "Language", href: "/qualifications#language" },
-  { title: "Modeling", href: "/qualifications#modeling" },
+  { title: "Modeling", href: "/qualifications/modeling" },
 ];
 
 function QualificationsSection() {
@@ -404,7 +404,7 @@ function EventsSection() {
         <div className="mt-8 grid gap-4 lg:grid-cols-2">
           {[
             { day: "15", month: "Jan", title: "HND IN CYBER SECURITY", location: "ONLINE / PHYSICAL" },
-            { day: "10", month: "Jan", title: "Diploma in Fashion Modeling", location: "PIONEER INTERNATIONAL CAMPUS - KANDY , SRI LANKA" },
+            { day: "10", month: "Jan", title: "Diploma in Professional Modeling", location: "PIONEER INTERNATIONAL CAMPUS - KANDY , SRI LANKA" },
           ].map((event) => (
             <article
               key={event.title}

@@ -41,9 +41,14 @@ const NAV: Array<NavItem | string> = [
   {
     title: "Programmes",
     children: [
-      { title: "Programmes Overview", id: "academics", href: "/#academics" },
-      { title: "Language Studies", id: "language-studies", href: "/language-studies" },
       { title: "Qualifications", id: "qualifications", href: "/qualifications" },
+      { title: "Business", id: "programmes-business", href: "/qualifications/business" },
+      { title: "Computing", id: "programmes-computing", href: "/qualifications/computing" },
+      { title: "Accountancy", id: "programmes-accountancy", href: "/qualifications/accountancy" },
+      { title: "Education", id: "programmes-education", href: "/qualifications/education" },
+      { title: "Health", id: "programmes-health", href: "/qualifications/health" },
+      { title: "Language Studies", id: "language-studies", href: "/language-studies" },
+      { title: "Modeling", id: "programmes-modeling", href: "/qualifications/modeling" },
     ],
   },
   {
@@ -69,7 +74,7 @@ const NAV: Array<NavItem | string> = [
           { title: "Space Exploration", id: "focus-space-exploration", href: "/research/focus-areas/space-exploration" },
         ],
       },
-      
+
     ],
   },
   {
@@ -269,13 +274,11 @@ function NavEntry({
       }}
     >
       <div
-        className={`flex items-center ${
-          isTop
-            ? `rounded-xl transition-colors md:rounded-full ${
-                active ? "bg-secondary" : "hover:bg-secondary md:focus-within:bg-secondary"
-              }`
+        className={`flex items-center ${isTop
+            ? `rounded-xl transition-colors md:rounded-full ${active ? "bg-secondary" : "hover:bg-secondary md:focus-within:bg-secondary"
+            }`
             : "gap-0.5"
-        }`}
+          }`}
       >
         <Link
           href={getHref(item)}
@@ -287,23 +290,20 @@ function NavEntry({
           className={[
             "flex min-h-10 flex-1 items-center whitespace-nowrap rounded-xl px-3 py-2 text-[15px] no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring focus-visible:ring-inset",
             isTop
-              ? `font-medium md:min-h-9 md:flex-none md:justify-center md:gap-0.5 md:rounded-full md:px-1.5 md:py-1.5 md:text-[11px] lg:gap-1 lg:px-2 lg:text-[13px] ${
-                  active ? "text-pioneer-brand" : "text-foreground/80 hover:text-pioneer-brand"
-                }`
-              : `text-sm ${
-                  active
-                    ? "bg-secondary font-medium text-pioneer-brand"
-                    : "text-popover-foreground/80 hover:bg-secondary hover:text-pioneer-brand"
-                }`,
+              ? `font-medium md:min-h-9 md:flex-none md:justify-center md:gap-0.5 md:rounded-full md:px-1.5 md:py-1.5 md:text-[11px] lg:gap-1 lg:px-2 lg:text-[13px] ${active ? "text-pioneer-brand" : "text-foreground/80 hover:text-pioneer-brand"
+              }`
+              : `text-sm ${active
+                ? "bg-secondary font-medium text-pioneer-brand"
+                : "text-popover-foreground/80 hover:bg-secondary hover:text-pioneer-brand"
+              }`,
           ].join(" ")}
         >
           {item.title}
           {hasChildren && (
             <ChevronDown
               aria-hidden="true"
-              className={`hidden size-3.5 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none md:block ${
-                submenuOpen ? "rotate-180" : ""
-              }`}
+              className={`hidden size-3.5 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none md:block ${submenuOpen ? "rotate-180" : ""
+                }`}
             />
           )}
         </Link>
@@ -321,9 +321,8 @@ function NavEntry({
           >
             <ChevronDown
               aria-hidden="true"
-              className={`size-4 transition-transform duration-200 motion-reduce:transition-none ${
-                submenuOpen ? "rotate-180" : ""
-              }`}
+              className={`size-4 transition-transform duration-200 motion-reduce:transition-none ${submenuOpen ? "rotate-180" : ""
+                }`}
             />
           </button>
         )}
@@ -398,9 +397,8 @@ function ThemeMenu() {
             type="button"
             aria-pressed={preference === value}
             onClick={() => chooseTheme(value)}
-            className={`flex min-h-10 items-center gap-3 rounded-lg px-3 text-left text-sm transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-              preference === value ? "bg-muted font-medium text-pioneer-brand" : "text-popover-foreground"
-            }`}
+            className={`flex min-h-10 items-center gap-3 rounded-lg px-3 text-left text-sm transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${preference === value ? "bg-muted font-medium text-pioneer-brand" : "text-popover-foreground"
+              }`}
           >
             <Icon aria-hidden="true" className="size-4 shrink-0" />
             {label}
@@ -511,9 +509,8 @@ export default function Header() {
           <nav
             id="primary-navigation"
             aria-label="Primary navigation"
-            className={`${
-              open ? "flex" : "hidden"
-            } absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-7rem)] flex-col gap-2 overflow-y-auto overscroll-contain border-b border-border bg-background p-3 shadow-[0_28px_50px_-24px_rgba(17,24,39,0.45)] md:static md:flex md:max-h-none md:flex-1 md:flex-row md:items-center md:justify-center md:overflow-visible md:border-0 md:bg-transparent md:p-0 md:shadow-none`}
+            className={`${open ? "flex" : "hidden"
+              } absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-7rem)] flex-col gap-2 overflow-y-auto overscroll-contain border-b border-border bg-background p-3 shadow-[0_28px_50px_-24px_rgba(17,24,39,0.45)] md:static md:flex md:max-h-none md:flex-1 md:flex-row md:items-center md:justify-center md:overflow-visible md:border-0 md:bg-transparent md:p-0 md:shadow-none`}
           >
             <NavItems items={NAV} pathname={pathname} onNavigate={() => setOpen(false)} />
 

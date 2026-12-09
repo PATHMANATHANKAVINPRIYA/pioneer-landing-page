@@ -1,146 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BadgeCheck,
-  BriefcaseBusiness,
-  Calculator,
-  GraduationCap,
-  HeartPulse,
-  Languages,
-  Monitor,
-  Sparkles,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, BadgeCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { programmeAreas } from "@/components/programmes/programmes-data";
-
-const areaImageById = new Map(programmeAreas.map((area) => [area.slug, area.image]));
-
-type Area = {
-  id: string;
-  title: string;
-  description: string;
-  Icon: LucideIcon;
-  subjects: string[];
-  href: string;
-  cta: string;
-};
-
-const areas: Area[] = [
-  {
-    id: "business",
-    title: "Business",
-    description:
-      "Build practical business knowledge and leadership skills for modern workplaces and entrepreneurship.",
-    Icon: BriefcaseBusiness,
-    subjects: ["Business Management"],
-    href: "/admissions/undergraduate-admissions",
-    cta: "Explore Business",
-  },
-  {
-    id: "computing",
-    title: "Computing",
-    description:
-      "Develop in-demand digital and technical skills for the fast-growing technology sector.",
-    Icon: Monitor,
-    subjects: [
-      "BSc (Hons) in Management Information Technology",
-      "Certificate in Information Communication Technology",
-      "Level 3 Diploma in Information Communication Technology",
-      "Diploma In Graphic Designing",
-      "MCSA 70-740",
-      "Web Development",
-      "Certificate in Web Development",
-      "Level 4/5 Cyber Security",
-      "Level 4/5 Information Technology",
-      "Level 4/5 Networking",
-    ],
-    href: "/programmes/computing",
-    cta: "Explore Computing",
-  },
-  {
-    id: "accountancy",
-    title: "Accountancy",
-    description:
-      "Gain a strong foundation in accounting practices, finance, and business decision-making.",
-    Icon: Calculator,
-    subjects: [
-      "Computerized Accounting",
-      "Financial Accounting",
-      "Bookkeeping",
-      "Business Finance",
-      "Payroll & Tax Basics",
-    ],
-    href: "/admissions/undergraduate-admissions",
-    cta: "Explore Accountancy",
-  },
-  {
-    id: "education",
-    title: "Education",
-    description:
-      "Prepare for a meaningful career in teaching, training, and educational support.",
-    Icon: GraduationCap,
-    subjects: [
-      "Early Childhood Education",
-      "Teaching & Learning Methods",
-      "Classroom Management",
-      "Educational Psychology",
-      "Child Development",
-    ],
-    href: "/admissions/undergraduate-admissions",
-    cta: "Explore Education",
-  },
-  {
-    id: "health",
-    title: "Health",
-    description:
-      "Learn essential knowledge and skills for health, wellbeing, and care-related pathways.",
-    Icon: HeartPulse,
-    subjects: [
-      "Health & Social Care",
-      "Public Health Basics",
-      "Wellbeing & Support",
-      "Healthcare Administration",
-      "First Aid & Safety Awareness",
-    ],
-    href: "/admissions/undergraduate-admissions",
-    cta: "Explore Health",
-  },
-  {
-    id: "language",
-    title: "Language",
-    description:
-      "Improve communication skills and open doors to global study and career opportunities.",
-    Icon: Languages,
-    subjects: [
-      "Diploma in English",
-      "IELTS Preparation",
-      "Japanese Language (JFT / SSW Pathway)",
-      "Spoken English",
-      "Academic English",
-    ],
-    href: "/language-studies",
-    cta: "Explore Language",
-  },
-  {
-    id: "modeling",
-    title: "Modeling",
-    description:
-      "Build confidence, professionalism, and practical skills for the fashion and modeling industry.",
-    Icon: Sparkles,
-    subjects: [
-      "Fashion Modeling",
-      "Runway & Presentation",
-      "Personal Grooming",
-      "Confidence & Communication",
-      "Portfolio Development",
-    ],
-    href: "/admissions/undergraduate-admissions",
-    cta: "Explore Modeling",
-  },
-];
+import { allQualifications, getQualificationHref, qualificationAreas } from "@/lib/qualifications-data";
+import { cn } from "@/lib/utils";
 
 const highlights = [
   "Internationally recognized UK pathways",
@@ -149,36 +14,64 @@ const highlights = [
   "Supportive student guidance",
 ];
 
+const PREVIEW_COUNT = 2;
+
 export default function QualificationsPage() {
   return (
     <main>
-      <section className="bg-muted px-4 py-10 sm:px-8 sm:py-16">
-        <div className="mx-auto max-w-7xl">
-          <Badge variant="secondary" className="bg-success/15 text-success">Qualifications</Badge>
-          <p className="home-kicker m-0 mb-3 mt-5">UK Qualifications</p>
-          <h1 className="m-0 max-w-4xl text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl">
+      {/* Hero */}
+      <section
+        className="bg-gradient-to-br from-secondary via-muted to-background px-4 py-10 sm:px-8 sm:py-14"
+        aria-labelledby="qualifications-heading"
+      >
+        <div className="mx-auto max-w-6xl">
+          <p className="home-kicker m-0 mb-4 inline-flex items-center gap-1.5">
+            <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
+            Qualifications · UK Qualifications
+          </p>
+          <h1
+            id="qualifications-heading"
+            className="m-0 max-w-3xl font-serif text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
+          >
             Find the right qualification for your future
           </h1>
-          <p className="mb-0 mt-5 max-w-3xl text-base leading-relaxed text-pioneer-text text-pretty sm:text-lg">
+          <p className="mb-0 mt-5 max-w-2xl text-base leading-relaxed text-pioneer-text text-pretty sm:text-lg">
             We offer internationally recognized UK qualification pathways across key subject areas. Explore each area and discover subjects that match your goals.
           </p>
-
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {highlights.map((item) => (
-              <div key={item} className="flex items-center gap-3 rounded-xl border border-pioneer-border bg-card px-4 py-3 shadow-sm">
-                <BadgeCheck aria-hidden="true" className="size-4 shrink-0 text-success" />
-                <span className="text-sm font-medium text-pioneer-heading">{item}</span>
-              </div>
-            ))}
+          <div className="mt-6 flex gap-1.5" aria-hidden="true">
+            <span className="h-1 w-10 rounded-full bg-primary" />
+            <span className="h-1 w-10 rounded-full bg-success" />
           </div>
+
+          <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
+            {highlights.map((item, i) => (
+              <li
+                key={item}
+                className="flex items-center gap-3 rounded-xl border border-pioneer-border bg-card px-4 py-3 shadow-sm"
+              >
+                <BadgeCheck
+                  aria-hidden="true"
+                  className={cn("size-4 shrink-0", i % 2 === 0 ? "text-primary" : "text-success")}
+                />
+                <span className="text-sm font-medium text-pioneer-heading">{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="bg-background px-4 py-12 sm:px-8 sm:py-20" aria-labelledby="subject-areas-heading">
+      {/* Subject areas: 1 col → 2 (sm) → 3 (md) → 4 (lg) */}
+      <section
+        className="border-t border-pioneer-border bg-muted px-4 py-12 sm:px-8 sm:py-20"
+        aria-labelledby="subject-areas-heading"
+      >
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
-            <p className="home-kicker m-0 mb-3">Subject Areas</p>
-            <h2 id="subject-areas-heading" className="m-0 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl">
+            <Badge variant="secondary" className="bg-success/15 text-success">Subject Areas</Badge>
+            <h2
+              id="subject-areas-heading"
+              className="mb-0 mt-4 font-serif text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
+            >
               Explore subjects by area
             </h2>
             <p className="mb-0 mt-4 text-base leading-relaxed text-pioneer-text text-pretty">
@@ -186,69 +79,148 @@ export default function QualificationsPage() {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {areas.map(({ id, title, description, Icon, subjects }) => {
-              const image = areaImageById.get(id);
+          <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            {qualificationAreas.map((area, i) => {
+              const Icon = area.Icon;
+              const subjects = area.subjects.filter((s) => !s.hidden);
+              const extra = subjects.length - PREVIEW_COUNT;
+              const areaHref = area.href ?? `/qualifications/${area.slug}`;
+              const blue = i % 2 === 0;
+
               return (
-                <Link key={id} id={id} href={`/programmes/${id}`} className="group block h-full no-underline">
-                  <Card className="h-full gap-0 overflow-hidden border-pioneer-border py-0 shadow-sm transition-shadow group-hover:shadow-md motion-reduce:transition-none">
-                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted">
-                      {image && (
+                <li key={area.slug} id={area.slug} className="scroll-mt-28">
+                  <Card className="group h-full gap-0 overflow-hidden rounded-2xl border-pioneer-border py-0 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                    {/* Image */}
+                    <Link
+                      href={areaHref}
+                      className="relative block aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-secondary to-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                      aria-label={`Explore ${area.title} qualifications`}
+                    >
+                      {area.image ? (
                         <Image
-                          src={image}
-                          alt={`${title} qualifications at Pioneer International Campus`}
+                          src={area.image}
+                          alt={`${area.title} qualifications at Pioneer International Campus`}
                           fill
-                          sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
+                          sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
                           className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
                         />
+                      ) : (
+                        <Icon
+                          aria-hidden="true"
+                          className="absolute left-1/2 top-1/2 size-16 -translate-x-1/2 -translate-y-1/2 text-primary/20"
+                        />
                       )}
-                    </div>
-                    <CardContent className="flex h-full flex-col p-6">
-                      <div className="flex items-start justify-between gap-4">
-                        <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-pioneer-brand">
-                          <Icon aria-hidden="true" className="size-6" />
-                        </span>
-                        <Badge variant="secondary" className="bg-success/15 text-success">
-                          {subjects.length} Subjects
-                        </Badge>
-                      </div>
+                      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/35 to-transparent" />
 
-                      <h3 className="mt-5 mb-0 text-2xl font-bold text-pioneer-heading group-hover:text-pioneer-brand">{title}</h3>
-                      <p className="mb-0 mt-3 text-sm leading-relaxed text-pioneer-text text-pretty">{description}</p>
-
-                      <span className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-pioneer-brand">
-                        View Qualification
-                        <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+                      <span
+                        className={cn(
+                          "absolute bottom-3 left-3 inline-flex size-10 items-center justify-center rounded-xl bg-card shadow-md",
+                          blue ? "text-primary" : "text-success"
+                        )}
+                      >
+                        <Icon aria-hidden="true" className="size-5" />
                       </span>
+
+                      <Badge
+                        variant="secondary"
+                        className="absolute right-3 top-3 bg-card/95 text-pioneer-heading shadow-sm"
+                      >
+                        {subjects.length} {subjects.length === 1 ? "Subject" : "Subjects"}
+                      </Badge>
+                    </Link>
+
+                    {/* Content */}
+                    <CardContent className="flex h-full flex-col gap-3 p-5">
+                      <h3 className="m-0 font-serif text-xl font-bold leading-snug text-pioneer-heading">
+                        {area.title}
+                      </h3>
+                      <p className="m-0 line-clamp-3 text-sm leading-relaxed text-pioneer-text text-pretty">
+                        {area.description}
+                      </p>
+
+                      {/* Subject links */}
+                      <ul className="m-0 mt-1 flex list-none flex-col gap-1.5 p-0">
+                        {subjects.slice(0, PREVIEW_COUNT).map((subject) => {
+                          const qualification = allQualifications.find(
+                            (q) => q.subjectSlug === subject.slug && q.areaSlug === area.slug
+                          );
+                          return (
+                            <li key={subject.slug} className="flex items-start gap-2 text-xs leading-snug">
+                              <span
+                                className={cn("mt-1 size-1.5 shrink-0 rounded-full", blue ? "bg-primary" : "bg-success")}
+                                aria-hidden="true"
+                              />
+                              {qualification ? (
+                                <Link
+                                  href={getQualificationHref(qualification.areaSlug, qualification.slug)}
+                                  className="line-clamp-2 text-pioneer-text no-underline hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                                >
+                                  {subject.title}
+                                </Link>
+                              ) : (
+                                <span className="line-clamp-2 text-pioneer-text">{subject.title}</span>
+                              )}
+                            </li>
+                          );
+                        })}
+                        {extra > 0 && (
+                          <li className={cn("pl-3.5 text-xs font-medium", blue ? "text-primary" : "text-success")}>
+                            +{extra} more
+                          </li>
+                        )}
+                      </ul>
+
+                      <Link
+                        href={areaHref}
+                        className="mt-auto inline-flex items-center gap-2 border-t border-pioneer-border pt-4 text-sm font-semibold text-pioneer-heading no-underline transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                      >
+                        Explore {area.title}
+                        <ArrowRight
+                          aria-hidden="true"
+                          className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+                        />
+                      </Link>
                     </CardContent>
                   </Card>
-                </Link>
+                </li>
               );
             })}
-          </div>
-        </div>
-      </section>
 
-      <section className="bg-muted px-4 py-12 sm:px-8 sm:py-16">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-3xl border border-pioneer-border bg-card p-6 shadow-sm sm:p-8 lg:flex-row lg:items-center">
-          <div className="max-w-3xl">
-            <p className="home-kicker m-0 mb-3">Need Guidance?</p>
-            <h2 className="m-0 text-2xl font-bold leading-tight text-pioneer-heading sm:text-3xl">
-              Not sure which qualification to choose?
-            </h2>
-            <p className="mb-0 mt-3 text-sm leading-relaxed text-pioneer-text text-pretty sm:text-base">
-              Our team can help you choose the right subject area and pathway based on your goals.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/apply-now" className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground no-underline transition-colors hover:bg-primary/80">
-              Apply Now
-              <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
-            <Link href="/contact" className="inline-flex min-h-10 items-center justify-center rounded-lg border border-border bg-background px-5 py-2.5 text-sm font-medium text-pioneer-heading no-underline transition-colors hover:bg-muted">
-              Contact Us
-            </Link>
-          </div>
+            {/* Guidance tile: fills the last slot in the grid */}
+            <li className="md:col-span-2 lg:col-span-1">
+              <Card className="h-full gap-0 overflow-hidden rounded-2xl border-0 bg-pioneer-to py-0 text-white shadow-md">
+                <CardContent className="flex h-full flex-col gap-4 p-6">
+                  <p className="m-0 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75">
+                    Need Guidance?
+                  </p>
+                  <h3 className="m-0 font-serif text-2xl font-bold leading-snug text-white text-balance">
+                    Not sure which qualification to choose?
+                  </h3>
+                  <p className="m-0 text-sm leading-relaxed text-white/85 text-pretty">
+                    Our team can help you choose the right subject area and pathway based on your goals.
+                  </p>
+                  <div className="mt-auto flex flex-wrap gap-3 pt-2">
+                    <Link
+                      href="/apply-now"
+                      className={cn(buttonVariants({ variant: "secondary" }), "no-underline")}
+                    >
+                      Apply Now
+                      <ArrowRight aria-hidden="true" />
+                    </Link>
+                    <Link
+                      href="/contact"
+                      className={cn(
+                        buttonVariants({ variant: "outline" }),
+                        "border-white/40 bg-transparent text-white no-underline hover:bg-white/10 hover:text-white"
+                      )}
+                    >
+                      Contact Us
+                    </Link>
+                  </div>
+                </CardContent>
+              </Card>
+            </li>
+          </ul>
         </div>
       </section>
     </main>

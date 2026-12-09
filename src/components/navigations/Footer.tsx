@@ -11,7 +11,7 @@ const FOOTER_GROUPS = [
       ["Mission & Values", "/mission-and-values"],
       ["Our History & Heritage", "/history-and-heritage"],
       ["Rankings & Accreditations", "/rankings-and-accreditations"],
-      ["Programmes", "academics"],
+      ["Qualifications", "/qualifications"],
       ["Learning approach", "learning-approach"],
       ["Campus life", "campus-life"],
     ],

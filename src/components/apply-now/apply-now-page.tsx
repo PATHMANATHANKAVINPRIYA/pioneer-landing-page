@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
-const programmes = ["Diploma in Fashion Modeling", "HND in Cyber security", "HND in Business Management"];
+const programmes = ["Diploma in Professional Modeling", "HND in Cyber security", "HND in Business Management"];
 
 function Countdown() {
   // Set a default upcoming intake/registration date (can be changed).
