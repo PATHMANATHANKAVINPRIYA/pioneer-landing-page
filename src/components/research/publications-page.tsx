@@ -31,7 +31,7 @@ export default function PublicationsPage() {
             </p>
             <h1
               id="publications-heading"
-              className="m-0 font-serif text-4xl font-bold leading-[1.08] text-white text-balance sm:text-6xl"
+              className="m-0 text-4xl font-bold leading-[1.08] text-white text-balance sm:text-6xl"
             >
               Publications
             </h1>
@@ -46,7 +46,7 @@ export default function PublicationsPage() {
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/20 shadow-lg">
             <Image
-              src="/images/publications-hero.jpg"
+              src="/images/accreditation-library.png"
               alt="Researchers reviewing papers and data around a table"
               fill
               priority
@@ -66,7 +66,7 @@ export default function PublicationsPage() {
             </Badge>
             <h2
               id="publications-highlights-heading"
-              className="mb-0 mt-4 font-serif text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
+              className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
             >
               Knowledge That
               <br className="hidden sm:block" /> Moves Ideas Forward

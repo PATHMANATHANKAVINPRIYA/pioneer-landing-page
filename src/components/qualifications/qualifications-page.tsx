@@ -193,7 +193,7 @@ export default function QualificationsPage() {
           </div>
 
           <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {areas.map(({ id, title, description, Icon, subjects, href, cta }) => (
+            {areas.map(({ id, title, description, Icon, subjects }) => (
               <Card key={id} id={id} className="h-full gap-0 border-pioneer-border py-0 shadow-sm">
                 <CardContent className="flex h-full flex-col p-6">
                   <div className="flex items-start justify-between gap-4">

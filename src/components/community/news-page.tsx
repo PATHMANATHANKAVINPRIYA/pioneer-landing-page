@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -67,7 +67,7 @@ function EventTile({ event }: { event: CampusEvent }) {
           </div>
 
           <div>
-            <h3 className="m-0 font-serif text-xl font-bold leading-snug text-pioneer-heading">{event.title}</h3>
+            <h3 className="m-0 text-xl font-bold leading-snug text-pioneer-heading">{event.title}</h3>
             <p className="m-0 mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-pioneer-text">
               <span className="inline-flex items-center gap-1.5">
                 <Clock aria-hidden="true" className="size-3.5" />
@@ -107,10 +107,8 @@ function EventTile({ event }: { event: CampusEvent }) {
 
 export default function NewsPage() {
   const [filter, setFilter] = useState("all");
-  const [today, setToday] = useState<Date | undefined>(undefined);
-
-  // Set on the client to avoid a server/client date mismatch.
-  useEffect(() => setToday(new Date()), []);
+  // Compute on first client render to avoid a server/client date mismatch.
+  const [today] = useState<Date>(() => new Date());
 
   const visible = useMemo(
     () => (filter === "all" ? stories : stories.filter((s) => s.id === filter)),
@@ -147,7 +145,7 @@ export default function NewsPage() {
             </p>
             <h1
               id="news-heading"
-              className="m-0 font-serif text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
+              className="m-0 text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
             >
               News
             </h1>
@@ -185,7 +183,7 @@ export default function NewsPage() {
               <div className="grid md:grid-cols-[1.15fr_1fr]">
                 <div className="relative aspect-[16/10] bg-muted md:aspect-auto md:min-h-72">
                   <Image
-                    src="/images/news-featured.jpg"
+                    src="/images/pioneer-learning-hero.png"
                     alt="Students and staff talking around a table in a bright campus space"
                     fill
                     priority
@@ -202,7 +200,7 @@ export default function NewsPage() {
                       </span>
                       <Badge variant="secondary" className={badge(featured.id)}>Update</Badge>
                     </div>
-                    <h2 className="mb-0 mt-6 font-serif text-2xl font-bold leading-snug text-pioneer-heading sm:text-3xl">
+                    <h2 className="mb-0 mt-6 text-2xl font-bold leading-snug text-pioneer-heading sm:text-3xl">
                       {featured.title}
                     </h2>
                     <p className="mb-0 mt-3 max-w-sm text-base leading-relaxed text-pioneer-text text-pretty">
@@ -250,7 +248,7 @@ export default function NewsPage() {
               <Badge variant="secondary" className="bg-success/15 text-success">Coming Up</Badge>
               <h2
                 id="news-events-heading"
-                className="mb-0 mt-4 font-serif text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
+                className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
               >
                 Upcoming Events
               </h2>

@@ -102,7 +102,7 @@ export default function FeaturedResearchProjectsPage() {
 
             <h1
               id="featured-projects-heading"
-              className="m-0 mt-5 max-w-4xl font-serif text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
+              className="m-0 mt-5 max-w-4xl text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
             >
               Featured Research Projects
             </h1>
@@ -117,7 +117,7 @@ export default function FeaturedResearchProjectsPage() {
                   className="rounded-xl border border-pioneer-border bg-background px-4 py-3 shadow-sm"
                 >
                   <dt className="order-2 text-xs font-medium text-pioneer-text">{label}</dt>
-                  <dd className="m-0 font-serif text-2xl font-bold text-pioneer-heading">{value}</dd>
+                  <dd className="m-0 text-2xl font-bold text-pioneer-heading">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -126,7 +126,7 @@ export default function FeaturedResearchProjectsPage() {
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-pioneer-border shadow-md">
             {/* Replace with your own image in /public/images */}
             <Image
-              src="/images/research-team.jpg"
+              src="/images/vision-mentoring.png"
               alt="Researchers collaborating around a table with laptops"
               fill
               priority
@@ -147,7 +147,7 @@ export default function FeaturedResearchProjectsPage() {
               </Badge>
               <h2
                 id="projects-list-heading"
-                className="mb-0 mt-4 font-serif text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
+                className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
               >
                 Projects Creating Real-World Impact
               </h2>
@@ -170,7 +170,7 @@ export default function FeaturedResearchProjectsPage() {
                       "rounded-full border px-4 py-1.5 text-sm font-medium transition-colors",
                       "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                       isActive
-                        ? "border-pioneer-brand bg-pioneer-brand text-white"
+                        ? "border-primary bg-primary text-primary-foreground"
                         : "border-pioneer-border bg-background text-pioneer-heading hover:bg-muted",
                     )}
                   >
@@ -195,7 +195,7 @@ export default function FeaturedResearchProjectsPage() {
                       </div>
 
                       <div className="p-6 sm:p-8">
-                        <h3 className="m-0 font-serif text-2xl font-bold leading-tight text-pioneer-heading text-balance">
+                        <h3 className="m-0 text-2xl font-bold leading-tight text-pioneer-heading text-balance">
                           {title}
                         </h3>
                         <p className="mb-0 mt-4 text-base leading-relaxed text-pioneer-text text-pretty">

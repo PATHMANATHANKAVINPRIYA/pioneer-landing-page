@@ -26,7 +26,7 @@ export default function FundingOpportunitiesPage() {
           </p>
           <h1
             id="funding-heading"
-            className="m-0 font-serif text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
+            className="m-0 text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
           >
             Funding Opportunities
           </h1>
@@ -36,7 +36,7 @@ export default function FundingOpportunitiesPage() {
 
           <div className="relative mt-8 aspect-[16/8] overflow-hidden rounded-3xl border border-pioneer-border shadow-md sm:aspect-[2.8/1]">
             <Image
-              src="/images/funding-hero.jpg"
+              src="/images/accreditation-library.png"
               alt="Researchers collaborating around a table with laptops"
               fill
               priority
@@ -54,7 +54,7 @@ export default function FundingOpportunitiesPage() {
           </Badge>
           <h2
             id="funding-support-heading"
-            className="mb-0 mt-4 font-serif text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
+            className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
           >
             Support for Ideas That Matter
           </h2>

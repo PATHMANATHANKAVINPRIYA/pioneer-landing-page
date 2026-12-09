@@ -49,7 +49,7 @@ export default function ResearchCentersPage() {
             </p>
             <h1
               id="centers-heading"
-              className="m-0 font-serif text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
+              className="m-0 text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
             >
               Research Centers
             </h1>
@@ -64,7 +64,7 @@ export default function ResearchCentersPage() {
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-pioneer-border shadow-md">
             <Image
-              src="/images/research-centers-hero.jpg"
+              src="/images/accreditation-library.png"
               alt="Researchers collaborating around a table with laptops"
               fill
               priority
@@ -83,7 +83,7 @@ export default function ResearchCentersPage() {
           </Badge>
           <h2
             id="centers-overview-heading"
-            className="mb-0 mt-4 font-serif text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
+            className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
           >
             Where Collaboration Drives Discovery
           </h2>
@@ -114,7 +114,7 @@ export default function ResearchCentersPage() {
         <div className="mx-auto max-w-6xl">
           <h2
             id="centers-related-heading"
-            className="m-0 font-serif text-2xl font-bold text-pioneer-heading sm:text-3xl"
+            className="m-0 text-2xl font-bold text-pioneer-heading sm:text-3xl"
           >
             Explore more
           </h2>
@@ -123,7 +123,7 @@ export default function ResearchCentersPage() {
               <li key={title}>
                 <a
                   href={href}
-                  className="group flex h-full items-center gap-3 rounded-xl border border-pioneer-border bg-card p-4 no-underline shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"
+                  className="group flex h-full items-center gap-3 rounded-2xl border border-pioneer-border bg-card p-4 no-underline shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                     <Icon aria-hidden="true" className="size-4" />
@@ -144,7 +144,7 @@ export default function ResearchCentersPage() {
       <section className="bg-pioneer-to px-4 py-12 text-pioneer-foreground sm:px-8 sm:py-16" aria-labelledby="centers-cta-heading">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div>
-            <h2 id="centers-cta-heading" className="m-0 font-serif text-3xl font-bold text-white text-balance">
+            <h2 id="centers-cta-heading" className="m-0 text-3xl font-bold text-white text-balance">
               Be part of the research community
             </h2>
             <p className="mb-0 mt-2 max-w-xl text-white/85 text-pretty">

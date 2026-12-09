@@ -233,7 +233,7 @@ export default function StudyAbroadCountryPage({ country }: { country: StudyAbro
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="inline-flex items-center gap-2 rounded-full border border-pioneer-border bg-card px-4 py-2 text-sm font-medium text-pioneer-heading no-underline shadow-sm transition-colors hover:bg-muted"
+                  className="inline-flex items-center gap-2 rounded-lg border border-pioneer-border bg-card px-4 py-2 text-sm font-medium text-pioneer-heading no-underline shadow-sm transition-colors hover:bg-muted"
                 >
                   {item.name}
                   <ArrowRight aria-hidden="true" className="size-4" />
@@ -241,7 +241,7 @@ export default function StudyAbroadCountryPage({ country }: { country: StudyAbro
               ))}
             <Link
               href="/apply-now"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground no-underline transition-colors hover:bg-primary/80"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground no-underline transition-colors hover:bg-primary/80"
             >
               Apply Now
               <ArrowRight aria-hidden="true" className="size-4" />
