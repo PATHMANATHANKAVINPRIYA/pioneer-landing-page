@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowDownRight,
   ArrowRight,
@@ -258,13 +259,13 @@ function AdmissionsSection() {
 }
 
 const qualificationAreas = [
-  { title: "Business", href: "/admissions/undergraduate-admissions" },
-  { title: "Computing", href: "/admissions/undergraduate-admissions" },
-  { title: "Accountancy", href: "/admissions/undergraduate-admissions" },
-  { title: "Education", href: "/admissions/undergraduate-admissions" },
-  { title: "Health", href: "/admissions/undergraduate-admissions" },
-  { title: "Language", href: "/language-studies" },
-  { title: "Modeling", href: "/admissions/undergraduate-admissions" },
+  { title: "Business", href: "/qualifications#business" },
+  { title: "Computing", href: "/qualifications#computing" },
+  { title: "Accountancy", href: "/qualifications#accountancy" },
+  { title: "Education", href: "/qualifications#education" },
+  { title: "Health", href: "/qualifications#health" },
+  { title: "Language", href: "/qualifications#language" },
+  { title: "Modeling", href: "/qualifications#modeling" },
 ];
 
 function QualificationsSection() {
@@ -278,25 +279,25 @@ function QualificationsSection() {
               We&apos;re offering internationally recognized UK qualifications
             </h2>
           </div>
-          <a href="/admissions" className="inline-flex items-center gap-2 text-sm font-semibold text-pioneer-brand no-underline">
+          <Link href="/qualifications" className="inline-flex items-center gap-2 text-sm font-semibold text-pioneer-brand no-underline">
             More Details
             <ArrowRight aria-hidden="true" className="size-4" />
-          </a>
+          </Link>
         </div>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {qualificationAreas.map((area) => (
-            <a
+            <Link
               key={area.title}
               href={area.href}
               className="group rounded-2xl border border-pioneer-border bg-card p-5 text-card-foreground no-underline shadow-sm transition-shadow hover:shadow-md motion-reduce:transition-none"
             >
               <h3 className="m-0 text-lg font-semibold text-pioneer-heading">{area.title}</h3>
               <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-pioneer-brand">
-                {area.title === "Modeling" ? "More Details" : "Read More"}
+                Read More
                 <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
               </span>
-            </a>
+            </Link>
           ))}
         </div>
       </div>
