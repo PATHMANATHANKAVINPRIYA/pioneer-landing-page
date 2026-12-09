@@ -116,13 +116,13 @@ export default function StudyAbroadCountryPage({ country }: { country: StudyAbro
               </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-3xl border border-pioneer-border bg-card shadow-sm">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-pioneer-border bg-card shadow-sm">
               <Image
                 src={country.image}
                 alt={`${country.name} destination`}
-                width={1200}
-                height={900}
-                className="h-full w-full object-cover"
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
                 priority
               />
             </div>

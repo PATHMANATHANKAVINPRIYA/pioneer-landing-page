@@ -1,7 +1,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Phone, ArrowUp } from "lucide-react";
+import { Mail, Phone, ArrowUp } from "lucide-react";
 
 const FOOTER_GROUPS = [
   {
@@ -32,6 +32,19 @@ const CONTACTS = [
   { Icon: Mail, label: "info@pioneereducations.com", href: "mailto:info@pioneereducations.com" },
 ] as const;
 
+const OFFICES = [
+  {
+    country: "United Kingdom",
+    companyNumber: "15300573",
+    address: "27 Old Gloucester Street, London, WC1N 3AX, England",
+  },
+  {
+    country: "Sri Lanka",
+    companyNumber: "PV 0022LL24",
+    address: "333/1 William Gopallawa Mawatha, Kandy, Sri Lanka",
+  },
+] as const;
+
 export default function Footer() {
   const year = 2026;
   return (
@@ -48,24 +61,26 @@ export default function Footer() {
             <Link
               href="/#home"
               aria-label="Pioneer International Campus home"
-              className="group inline-flex w-fit items-center no-underline"
+              className="inline-flex w-fit items-center no-underline"
             >
-              <span className="flex items-center rounded-2xl bg-white px-3 py-2 shadow-sm ring-1 ring-black/5 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-md group-hover:ring-pioneer-brand/25">
-                <Image
-                  src="/pioneer-logo.png"
-                  alt="Pioneer International Campus"
-                  width={240}
-                  height={80}
-                  priority
-                  className="h-10 w-auto object-contain sm:h-11"
-                />
-              </span>
+              <Image
+                src="/pioneer-logo-footer.png"
+                alt="Pioneer International Campus"
+                width={260}
+                height={130}
+                className="h-24 w-auto object-contain sm:h-28"
+              />
             </Link>
 
-            <p className="mt-5 max-w-sm text-sm leading-7 text-pioneer-text">
-              Quality education, practical learning, and industry-focused
-              pathways in Kandy, Sri Lanka.
-            </p>
+            <div className="mt-5 flex w-full max-w-sm flex-col gap-4">
+              {OFFICES.map((office) => (
+                <div key={office.country} className="text-xs leading-6 text-pioneer-text">
+                  <p className="m-0 font-semibold text-pioneer-heading">{office.country}</p>
+                  <p className="m-0">Company Number: {office.companyNumber}</p>
+                  <p className="m-0">Registered address: {office.address}</p>
+                </div>
+              ))}
+            </div>
 
             <div className="mt-6 flex flex-col gap-3">
               {CONTACTS.map(({ Icon, label, href }) => (
@@ -80,13 +95,6 @@ export default function Footer() {
                   {label}
                 </a>
               ))}
-
-              <span className="flex items-start gap-3 text-sm leading-6 text-pioneer-text">
-                <span className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-secondary text-pioneer-brand ring-1 ring-inset ring-pioneer-brand/10">
-                  <MapPin aria-hidden="true" className="size-4" />
-                </span>
-                333/1 William Gopallawa Mawatha, Kandy, Sri Lanka
-              </span>
             </div>
           </div>
 

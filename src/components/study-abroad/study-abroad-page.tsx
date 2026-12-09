@@ -132,13 +132,13 @@ export default function StudyAbroadPage() {
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-3xl border border-pioneer-border bg-card shadow-sm">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-pioneer-border bg-card shadow-sm">
             <Image
               src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1600&q=80"
               alt="International students studying together"
-              width={1200}
-              height={900}
-              className="h-full w-full object-cover"
+              fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover"
               priority
             />
           </div>
@@ -159,8 +159,8 @@ export default function StudyAbroadPage() {
 
           <div className="mt-8 grid gap-6 lg:grid-cols-3">
             {destinations.map((destination) => (
-              <Card key={destination.slug} className="group h-full gap-0 overflow-hidden border-pioneer-border py-0 shadow-sm transition-shadow hover:shadow-md motion-reduce:transition-none">
-                <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+              <Card key={destination.slug} className="group flex h-full flex-col gap-0 overflow-hidden border-pioneer-border py-0 shadow-sm transition-shadow hover:shadow-md motion-reduce:transition-none">
+                <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-muted">
                   <Image
                     src={destination.image}
                     alt={`${destination.name} study destination`}
@@ -169,17 +169,17 @@ export default function StudyAbroadPage() {
                     className="object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none"
                   />
                 </div>
-                <CardContent className="flex h-full flex-col p-6">
+                <CardContent className="flex flex-1 flex-col p-6">
                   <Badge variant="secondary" className="w-fit bg-primary/10 text-pioneer-brand">
                     {destination.tag}
                   </Badge>
                   <h3 className="mt-4 mb-0 text-2xl font-bold text-pioneer-heading">{destination.name}</h3>
-                  <p className="mb-0 mt-3 text-sm leading-relaxed text-pioneer-text text-pretty">
+                  <p className="mb-0 mt-3 flex-1 text-sm leading-relaxed text-pioneer-text text-pretty">
                     {destination.description}
                   </p>
                   <Link
                     href={`/study-abroad/${destination.slug}`}
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-pioneer-brand no-underline"
+                    className="mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-pioneer-brand no-underline"
                   >
                     Explore {destination.name}
                     <ArrowRight aria-hidden="true" className="size-4" />
