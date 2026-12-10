@@ -4,14 +4,20 @@ import {
   ArrowRight,
   BadgeCheck,
   BookOpenCheck,
+  BriefcaseBusiness,
   Building2,
+  Calculator,
   CalendarClock,
   Compass,
   GraduationCap,
+  HeartPulse,
+  Languages,
   Lightbulb,
   Mail,
   MapPin,
+  Monitor,
   Phone,
+  UserRound,
   Users,
   Wallet,
 } from "lucide-react";
@@ -80,8 +86,8 @@ function HomeHero() {
   return (
     <section id="home" className="pioneer-hero home-hero">
       <Image
-        src="/images/mission-campus.png"
-        alt="Pioneer International Campus in Kandy"
+        src="/images/hero-campus-bg.jpg"
+        alt="Students learning together at a modern campus"
         fill
         priority
         sizes="100vw"
@@ -262,8 +268,8 @@ function AdmissionsSection() {
   return (
     <section id="admissions" className="home-cta-section home-section px-4 py-14 sm:px-8 sm:py-16">
       <Image
-        src="/images/pioneer-learning-hero.png"
-        alt="Students learning at Pioneer International Campus"
+        src="/images/home-cta-bg.jpg"
+        alt="Students collaborating at Pioneer International Campus"
         fill
         sizes="100vw"
         className="home-cta-image"
@@ -292,13 +298,13 @@ function AdmissionsSection() {
 }
 
 const qualificationAreas = [
-  { title: "Business", href: "/qualifications#business" },
-  { title: "Computing", href: "/qualifications/computing" },
-  { title: "Accountancy", href: "/qualifications/accountancy" },
-  { title: "Education", href: "/qualifications/education" },
-  { title: "Health", href: "/qualifications/health" },
-  { title: "Language", href: "/qualifications#language" },
-  { title: "Modeling", href: "/qualifications/modeling" },
+  { title: "Business", href: "/qualifications#business", Icon: BriefcaseBusiness },
+  { title: "Computing", href: "/qualifications#computing", Icon: Monitor },
+  { title: "Accountancy", href: "/qualifications#accountancy", Icon: Calculator },
+  { title: "Education", href: "/qualifications#education", Icon: GraduationCap },
+  { title: "Health", href: "/qualifications#health", Icon: HeartPulse },
+  { title: "Language", href: "/qualifications#language", Icon: Languages },
+  { title: "Modeling", href: "/qualifications#modeling", Icon: UserRound },
 ];
 
 function QualificationsSection() {
@@ -307,38 +313,48 @@ function QualificationsSection() {
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-3xl">
-            <p className="home-kicker m-0 mb-3">UK Qualifications</p>
+            <p className="home-kicker m-0 mb-3">UK qualifications</p>
             <h2 id="qualifications-heading" className="m-0 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl">
-              We&apos;re offering internationally recognized UK qualifications
+              Internationally recognised UK qualifications
             </h2>
+            <p className="mb-0 mt-4 max-w-2xl text-base leading-7 text-pioneer-text">
+              Choose a subject area and see the pathways available at Pioneer.
+            </p>
           </div>
-          <Link href="/qualifications" className="inline-flex items-center gap-2 text-sm font-semibold text-pioneer-brand no-underline">
-            More Details
+          <Link href="/qualifications" className="inline-flex items-center gap-2 text-sm font-semibold text-pioneer-brand no-underline transition-colors hover:text-primary">
+            View all qualifications
             <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {qualificationAreas.map((area, index) => (
-            <Link
-              key={area.title}
-              href={area.href}
-              className="group relative flex min-h-32 flex-col justify-between overflow-hidden rounded-2xl border border-pioneer-border bg-card p-5 text-card-foreground no-underline shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-pioneer-brand/40 hover:shadow-md motion-reduce:transition-none"
-            >
-              <span className="absolute right-4 top-4 text-xs font-semibold tabular-nums text-pioneer-text/35">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="m-0 max-w-[80%] text-lg font-semibold text-pioneer-heading">{area.title}</h3>
-              <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-pioneer-brand">
-                Read More
-                <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
-              </span>
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-1 scale-x-0 bg-pioneer-brand transition-transform duration-200 group-hover:scale-x-100 motion-reduce:transition-none"
-              />
-            </Link>
-          ))}
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {qualificationAreas.map((area, index) => {
+            const Icon = area.Icon;
+            return (
+              <Link
+                key={area.title}
+                href={area.href}
+                className="group flex flex-col rounded-2xl border border-pioneer-border bg-card p-6 no-underline shadow-sm transition-[border-color,box-shadow,background-color] duration-200 hover:border-primary/25 hover:bg-secondary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <span className="inline-flex size-11 items-center justify-center rounded-xl bg-primary/10 text-pioneer-brand ring-1 ring-inset ring-primary/10">
+                    <Icon aria-hidden="true" className="size-5" />
+                  </span>
+                  <span className="text-xs font-medium tabular-nums text-pioneer-muted">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <h3 className="m-0 mt-8 text-xl font-semibold leading-snug text-pioneer-heading">
+                  {area.title}
+                </h3>
+                <div className="mt-4 flex items-center gap-2 text-sm font-medium text-pioneer-muted transition-colors duration-200 group-hover:text-pioneer-brand">
+                  <span>View programmes</span>
+                  <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" />
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

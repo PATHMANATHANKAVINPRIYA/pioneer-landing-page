@@ -193,7 +193,7 @@ html.theme-switching *::after {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background-color: color-mix(in srgb, var(--brand-blue) 82%, var(--neutral-ink));
+  background-color: color-mix(in srgb, var(--brand-blue) 40%, transparent);
 }
 
 .home-hero-content {
@@ -213,10 +213,9 @@ html.theme-switching *::after {
 .home-kicker {
   color: var(--green-text);
   font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   line-height: 1.5;
-  text-transform: uppercase;
 }
 
 .home-primary-link,
@@ -355,7 +354,7 @@ html.theme-switching *::after {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-color: color-mix(in srgb, var(--brand-blue) 84%, var(--neutral-ink));
+  background-color: color-mix(in srgb, var(--brand-blue) 48%, transparent);
 }
 
 .home-campus-link {

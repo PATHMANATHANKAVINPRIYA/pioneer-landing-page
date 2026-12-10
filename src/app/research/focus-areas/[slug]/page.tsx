@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import FocusAreaPage, { type FocusArea } from "@/components/research/focus-area-page";
 
 const areas: Record<string, FocusArea> = {
@@ -92,9 +93,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: area.title, description: area.description };
 }
 
-export default async function FocusAreaRoute({ params }: Props) {
+async function FocusAreaRouteContent({ params }: Props) {
   const { slug } = await params;
   const area = areas[slug];
   if (!area) notFound();
   return <FocusAreaPage area={area} />;
+}
+
+export default function FocusAreaRoute({ params }: Props) {
+  return (
+    <Suspense>
+      <FocusAreaRouteContent params={params} />
+    </Suspense>
+  );
 }

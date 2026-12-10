@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import QualificationDetailPage from "@/components/qualifications/qualification-detail-page";
 import {
   allQualifications,
@@ -25,9 +26,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function Page({ params }: Props) {
+async function QualificationDetailContent({ params }: Props) {
   const { area, qualification } = await params;
   const item = getQualification(area, qualification);
   if (!item) notFound();
   return <QualificationDetailPage qualification={item} />;
+}
+
+export default function Page({ params }: Props) {
+  return (
+    <Suspense>
+      <QualificationDetailContent params={params} />
+    </Suspense>
+  );
 }

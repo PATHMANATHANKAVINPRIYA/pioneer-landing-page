@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { ComponentType } from "react";
+import { Suspense, type ComponentType } from "react";
 import AthleticsPage from "@/components/campus-life/athletics-page";
 import DiningServicesPage from "@/components/campus-life/dining-services-page";
 import HealthWellnessPage from "@/components/campus-life/health-wellness-page";
@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function CampusLifeSubPage({ params }: Props) {
+async function CampusLifeSubPageContent({ params }: Props) {
   const { slug } = await params;
   const entry = pages[slug];
 
@@ -73,4 +73,12 @@ export default async function CampusLifeSubPage({ params }: Props) {
 
   const { Page } = entry;
   return <Page />;
+}
+
+export default function CampusLifeSubPage({ params }: Props) {
+  return (
+    <Suspense>
+      <CampusLifeSubPageContent params={params} />
+    </Suspense>
+  );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import StudyAbroadCountryPage, { type StudyAbroadCountry } from "@/components/study-abroad/study-abroad-country-page";
 
 const countries: Record<string, StudyAbroadCountry> = {
@@ -60,9 +61,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: data.title, description: data.description };
 }
 
-export default async function Page({ params }: Props) {
+async function StudyAbroadCountryContent({ params }: Props) {
   const { country } = await params;
   const data = countries[country];
   if (!data) notFound();
   return <StudyAbroadCountryPage country={data} />;
+}
+
+export default function Page({ params }: Props) {
+  return (
+    <Suspense>
+      <StudyAbroadCountryContent params={params} />
+    </Suspense>
+  );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { ComponentType } from "react";
+import { Suspense, type ComponentType } from "react";
 import FinancialAidPage from "@/components/admissions/financial-aid-page";
 import GraduateAdmissionsPage from "@/components/admissions/graduate-admissions-page";
 import InternationalStudentsPage from "@/components/admissions/international-students-page";
@@ -72,7 +72,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function AdmissionsSubPage({ params }: Props) {
+async function AdmissionsSubPageContent({ params }: Props) {
   const { slug } = await params;
   const entry = pages[slug];
 
@@ -80,4 +80,12 @@ export default async function AdmissionsSubPage({ params }: Props) {
 
   const { Page } = entry;
   return <Page />;
+}
+
+export default function AdmissionsSubPage({ params }: Props) {
+  return (
+    <Suspense>
+      <AdmissionsSubPageContent params={params} />
+    </Suspense>
+  );
 }

@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/navigations/Header";
 import Footer from "@/components/navigations/Footer";
 import ThemeProvider from "@/components/ThemeProvider";
+import ScrollToTop from "@/components/scroll-to-top";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">
         <ThemeProvider>
+          <ScrollToTop />
           <Header />
           {children}
           <Footer />
