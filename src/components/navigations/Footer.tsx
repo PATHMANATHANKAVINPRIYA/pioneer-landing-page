@@ -58,6 +58,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
           {/* Brand and Contact */}
           <div className="flex flex-col items-start">
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- hash navigation to home section; Next Link causes flaky scroll/hash behavior here */}
             <a
               href="/#home"
               aria-label="Pioneer International Campus home"
@@ -142,6 +143,7 @@ export default function Footer() {
               Take the next step towards your future with Pioneer International Campus.
             </p>
 
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- hash navigation to home section; Next Link causes flaky scroll/hash behavior here */}
             <a
               href="/#admissions"
               className="group inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground no-underline shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"

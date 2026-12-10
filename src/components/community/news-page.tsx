@@ -108,6 +108,7 @@ function EventTile({ event }: { event: CampusEvent }) {
 export default function NewsPage() {
   const [filter, setFilter] = useState("all");
   const [today, setToday] = useState<Date | null>(null);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- capture client date on mount to avoid SSR/client mismatch
   useEffect(() => { setToday(new Date()); }, []);
 
   const visible = useMemo(

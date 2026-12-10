@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Clock3, Mail, MapPin, Phone } from "lucide-react";
+import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -35,8 +36,7 @@ const initialForm: FormState = {
 
 export default function ContactPage() {
   const [form, setForm] = useState<FormState>(initialForm);
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   function updateField(
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -47,8 +47,7 @@ export default function ContactPage() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("submitting");
-    setMessage("");
+    setIsSubmitting(true);
 
     try {
       const response = await fetch("/api/contact", {
@@ -60,17 +59,16 @@ export default function ContactPage() {
       const data = (await response.json()) as { ok?: boolean; error?: string };
 
       if (!response.ok || !data.ok) {
-        setStatus("error");
-        setMessage(data.error || "Could not send your message. Please try again.");
+        toast.error(data.error || "Could not send your message. Please try again.");
         return;
       }
 
-      setStatus("success");
-      setMessage("Thank you. Your message has been sent.");
+      toast.success("Your message has been sent. We'll get back to you soon.");
       setForm(initialForm);
     } catch {
-      setStatus("error");
-      setMessage("Could not send your message. Please try again.");
+      toast.error("Could not send your message. Please try again.");
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
@@ -246,21 +244,8 @@ export default function ContactPage() {
                   />
                 </div>
 
-                {message ? (
-                  <p
-                    role="status"
-                    className={`m-0 rounded-lg px-3 py-2 text-sm ${
-                      status === "success"
-                        ? "bg-success/10 text-success"
-                        : "bg-destructive/10 text-destructive"
-                    }`}
-                  >
-                    {message}
-                  </p>
-                ) : null}
-
-                <Button type="submit" className="min-w-36" disabled={status === "submitting"}>
-                  {status === "submitting" ? "Sending..." : "Submit"}
+                <Button type="submit" className="min-w-36" disabled={isSubmitting}>
+                  {isSubmitting ? "Sending..." : "Submit"}
                 </Button>
               </form>
             </CardContent>
