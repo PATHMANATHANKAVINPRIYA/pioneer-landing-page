@@ -443,7 +443,7 @@ export default function Header() {
       <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 text-foreground shadow-[0_18px_40px_-32px_rgba(4,93,162,0.9)] backdrop-blur-xl">
         {/* Top Utility Bar */}
         <div className="site-header-utility relative z-40 text-white">
-          <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6">
+          <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-3 px-3 sm:px-6">
             <div className="flex min-w-0 items-center gap-0.5 sm:gap-2">
               <span className="hidden items-center gap-1.5 pr-1 text-[11px] font-medium text-white/75 lg:inline-flex">
                 <MapPin aria-hidden="true" className="size-3.5" />
@@ -465,6 +465,10 @@ export default function Header() {
                 <span className="truncate">info@pioneereducations.com</span>
               </a>
             </div>
+
+            <p className="m-0 hidden min-w-0 flex-1 truncate px-2 text-center text-[11px] font-medium text-white/85 md:block">
+              We Pioneer Education Provides Recognized Qualifications Worldwide
+            </p>
 
             <div className="flex shrink-0 items-center gap-0.5">
               <a

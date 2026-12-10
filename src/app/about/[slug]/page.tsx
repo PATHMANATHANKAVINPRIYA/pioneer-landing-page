@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { ComponentType } from "react";
+import { Suspense, type ComponentType } from "react";
 import AboutPage from "@/components/about/about-page";
 import AccreditationsPage from "@/components/about/accreditations-page";
 import HistoryPage from "@/components/about/history-page";
@@ -79,7 +79,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function AboutSubPage({ params }: Props) {
+async function AboutSubPageContent({ params }: Props) {
   const { slug } = await params;
   const entry = pages[slug];
 
@@ -87,4 +87,12 @@ export default async function AboutSubPage({ params }: Props) {
 
   const { Page } = entry;
   return <Page />;
+}
+
+export default function AboutSubPage({ params }: Props) {
+  return (
+    <Suspense>
+      <AboutSubPageContent params={params} />
+    </Suspense>
+  );
 }

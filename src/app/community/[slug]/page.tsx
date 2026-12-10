@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { ComponentType } from "react";
+import { Suspense, type ComponentType } from "react";
 import AlumniNetworkPage from "@/components/community/alumni-network-page";
 import EventsCalendarPage from "@/components/community/events-calendar-page";
 import NewsPage from "@/components/community/news-page";
@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function CommunitySubPage({ params }: Props) {
+async function CommunitySubPageContent({ params }: Props) {
   const { slug } = await params;
   const entry = pages[slug];
 
@@ -69,4 +69,12 @@ export default async function CommunitySubPage({ params }: Props) {
 
   const { Page } = entry;
   return <Page />;
+}
+
+export default function CommunitySubPage({ params }: Props) {
+  return (
+    <Suspense>
+      <CommunitySubPageContent params={params} />
+    </Suspense>
+  );
 }
