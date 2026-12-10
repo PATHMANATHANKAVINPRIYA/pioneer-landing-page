@@ -22,7 +22,7 @@ import {
 } from "@/lib/qualifications-data";
 
 /** Areas that have their own landing page under `/qualifications/{slug}`. */
-const areasWithLandingPage = new Set(["accountancy", "business", "computing", "education", "health", "modeling"]);
+const areasWithLandingPage = new Set(["accountancy", "business", "computing", "education", "health", "modeling", "hrm", "psychology"]);
 
 function DetailRow({
   icon: Icon,

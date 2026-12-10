@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import {
+  Brain,
   BriefcaseBusiness,
   Calculator,
   GraduationCap,
@@ -8,9 +9,10 @@ import {
   Lightbulb,
   Monitor,
   Sparkles,
+  Users,
 } from "lucide-react";
 
-export type QualificationAreaIconName = "BriefcaseBusiness" | "Calculator" | "GraduationCap" | "HeartPulse" | "Languages" | "Monitor" | "Sparkles";
+export type QualificationAreaIconName = "BriefcaseBusiness" | "Calculator" | "GraduationCap" | "HeartPulse" | "Languages" | "Monitor" | "Sparkles" | "Brain" | "Users";
 
 export const qualificationAreaIcons: Record<QualificationAreaIconName, LucideIcon> = {
   BriefcaseBusiness,
@@ -20,6 +22,8 @@ export const qualificationAreaIcons: Record<QualificationAreaIconName, LucideIco
   Languages,
   Monitor,
   Sparkles,
+  Brain,
+  Users,
 };
 
 export type QualificationSemester = {
@@ -35,7 +39,9 @@ export type QualificationLevelCategory =
   | "degree"
   | "postgraduate"
   | "masters"
-  | "doctorate";
+  | "doctorate"
+  | "test-preparation"
+  | "language-programme";
 
 export const qualificationLevelLabels: Record<QualificationLevelCategory, string> = {
   certificate: "Certificate",
@@ -45,6 +51,8 @@ export const qualificationLevelLabels: Record<QualificationLevelCategory, string
   postgraduate: "Postgraduate",
   masters: "Masters",
   doctorate: "Doctorate",
+  "test-preparation": "Test Preparation",
+  "language-programme": "Language Programme",
 };
 
 export const qualificationLevelOrder: QualificationLevelCategory[] = [
@@ -55,6 +63,8 @@ export const qualificationLevelOrder: QualificationLevelCategory[] = [
   "postgraduate",
   "masters",
   "doctorate",
+  "test-preparation",
+  "language-programme",
 ];
 
 export type QualificationLevelDetail = {
@@ -66,6 +76,8 @@ export type QualificationLevelDetail = {
   cardCategory?: QualificationLevelCategory;
   /** Short text shown on course cards. */
   cardDescription?: string;
+  /** Optional link override for the course card (defaults to qualification detail route). */
+  href?: string;
   title: string;
   qualificationTitle?: string;
   intro?: string;
@@ -151,11 +163,14 @@ const education = { title: "Education", slug: "education" };
 const health = { title: "Health", slug: "health" };
 const language = { title: "Language", slug: "language" };
 const modeling = { title: "Modeling", slug: "modeling" };
+const hrm = { title: "Human Resource Management", slug: "hrm" };
+const psychology = { title: "Psychology", slug: "psychology" };
 
 export const qualificationAreas: QualificationArea[] = [
   {
     ...business,
     description: "Build practical business knowledge and leadership skills for modern workplaces and entrepreneurship.",
+    headline: "Turn ideas into business success.",
     image: "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1600&q=80",
     heroIntro: "Discover business programmes from a Level 3 diploma and Level 4/5 HND to a bachelor's degree and postgraduate pathways, designed for study, work, and future opportunities in business.",
     findCourses: "Start with the Diploma in Business Management, progress to the Level 4/5 Diploma in Business Management, continue to the Bachelor of Business Administration (Hons) degree, or advance to postgraduate study with Level 7 diplomas, the Masters programmes in Business Administration and Textile & Apparel Management & Merchandising, and the Doctor of Business Administration (DBA). Use the tabs below to browse by level — diploma, HND, degree, postgraduate, Masters, and Doctorate.",
@@ -866,6 +881,7 @@ export const qualificationAreas: QualificationArea[] = [
   {
     ...computing,
     description: "Develop in-demand digital and technical skills for the fast-growing technology sector.",
+    headline: "Shape the future with technology.",
     image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1600&q=80",
     heroIntro: "Discover computing programmes from certificate and diploma pathways to HND and degree study, designed for study, work, and future opportunities in technology.",
     findCourses: "Start with a certificate in ICT, MCSA 70-740, web design, or graphic designing, progress through a diploma, advance to a Level 4/5 HND in cyber security, information technology, or networking, or complete the BSc (Hons) in Management Information Technology degree. Use the tabs below to browse by level — certificate, diploma, HND, and degree.",
@@ -1571,6 +1587,7 @@ export const qualificationAreas: QualificationArea[] = [
   {
     ...accountancy,
     description: "Gain a strong foundation in accounting practices, finance, and business decision-making.",
+    headline: "Master numbers. Build your future.",
     image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=80",
     heroIntro: "Discover accountancy programmes that develop practical accounting and finance skills for study, work, and future opportunities.",
     findCourses: "Start with the Diploma in Computerized Accounting, progress to the Level 4/5 Accounting and Finance HND, or advance to the Level 7 Accounting and Finance postgraduate diploma. Use the tabs below to browse by level — all, diploma, HND, and postgraduate.",
@@ -1766,6 +1783,7 @@ export const qualificationAreas: QualificationArea[] = [
   {
     ...education,
     description: "Prepare for a meaningful career in teaching, training, and educational support.",
+    headline: "Inspire learners. Lead with purpose.",
     image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1600&q=80",
     heroIntro: "Discover education programmes that develop practical teaching and leadership skills for study, work, and future opportunities.",
     findCourses: "Choose the HND pathway with Level 5 Education, the postgraduate Level 7 Diploma in Educational Management and Leadership, the Masters in Education, or the Doctor of Education (EdD) doctorate, and build the skills to support learners and lead in education.",
@@ -2037,11 +2055,12 @@ export const qualificationAreas: QualificationArea[] = [
   {
     ...health,
     description: "Learn essential knowledge and skills for health, wellbeing, and care-related pathways.",
+    headline: "Care for others. Make a difference.",
     image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=80",
     heroIntro: "Discover health programmes that develop practical care skills for study, work, and future opportunities.",
     findCourses: "Choose a short certificate course in first aid training, or an HND pathway in health and social care, and build the skills to support others with confidence. Use the tabs below to browse by level — certificate, diploma, HND, degree, and postgraduate.",
     coursesIntro: "Choose a pathway by level that helps you build essential first aid and health and social care skills for study, work, and professional opportunities.",
-    tabs: ["certificate", "diploma", "hnd", "degree", "postgraduate"],
+    tabs: ["certificate", "hnd"],
     Icon: HeartPulse,
     iconName: "HeartPulse" as const,
     subjects: [
@@ -2166,28 +2185,100 @@ export const qualificationAreas: QualificationArea[] = [
   },
   {
     ...language,
+    title: "Language Studies",
     description: "Improve communication skills and open doors to global study and career opportunities.",
     image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1600&q=80",
-    href: "/language-studies",
+    headline: "Speak confidently. Connect globally.",
+    heroIntro: "Discover language programmes that open doors to global opportunities, confidence, and communication.",
+    findCourses: "Explore language pathways designed to build communication skills for study, work, and international opportunities.",
+    coursesIntro: "Choose a pathway that helps you build skills for study, work, and international opportunities.",
+    tabs: ["diploma", "test-preparation", "language-programme"],
     Icon: Languages,
     iconName: "Languages" as const,
     subjects: [
-      make(language, { slug: "diploma-in-english", title: "Diploma in English", description: "Build strong English communication skills for study, work, and everyday life.", duration: "4 Months", level: "Diploma", studyMode: "On-campus / Blended", overview: "A comprehensive programme to improve reading, writing, listening, and speaking skills in English.", highlights: ["Communication skills", "Grammar and vocabulary", "Academic writing", "Confident speaking"] }),
-      make(language, { slug: "ielts-preparation", title: "IELTS Preparation", description: "Prepare for the IELTS exam with focused training and practice.", duration: "Flexible", level: "Test Preparation", studyMode: "On-campus / Blended", overview: "This programme helps learners prepare for IELTS with targeted practice in listening, speaking, reading, and writing.", highlights: ["Listening practice", "Speaking confidence", "Reading strategies", "Writing skills"] }),
-      make(language, { slug: "japanese-language-jft", title: "Japanese Language (JFT / SSW Pathway)", description: "Learn Japanese and prepare for JFT/SSW opportunities.", duration: "Structured pathway", level: "Language Programme", studyMode: "On-campus / Blended", overview: "A practical Japanese language pathway designed to support learners aiming for JFT and SSW opportunities.", highlights: ["Japanese language basics", "JFT preparation", "Practical communication", "Japan pathway support"] }),
-      make(language, { slug: "spoken-english", title: "Spoken English", description: "Improve everyday spoken English with practical, confidence-building lessons.", duration: "Flexible", level: "Certificate / Diploma", studyMode: "On-campus / Blended", overview: "This programme focuses on speaking and listening skills to help learners communicate clearly and confidently.", highlights: ["Speaking practice", "Pronunciation", "Everyday conversations", "Confidence building"] }),
-      make(language, { slug: "academic-english", title: "Academic English", description: "Develop English skills for academic study and professional settings.", duration: "Flexible", level: "Certificate / Diploma", studyMode: "On-campus / Blended", overview: "Designed for learners who need English for study or professional contexts, with focus on academic communication.", highlights: ["Academic writing", "Presentation skills", "Study communication", "Professional language"] }),
+      make(language, {
+        slug: "diploma-in-english",
+        title: "Diploma in English",
+        description: "Build strong English communication skills for study, work, and everyday life.",
+        duration: "4 Months",
+        level: "Diploma",
+        studyMode: "On-campus / Blended",
+        overview: "A comprehensive programme to improve reading, writing, listening, and speaking skills in English.",
+        highlights: ["Communication skills", "Grammar and vocabulary", "Academic writing", "Confident speaking"],
+        levelDetails: [
+          {
+            value: "diploma",
+            label: "DIPLOMA",
+            cardCategory: "diploma",
+            cardTitle: "DIPLOMA IN ENGLISH",
+            cardDescription: "Build strong English communication skills for academic, professional, and everyday success.",
+            href: "/language-studies/diploma-in-english",
+            title: "Diploma in English",
+            duration: "4 Months",
+            overview: "A comprehensive programme to improve reading, writing, listening, and speaking skills in English.",
+            intro: "A comprehensive programme to improve reading, writing, listening, and speaking skills in English.",
+          },
+        ],
+      }),
+      make(language, {
+        slug: "ielts-preparation",
+        title: "IELTS Preparation",
+        description: "Prepare for the IELTS exam with focused training and practice.",
+        duration: "Flexible",
+        level: "Test Preparation",
+        studyMode: "On-campus / Blended",
+        overview: "This programme helps learners prepare for IELTS with targeted practice in listening, speaking, reading, and writing.",
+        highlights: ["Listening practice", "Speaking confidence", "Reading strategies", "Writing skills"],
+        levelDetails: [
+          {
+            value: "certificate",
+            label: "CERTIFICATE",
+            cardCategory: "test-preparation",
+            cardTitle: "IELTS",
+            cardDescription: "Prepare for the IELTS exam with focused training to improve your confidence and performance.",
+            href: "/language-studies/ielts",
+            title: "IELTS Preparation",
+            duration: "Flexible",
+            overview: "Focused IELTS training to improve confidence and performance across listening, speaking, reading, and writing.",
+            intro: "Focused IELTS training to improve confidence and performance across listening, speaking, reading, and writing.",
+          },
+        ],
+      }),
+      make(language, {
+        slug: "japanese-language-jft",
+        title: "Japanese Language (JFT / SSW Pathway)",
+        description: "Learn Japanese and prepare for JFT/SSW opportunities.",
+        duration: "Structured pathway",
+        level: "Language Programme",
+        studyMode: "On-campus / Blended",
+        overview: "A practical Japanese language pathway designed to support learners aiming for JFT and SSW opportunities.",
+        highlights: ["Japanese language basics", "JFT preparation", "Practical communication", "Japan pathway support"],
+        levelDetails: [
+          {
+            value: "certificate",
+            label: "CERTIFICATE",
+            cardCategory: "language-programme",
+            cardTitle: "JAPAN - JFT",
+            cardDescription: "Develop Japanese language skills and prepare for the JFT with practical, structured learning.",
+            href: "/language-studies/japan-jft-ssw",
+            title: "Japanese Language (JFT / SSW Pathway)",
+            duration: "Structured pathway",
+            overview: "A practical Japanese language pathway designed to support learners aiming for JFT and SSW opportunities.",
+            intro: "A practical Japanese language pathway designed to support learners aiming for JFT and SSW opportunities.",
+          },
+        ],
+      }),
     ],
   },
   {
     ...modeling,
     description: "Build confidence, professionalism, and practical skills for the fashion and modeling industry.",
     image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1600&q=80",
-    headline: "Build confidence and professionalism for the fashion and modeling industry.",
+    headline: "Own the spotlight with confidence.",
     heroIntro: "Discover modeling programmes that develop practical skills, personality, and presentation for study, work, and future opportunities.",
-    findCourses: "The Level 3 qualifications improve subject knowledge and study skills, and prepare learners for undergraduate courses at UK universities. Use the tabs below to browse by level — diploma, HND, degree, and postgraduate.",
-    coursesIntro: "Choose a pathway by level that helps you build skills for study, work, and professional opportunities in modeling.",
-    tabs: ["diploma", "hnd", "degree", "postgraduate"],
+    findCourses: "Explore our diploma programmes in modeling and related professional fields. Use the tabs below to browse all available courses and diploma pathways.",
+    coursesIntro: "Choose a diploma pathway that helps you build skills for study, work, and professional opportunities.",
+    tabs: ["diploma"],
     Icon: Sparkles,
     iconName: "Sparkles" as const,
     subjects: [
@@ -2262,6 +2353,7 @@ export const qualificationAreas: QualificationArea[] = [
           },
         ],
       }),
+
       make(modeling, {
         slug: "global-innovation-design",
         comingSoon: true,
@@ -2275,6 +2367,156 @@ export const qualificationAreas: QualificationArea[] = [
         studyMode: "On-campus / Blended",
         overview: "Global Innovation Design (Coming Soon).",
         highlights: [],
+      }),
+    ],
+  },
+  {
+    ...hrm,
+    description: "Build practical people-management and HR skills for modern workplaces.",
+    image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=80",
+    headline: "Lead people. Build strong workplaces.",
+    heroIntro: "Discover Human Resource Management programmes that develop practical skills in recruitment, employee relations, and workplace administration.",
+    findCourses: "Explore our diploma programme in Human Resource Management. Use the tabs below to browse all available courses and diploma pathways.",
+    coursesIntro: "Choose a diploma pathway that helps you build HR knowledge and people-management skills for study, work, and professional opportunities.",
+    tabs: ["diploma"],
+    Icon: Users,
+    iconName: "Users" as const,
+    subjects: [
+      make(hrm, {
+        slug: "diploma-in-hrm",
+        title: "Diploma in HRM",
+        description:
+          "Build practical knowledge in human resource management, people management, and workplace administration.",
+        duration: "6 Months",
+        level: "Diploma",
+        studyMode: "On-campus / Blended",
+        overview:
+          "This Diploma in Human Resource Management (HRM) introduces the key principles and practices of managing people in organisations. Learners develop practical skills in recruitment, employee relations, performance management, and HR administration to support effective workplaces.",
+        highlights: [
+          "Human resource management fundamentals",
+          "Recruitment and selection",
+          "Employee relations and communication",
+          "Performance and workplace administration",
+        ],
+        levelDetails: [
+          {
+            value: "diploma",
+            label: "DIPLOMA",
+            cardTitle: "DIPLOMA IN HRM",
+            cardDescription: "Build practical knowledge in human resource management, recruitment, employee relations, and workplace administration.",
+            title: "Diploma in HRM",
+            qualificationTitle: "Diploma in Human Resource Management (HRM)",
+            intro:
+              "Develop practical HR skills for managing people, supporting teams, and contributing to effective organisations.",
+            overview:
+              "This Diploma in Human Resource Management (HRM) introduces the key principles and practices of managing people in organisations. Learners develop practical skills in recruitment, employee relations, performance management, and HR administration to support effective workplaces and career progression in human resources.",
+            duration: "6 Months",
+            gradingType: "Pass / Fail",
+            assessmentMethods: "Coursework / Exam",
+            languageOfAssessment: "English",
+            deliveryMode: "On-campus / Blended",
+            highlights: [
+              "Human resource management fundamentals",
+              "Recruitment and selection",
+              "Employee relations and communication",
+              "Performance and workplace administration",
+            ],
+            entryRequirements: [
+              "GCE O/L or equivalent qualification.",
+              "English proficiency suitable for diploma-level study.",
+              "We will accept every application on its own terms. Our Admissions Panel will assess whether you have any alternative credentials or work experience appropriate for program entry.",
+            ],
+            units: [
+              "Introduction to Human Resource Management",
+              "Recruitment and Selection",
+              "Training and Development",
+              "Performance Management",
+              "Employee Relations and Labour Laws",
+              "HR Administration and Record Keeping",
+              "Workplace Communication and Teamwork",
+              "Health, Safety and Workplace Wellbeing",
+            ],
+            progression: [
+              "Higher-level studies in Human Resource Management or Business",
+              "Entry-level roles in HR and office administration",
+            ],
+          },
+        ],
+      }),
+    ],
+  },
+  {
+    ...psychology,
+    description: "Understand human behaviour, thinking, and wellbeing through practical psychology foundations.",
+    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=80",
+    headline: "Understand minds. Change lives.",
+    heroIntro: "Discover Psychology programmes that build a strong foundation in human behaviour, communication, and mental wellbeing.",
+    findCourses: "Explore our diploma programme in Psychology. Use the tabs below to browse all available courses and diploma pathways.",
+    coursesIntro: "Choose a diploma pathway that helps you build psychology knowledge and people-focused skills for study, work, and professional opportunities.",
+    tabs: ["diploma"],
+    Icon: Brain,
+    iconName: "Brain" as const,
+    subjects: [
+      make(psychology, {
+        slug: "diploma-in-psychology",
+        title: "Diploma in Psychology",
+        description:
+          "Explore the foundations of psychology and develop an understanding of human behaviour, thinking, and wellbeing.",
+        duration: "6 Months",
+        level: "Diploma",
+        studyMode: "On-campus / Blended",
+        overview:
+          "This Diploma in Psychology provides an introduction to the key concepts of human behaviour and mental processes. Learners explore topics such as developmental psychology, social behaviour, communication, and wellbeing, building a foundation for further study or people-focused careers.",
+        highlights: [
+          "Foundations of psychology",
+          "Understanding human behaviour",
+          "Communication and social interaction",
+          "Wellbeing and personal development",
+        ],
+        levelDetails: [
+          {
+            value: "diploma",
+            label: "DIPLOMA",
+            cardTitle: "DIPLOMA IN PSYCHOLOGY",
+            cardDescription: "Explore the foundations of psychology, human behaviour, communication, and wellbeing.",
+            title: "Diploma in Psychology",
+            qualificationTitle: "Diploma in Psychology",
+            intro:
+              "Build a strong foundation in psychology and understand how people think, behave, and relate to others.",
+            overview:
+              "This Diploma in Psychology provides an introduction to the key concepts of human behaviour and mental processes. Learners explore topics such as developmental psychology, social behaviour, communication, and wellbeing, building a foundation for further study or people-focused careers.",
+            duration: "6 Months",
+            gradingType: "Pass / Fail",
+            assessmentMethods: "Coursework / Exam",
+            languageOfAssessment: "English",
+            deliveryMode: "On-campus / Blended",
+            highlights: [
+              "Foundations of psychology",
+              "Understanding human behaviour",
+              "Communication and social interaction",
+              "Wellbeing and personal development",
+            ],
+            entryRequirements: [
+              "GCE O/L or equivalent qualification.",
+              "English proficiency suitable for diploma-level study.",
+              "We will accept every application on its own terms. Our Admissions Panel will assess whether you have any alternative credentials or work experience appropriate for program entry.",
+            ],
+            units: [
+              "Introduction to Psychology",
+              "Developmental Psychology",
+              "Social Psychology",
+              "Personality and Individual Differences",
+              "Counselling and Communication Skills",
+              "Mental Health and Wellbeing",
+              "Research Methods in Psychology",
+              "Applied Psychology in Everyday Life",
+            ],
+            progression: [
+              "Higher-level studies in Psychology or related fields",
+              "People-focused roles in education, care, and community support",
+            ],
+          },
+        ],
       }),
     ],
   },
@@ -2378,7 +2620,7 @@ export function getQualificationCourseCards(area: QualificationArea): Qualificat
         duration: detail.duration,
         title: detail.cardTitle ?? detail.title.toUpperCase(),
         description: detail.cardDescription ?? detail.intro ?? subject.description,
-        href: getQualificationHref(area.slug, qualificationSlug(detail.title)),
+        href: detail.href ?? getQualificationHref(area.slug, qualificationSlug(detail.title)),
         Icon: area.Icon,
       });
     }

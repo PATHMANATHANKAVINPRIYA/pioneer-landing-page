@@ -10,12 +10,14 @@ import {
   type QualificationLevelCategory,
 } from "@/lib/qualifications-data";
 import { cn } from "@/lib/utils";
+import type React from "react";
 
 const tabsTriggerClassName =
   "flex-none rounded-full border border-pioneer-border bg-card px-4 py-2 text-xs font-medium text-pioneer-text shadow-none data-active:border-primary data-active:bg-primary data-active:text-primary-foreground";
 
-/** 1 card per row on mobile, 2 on small screens, 4 per row on large screens. */
-const cardGridClassName = "grid gap-5 sm:grid-cols-2 lg:grid-cols-4";
+/** 1 card per row on mobile, 2 on small screens, 3 per row on large screens; centered. */
+const cardGridClassName = "flex flex-wrap justify-center gap-5";
+const cardItemClassName = "w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.833rem)]";
 
 function EmptyTabPanel({
   areaTitle,
@@ -64,6 +66,8 @@ export type CommonQualificationTabsProps = {
   cards: QualificationCourseCardData[];
   /** Tab categories in display order (see `getQualificationAreaTabs`). */
   tabs: QualificationLevelCategory[];
+  /** Optional intro content shown on the left of the tab triggers on desktop. */
+  intro?: React.ReactNode;
   className?: string;
 };
 
@@ -77,6 +81,7 @@ export default function CommonQualificationTabs({
   areaTitle,
   cards,
   tabs,
+  intro,
   className,
 }: CommonQualificationTabsProps) {
   const tabIndex = new Map(tabs.map((category, i) => [category, i]));
@@ -92,24 +97,32 @@ export default function CommonQualificationTabs({
 
   return (
     <Tabs defaultValue="all" className={cn("mt-8 flex flex-col gap-8", className)}>
-      <TabsList
-        aria-label={`${areaTitle} qualification levels`}
-        className="h-auto w-full flex-wrap justify-start gap-2 bg-transparent p-0"
-      >
-        <TabsTrigger value="all" className={tabsTriggerClassName}>
-          ALL
-        </TabsTrigger>
-        {tabs.map((category) => (
-          <TabsTrigger key={category} value={category} className={tabsTriggerClassName}>
-            {qualificationLevelLabels[category].toUpperCase()}
+      <div className={cn(intro ? "flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between" : undefined)}>
+        {intro ? <div className="min-w-0 lg:w-1/3">{intro}</div> : null}
+        <TabsList
+          aria-label={`${areaTitle} qualification levels`}
+          className={cn(
+            "h-auto w-full flex-wrap justify-start gap-2 bg-transparent p-0",
+            intro && "lg:w-2/3 lg:justify-center"
+          )}
+        >
+          <TabsTrigger value="all" className={tabsTriggerClassName}>
+            ALL
           </TabsTrigger>
-        ))}
-      </TabsList>
+          {tabs.map((category) => (
+            <TabsTrigger key={category} value={category} className={tabsTriggerClassName}>
+              {qualificationLevelLabels[category].toUpperCase()}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </div>
 
       <TabsContent value="all" className="mt-0 w-full min-w-0">
         <div className={cardGridClassName}>
           {allCards.map((card) => (
-            <QualificationCourseCard key={card.id} card={card} />
+            <div key={card.id} className={cardItemClassName}>
+              <QualificationCourseCard card={card} />
+            </div>
           ))}
         </div>
       </TabsContent>
@@ -121,7 +134,9 @@ export default function CommonQualificationTabs({
             {tabCards.length ? (
               <div className={cardGridClassName}>
                 {tabCards.map((card) => (
-                  <QualificationCourseCard key={card.id} card={card} />
+                  <div key={card.id} className={cardItemClassName}>
+                    <QualificationCourseCard card={card} />
+                  </div>
                 ))}
               </div>
             ) : (

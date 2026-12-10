@@ -47,8 +47,10 @@ const NAV: Array<NavItem | string> = [
       { title: "Accountancy", id: "programmes-accountancy", href: "/qualifications/accountancy" },
       { title: "Education", id: "programmes-education", href: "/qualifications/education" },
       { title: "Health", id: "programmes-health", href: "/qualifications/health" },
-      { title: "Language Studies", id: "language-studies", href: "/language-studies" },
+      { title: "Language Studies", id: "language-studies", href: "/qualifications/language" },
       { title: "Modeling", id: "programmes-modeling", href: "/qualifications/modeling" },
+      { title: "Human Resource Management", id: "programmes-hrm", href: "/qualifications/hrm" },
+      { title: "Psychology", id: "programmes-psychology", href: "/qualifications/psychology" },
     ],
   },
   {
