@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
 
+export const instant = false;
+
 const PROGRAMME_REDIRECTS: Record<string, string> = {
   "language-studies": "/qualifications/language",
   language: "/qualifications/language",

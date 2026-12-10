@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
 import Header from "@/components/navigations/Header";
 import Footer from "@/components/navigations/Footer";
@@ -30,12 +31,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full bg-background antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <ThemeProvider>
-          <ScrollToTop />
-          <Header />
-          {children}
-          <Footer />
-        </ThemeProvider>
+        <Suspense>
+          <ThemeProvider>
+            <Suspense>
+              <ScrollToTop />
+            </Suspense>
+            <Suspense>
+              <Header />
+            </Suspense>
+            {children}
+            <Footer />
+          </ThemeProvider>
+        </Suspense>
       </body>
     </html>
   );
