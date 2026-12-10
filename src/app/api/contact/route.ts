@@ -1,60 +1,42 @@
 import { Resend } from "resend";
+import { z } from "zod";
 
-type ContactPayload = {
-  firstName?: string;
-  lastName?: string;
-  phone?: string;
-  email?: string;
-  businessType?: string;
-  inquiry?: string;
-};
-
-function asTrimmedString(value: unknown) {
-  return typeof value === "string" ? value.trim() : "";
-}
-
-function isEmail(value: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-}
+const contactSchema = z.object({
+  firstName: z.string().trim().min(1, "First name is required.").max(100),
+  lastName: z.string().trim().min(1, "Last name is required.").max(100),
+  phone: z.string().trim().min(1, "Phone number is required.").max(30),
+  email: z.string().trim().email("Please enter a valid email address.").max(254),
+  businessType: z.string().trim().min(1, "Please select a business type.").max(100),
+  inquiry: z.string().trim().min(1, "Inquiry details are required.").max(5000),
+});
 
 export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY;
   const toEmail = process.env.CONTACT_TO_EMAIL || "info@pioneereducations.com";
   const fromEmail =
-    process.env.CONTACT_FROM_EMAIL || "Pioneer International Campus <onboarding@resend.dev>";
+    process.env.CONTACT_FROM_EMAIL || "Pioneer International Campus <Contact@pioneeredu.lk>";
 
   if (!apiKey) {
-    return Response.json(
-      { error: "Email service is not configured." },
-      { status: 500 }
-    );
+    return Response.json({ error: "Email service is not configured." }, { status: 500 });
   }
 
-  let body: ContactPayload;
+  let body: unknown;
   try {
-    body = (await request.json()) as ContactPayload;
+    body = await request.json();
   } catch {
     return Response.json({ error: "Invalid request." }, { status: 400 });
   }
 
-  const firstName = asTrimmedString(body.firstName);
-  const lastName = asTrimmedString(body.lastName);
-  const phone = asTrimmedString(body.phone);
-  const email = asTrimmedString(body.email);
-  const businessType = asTrimmedString(body.businessType);
-  const inquiry = asTrimmedString(body.inquiry);
-
-  if (!firstName || !lastName || !phone || !email || !businessType || !inquiry) {
-    return Response.json({ error: "Please fill in all required fields." }, { status: 400 });
+  const parsed = contactSchema.safeParse(body);
+  if (!parsed.success) {
+    const firstIssue = parsed.error.issues[0]?.message || "Please check your details.";
+    return Response.json({ error: firstIssue }, { status: 400 });
   }
 
-  if (!isEmail(email)) {
-    return Response.json({ error: "Please enter a valid email address." }, { status: 400 });
-  }
-
-  const resend = new Resend(apiKey);
+  const { firstName, lastName, phone, email, businessType, inquiry } = parsed.data;
   const name = `${firstName} ${lastName}`.trim();
 
+  const resend = new Resend(apiKey);
   const { error } = await resend.emails.send({
     from: fromEmail,
     to: [toEmail],

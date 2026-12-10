@@ -229,6 +229,7 @@ export default function EventsCalendarPage() {
   const [today, setToday] = useState<Date | undefined>(undefined);
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [month, setMonth] = useState<Date | undefined>(undefined);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- initialize calendar to the user's current date on mount
   useEffect(() => { const now = new Date(); setToday(now); setDate(now); setMonth(now); }, []);
   const [category, setCategory] = useState<"all" | Category>("all");
 

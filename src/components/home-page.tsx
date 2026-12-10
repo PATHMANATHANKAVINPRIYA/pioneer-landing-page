@@ -85,14 +85,16 @@ function SectionHeading({
 function HomeHero() {
   return (
     <section id="home" className="pioneer-hero home-hero">
-      <Image
-        src="/images/hero-campus-bg.jpg"
-        alt="Students learning together at a modern campus"
-        fill
-        priority
-        sizes="100vw"
-        className="home-hero-image"
-      />
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="home-hero-image absolute inset-0 h-full w-full object-cover"
+        aria-hidden="true"
+      >
+        <source src="https://daffodilvarsity.edu.bd/hero.mp4" type="video/mp4" />
+      </video>
       <div className="home-hero-scrim" aria-hidden="true" />
       <div className="home-hero-content mx-auto flex w-full max-w-7xl flex-col items-start px-4 py-12 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         <p className="home-hero-eyebrow home-reveal m-0 mb-4 inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] backdrop-blur-sm sm:text-xs">
