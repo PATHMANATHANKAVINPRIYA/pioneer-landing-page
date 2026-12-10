@@ -114,6 +114,43 @@ function SelectField({
 }
 
 export default function ApplyNowPage() {
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [message, setMessage] = useState("");
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setStatus("submitting");
+    setMessage("");
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
+    const sources = formData.getAll("source").map(String);
+
+    try {
+      const response = await fetch("/api/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...payload, source: sources }),
+      });
+
+      const data = (await response.json()) as { ok?: boolean; error?: string };
+
+      if (!response.ok || !data.ok) {
+        setStatus("error");
+        setMessage(data.error || "Could not submit your application. Please try again.");
+        return;
+      }
+
+      setStatus("success");
+      setMessage("Thank you. Your application has been submitted.");
+      form.reset();
+    } catch {
+      setStatus("error");
+      setMessage("Could not submit your application. Please try again.");
+    }
+  }
+
   return (
     <main>
       <section className="bg-primary px-4 py-12 text-primary-foreground sm:px-8 sm:py-20">
@@ -161,7 +198,7 @@ export default function ApplyNowPage() {
             </p>
           </div>
 
-          <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+          <form className="space-y-6" onSubmit={handleSubmit}>
             <Card className="gap-0 border-pioneer-border py-0 shadow-sm">
               <CardContent className="p-6 sm:p-8">
                 <h3 className="m-0 text-xl font-semibold text-pioneer-heading">General Details</h3>
@@ -241,14 +278,14 @@ export default function ApplyNowPage() {
               <CardContent className="p-6 sm:p-8">
                 <h3 className="m-0 text-xl font-semibold text-pioneer-heading">Declaration</h3>
                 <div className="mt-5 space-y-4 text-sm leading-relaxed text-pioneer-text">
-                  <p className="m-0">• I confirm that the information given by me in this application form is true.</p>
+                  <p className="m-0">- I confirm that the information given by me in this application form is true.</p>
                   <p className="m-0">
-                    • I further hereby confirm that I have completely read and understood all information stated in the Guidelines for assignments, Project Reports and Thesis of Pioneer Education and will adhere by the stated conditions of the guideline and that Pioneer Education is not responsible for any circumstance I experience as a result of failure to follow the guidelines.
+                    - I further hereby confirm that I have completely read and understood all information stated in the Guidelines for assignments, Project Reports and Thesis of Pioneer Education and will adhere by the stated conditions of the guideline and that Pioneer Education is not responsible for any circumstance I experience as a result of failure to follow the guidelines.
                   </p>
                 </div>
 
                 <label className="mt-5 flex items-start gap-3 rounded-xl border border-border bg-muted/40 p-4 text-sm text-pioneer-text">
-                  <input type="checkbox" required className="mt-0.5 size-4 accent-primary" />
+                  <input type="checkbox" required name="declarationAccepted" value="yes" className="mt-0.5 size-4 accent-primary" />
                   <span>I agree to the declaration above. <span className="text-destructive">*</span></span>
                 </label>
 
@@ -257,8 +294,23 @@ export default function ApplyNowPage() {
                   <TextField label="Date / Time" required name="declarationDate" type="datetime-local" />
                 </div>
 
+                {message ? (
+                  <p
+                    role="status"
+                    className={`m-0 mt-6 rounded-lg px-3 py-2 text-sm ${
+                      status === "success"
+                        ? "bg-success/10 text-success"
+                        : "bg-destructive/10 text-destructive"
+                    }`}
+                  >
+                    {message}
+                  </p>
+                ) : null}
+
                 <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <Button type="submit" className="min-w-40">Submit</Button>
+                  <Button type="submit" className="min-w-40" disabled={status === "submitting"}>
+                    {status === "submitting" ? "Submitting..." : "Submit"}
+                  </Button>
                   <p className="m-0 inline-flex items-center gap-2 text-xs text-muted-foreground">
                     <CheckCircle2 aria-hidden="true" className="size-4 text-success" />
                     Your details will be reviewed by our admissions team.
