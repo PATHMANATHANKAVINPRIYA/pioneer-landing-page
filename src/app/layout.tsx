@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/navigations/Header";
 import Footer from "@/components/navigations/Footer";
@@ -38,6 +39,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <Toaster />
         </ThemeProvider>
+        <Script
+          src={`${process.env.NEXT_PUBLIC_CHATBOT_URL ?? "http://localhost:3000"}/embed.js`}
+          data-vendor-id="vendor_123"
+          strategy="lazyOnload"
+        />
       </body>
     </html>
   );

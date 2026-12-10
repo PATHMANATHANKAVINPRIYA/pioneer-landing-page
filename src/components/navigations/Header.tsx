@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   ArrowRight,
   ChevronDown,
@@ -348,14 +348,12 @@ const utilityLink =
 const utilityAction =
   "inline-flex min-h-7 items-center rounded-full px-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-white no-underline transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70";
 
-const emptySubscribe = () => () => {};
-
 function ThemeMenu() {
   const { preference, setTheme } = useTheme();
   const menuRef = useRef<HTMLDetailsElement>(null);
-  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
-  const activePreference = mounted ? preference : "system";
-  const selectedOption = THEME_OPTIONS.find((option) => option.value === activePreference) ?? THEME_OPTIONS[2];
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const selectedOption = (mounted ? THEME_OPTIONS.find((o) => o.value === preference) : undefined) ?? THEME_OPTIONS[2];
   const CurrentIcon = selectedOption.Icon;
 
   useEffect(() => {
@@ -401,9 +399,9 @@ function ThemeMenu() {
           <button
             key={value}
             type="button"
-            aria-pressed={activePreference === value}
+            aria-pressed={mounted ? preference === value : false}
             onClick={() => chooseTheme(value)}
-            className={`flex min-h-10 items-center gap-3 rounded-lg px-3 text-left text-sm transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${activePreference === value ? "bg-muted font-medium text-pioneer-brand" : "text-popover-foreground"
+            className={`flex min-h-10 items-center gap-3 rounded-lg px-3 text-left text-sm transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mounted && preference === value ? "bg-muted font-medium text-pioneer-brand" : "text-popover-foreground"
               }`}
           >
             <Icon aria-hidden="true" className="size-4 shrink-0" />
