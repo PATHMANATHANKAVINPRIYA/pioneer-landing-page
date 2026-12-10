@@ -108,7 +108,7 @@ const facilities: Array<{ title: string; description: string; Icon: LucideIcon }
 function Hero() {
   return (
     <section
-      className="bg-primary px-4 pb-24 pt-10 text-primary-foreground sm:px-8 sm:pb-32 sm:pt-16"
+      className="bg-brand-surface px-4 pb-24 pt-10 text-primary-foreground sm:px-8 sm:pb-32 sm:pt-16"
       aria-labelledby="campus-life-heading"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">

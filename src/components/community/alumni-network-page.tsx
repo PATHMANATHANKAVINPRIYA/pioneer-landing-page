@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -13,6 +13,7 @@ import {
   Network,
   Phone,
   Rocket,
+  Loader2,
   Send,
   Users,
   type LucideIcon,
@@ -20,6 +21,10 @@ import {
 import { buttonVariants, Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { FormField, fieldA11y } from "@/components/ui/form-field";
+import { toast } from "sonner";
+import { focusFirstError, validateAndSubmit } from "@/lib/submit-form";
+import { alumniSchema, type FieldErrors } from "@/lib/validations";
 import { cn } from "@/lib/utils";
 
 /* ---------- data ---------- */
@@ -48,33 +53,47 @@ const ACCENT = [
   { chip: "bg-success text-success-foreground", line: "group-hover:bg-success", num: "text-success/15" },
 ];
 
+const EMPTY_ALUMNI = { name: "", email: "", programme: "", message: "" };
+
 /* ---------- page ---------- */
 
 export default function AlumniNetworkPage() {
+  const formRef = useRef<HTMLFormElement>(null);
+  const [values, setValues] = useState(EMPTY_ALUMNI);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
-  // Opens the visitor's email app with the message filled in (no backend needed).
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  function update(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    const { name, value } = e.target;
+    setValues((prev) => ({ ...prev, [name]: value }));
+    setSent(false);
+    if (errors[name]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[name];
+        return next;
+      });
+    }
+  }
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const name = String(data.get("name") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const programme = String(data.get("programme") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
+    setIsSubmitting(true);
+    const result = await validateAndSubmit(alumniSchema, values, "/api/alumni", "Could not send your update. Please try again.");
+    setIsSubmitting(false);
 
-    const subject = `Alumni update from ${name}`;
-    const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      programme ? `Programme & graduation year: ${programme}` : null,
-      "",
-      message,
-    ]
-      .filter((line) => line !== null)
-      .join("\n");
+    if (!result.ok) {
+      setErrors(result.fieldErrors);
+      focusFirstError(formRef.current, result.fieldErrors, "alumni-");
+      toast.error(result.message);
+      return;
+    }
 
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setErrors({});
+    setValues(EMPTY_ALUMNI);
     setSent(true);
+    toast.success("Thanks! Your update has been sent to the alumni team.");
   }
 
   return (
@@ -219,7 +238,9 @@ export default function AlumniNetworkPage() {
           </div>
 
           <form
+            ref={formRef}
             onSubmit={handleSubmit}
+            noValidate
             className="rounded-2xl border border-pioneer-border bg-card p-6 shadow-lg sm:p-8"
             aria-labelledby="alumni-form-heading"
           >
@@ -230,36 +251,30 @@ export default function AlumniNetworkPage() {
               Tell us how you’re doing and how you’d like to stay involved.
             </p>
 
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="alumni-name" className="text-sm font-medium text-pioneer-heading">Full name</label>
-                <Input id="alumni-name" name="name" required autoComplete="name" />
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="alumni-email" className="text-sm font-medium text-pioneer-heading">Email</label>
-                <Input id="alumni-email" name="email" type="email" required autoComplete="email" />
-              </div>
-              <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label htmlFor="alumni-programme" className="text-sm font-medium text-pioneer-heading">
-                  Programme &amp; graduation year <span className="font-normal text-pioneer-text">(optional)</span>
-                </label>
-                <Input id="alumni-programme" name="programme" />
-              </div>
-              <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label htmlFor="alumni-message" className="text-sm font-medium text-pioneer-heading">Message</label>
-                <Textarea id="alumni-message" name="message" required rows={5} />
-              </div>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              <FormField id="alumni-name" label="Full name" required error={errors.name}>
+                <Input {...fieldA11y("alumni-name", errors.name)} name="name" autoComplete="name" className="h-10 bg-background" value={values.name} onChange={update} />
+              </FormField>
+              <FormField id="alumni-email" label="Email" required error={errors.email}>
+                <Input {...fieldA11y("alumni-email", errors.email)} name="email" type="email" autoComplete="email" className="h-10 bg-background" value={values.email} onChange={update} />
+              </FormField>
+              <FormField id="alumni-programme" label="Programme & graduation year" optional error={errors.programme} className="sm:col-span-2">
+                <Input {...fieldA11y("alumni-programme", errors.programme)} name="programme" placeholder="e.g. HND in Business Management, 2024" className="h-10 bg-background" value={values.programme} onChange={update} />
+              </FormField>
+              <FormField id="alumni-message" label="Message" required error={errors.message} className="sm:col-span-2">
+                <Textarea {...fieldA11y("alumni-message", errors.message)} name="message" rows={5} className="min-h-32 bg-background" value={values.message} onChange={update} />
+              </FormField>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-4">
-              <Button type="submit" size="lg">
-                <Send aria-hidden="true" />
-                Send Update
+              <Button type="submit" size="lg" className="h-11" disabled={isSubmitting}>
+                {isSubmitting ? <Loader2 aria-hidden="true" className="animate-spin" /> : <Send aria-hidden="true" />}
+                {isSubmitting ? "Sending…" : "Send update"}
               </Button>
               {sent && (
                 <p className="m-0 inline-flex items-center gap-1.5 text-sm text-success" role="status">
                   <CheckCircle2 aria-hidden="true" className="size-4" />
-                  Your email app should open with the message ready to send.
+                  Update sent — thank you!
                 </p>
               )}
             </div>

@@ -57,7 +57,7 @@ export default function QualificationAreaPage({ areaSlug }: { areaSlug: string }
                 {area.title}
               </span>
 
-              <h1 className="mb-0 mt-5 max-w-3xl font-serif text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-5xl lg:text-6xl">
+              <h1 className="mb-0 mt-5 max-w-3xl text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-5xl lg:text-6xl">
                 {area.headline ?? area.description}
               </h1>
 
@@ -121,7 +121,7 @@ export default function QualificationAreaPage({ areaSlug }: { areaSlug: string }
         <div className="mx-auto max-w-7xl">
           <h2
             id={`${area.slug}-courses-heading`}
-            className="m-0 font-serif text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
+            className="m-0 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
           >
             {area.title} Programmes
           </h2>

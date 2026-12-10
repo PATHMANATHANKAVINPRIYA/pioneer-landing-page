@@ -1,5 +1,6 @@
 
 import Image from "next/image";
+import Link from "next/link";
 import { Mail, Phone, ArrowUp } from "lucide-react";
 import BackToTopButton from "@/components/navigations/back-to-top-button";
 
@@ -7,25 +8,27 @@ const FOOTER_GROUPS = [
   {
     title: "Explore",
     links: [
-      ["About", "about"],
-      ["Mission & Values", "/mission-and-values"],
-      ["Our History & Heritage", "/history-and-heritage"],
-      ["Rankings & Accreditations", "/rankings-and-accreditations"],
+      ["About Pioneer", "/about"],
+      ["Mission & Values", "/about/mission-and-values"],
+      ["Our History & Heritage", "/about/history-and-heritage"],
+      ["Rankings & Accreditations", "/about/rankings-and-accreditations"],
       ["Qualifications", "/qualifications"],
-      ["Learning approach", "learning-approach"],
-      ["Campus life", "campus-life"],
+      ["Branches", "/branches"],
+      ["Campus Life", "/campus-life"],
     ],
   },
   {
     title: "Learning & Support",
     links: [
-      ["Practical learning", "practical-learning"],
-      ["Industry connections", "industry-connections"],
-      ["Research & innovation", "research-and-innovation"],
-      ["Admissions", "admissions"],
+      ["How to Apply", "/admissions"],
+      ["Apply Now", "/apply-now"],
+      ["Study Abroad", "/study-abroad"],
+      ["Language Studies", "/qualifications/language"],
+      ["Research & Innovation", "/research"],
+      ["Contact Us", "/contact"],
     ],
   },
-];
+] as const;
 
 const CONTACTS = [
   { Icon: Phone, label: "+94 77 778 4784", href: "tel:+94777784784" },
@@ -117,12 +120,12 @@ export default function Footer() {
               <ul className="m-0 flex list-none flex-col gap-3 p-0">
                 {group.links.map(([label, id]) => (
                   <li key={label}>
-                    <a
-                      href={id.startsWith("/") ? id : `/#${id}`}
+                    <Link
+                      href={id}
                       className="inline-block text-sm leading-6 text-pioneer-text no-underline transition-all duration-200 hover:translate-x-1 hover:text-pioneer-brand"
                     >
                       {label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -159,9 +162,19 @@ export default function Footer() {
 
         {/* Bottom Footer */}
         <div className="mt-14 flex flex-col gap-4 border-t border-pioneer-border pt-6 text-xs text-pioneer-muted sm:flex-row sm:items-center sm:justify-between">
-          <p className="m-0">
-            © {year} Pioneer International Campus. All rights reserved.
-          </p>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
+            <p className="m-0">
+              © {year} Pioneer International Campus. All rights reserved.
+            </p>
+            <nav aria-label="Legal" className="flex gap-4">
+              <Link href="/privacy-policy" className="text-pioneer-muted no-underline hover:text-pioneer-brand hover:underline">
+                Privacy Policy
+              </Link>
+              <Link href="/terms-and-conditions" className="text-pioneer-muted no-underline hover:text-pioneer-brand hover:underline">
+                Terms &amp; Conditions
+              </Link>
+            </nav>
+          </div>
 
           <BackToTopButton />
         </div>

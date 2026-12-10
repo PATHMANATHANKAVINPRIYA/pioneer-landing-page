@@ -63,7 +63,7 @@ const toneStyles = {
 function AthleticsHero() {
   return (
     <section
-      className="bg-primary px-4 py-10 text-primary-foreground sm:px-8 sm:py-16"
+      className="bg-brand-surface px-4 py-10 text-primary-foreground sm:px-8 sm:py-16"
       aria-labelledby="athletics-heading"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-14">

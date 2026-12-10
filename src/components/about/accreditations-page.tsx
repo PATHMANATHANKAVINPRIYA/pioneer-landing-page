@@ -241,7 +241,7 @@ function AwardingBodiesSection() {
 
 function AccreditationCta() {
   return (
-    <section className="bg-primary px-4 py-12 text-primary-foreground sm:px-8 sm:py-16" aria-labelledby="accreditation-cta-heading">
+    <section className="bg-brand-surface px-4 py-12 text-primary-foreground sm:px-8 sm:py-16" aria-labelledby="accreditation-cta-heading">
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
         <div className="flex max-w-2xl items-start gap-4">
           <Handshake aria-hidden="true" className="mt-1 hidden size-8 shrink-0 sm:block" />

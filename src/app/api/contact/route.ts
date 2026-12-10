@@ -1,14 +1,5 @@
 import { Resend } from "resend";
-import { z } from "zod";
-
-const contactSchema = z.object({
-  firstName: z.string().trim().min(1, "First name is required.").max(100),
-  lastName: z.string().trim().min(1, "Last name is required.").max(100),
-  phone: z.string().trim().min(1, "Phone number is required.").max(30),
-  email: z.string().trim().email("Please enter a valid email address.").max(254),
-  businessType: z.string().trim().min(1, "Please select a business type.").max(100),
-  inquiry: z.string().trim().min(1, "Inquiry details are required.").max(5000),
-});
+import { contactSchema, getFieldErrors } from "@/lib/validations";
 
 export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY;
@@ -29,8 +20,11 @@ export async function POST(request: Request) {
 
   const parsed = contactSchema.safeParse(body);
   if (!parsed.success) {
-    const firstIssue = parsed.error.issues[0]?.message || "Please check your details.";
-    return Response.json({ error: firstIssue }, { status: 400 });
+    const fieldErrors = getFieldErrors(parsed.error);
+    return Response.json(
+      { error: Object.values(fieldErrors)[0] || "Please check your details.", fieldErrors },
+      { status: 400 }
+    );
   }
 
   const { firstName, lastName, phone, email, businessType, inquiry } = parsed.data;

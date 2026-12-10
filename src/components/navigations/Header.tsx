@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -446,7 +446,7 @@ export default function Header() {
         />
       )}
 
-      <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 text-foreground shadow-[0_18px_40px_-32px_rgba(4,93,162,0.9)] backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 text-foreground shadow-[0_18px_40px_-32px_color-mix(in_srgb,var(--brand-blue)_90%,transparent)] dark:shadow-none backdrop-blur-xl">
         {/* Top Utility Bar */}
         <div className="site-header-utility relative z-40 text-white">
           <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-3 px-3 sm:px-6">
@@ -503,7 +503,7 @@ export default function Header() {
             className="group flex shrink-0 items-center no-underline"
             onClick={() => setOpen(false)}
           >
-            <span className="flex items-center rounded-2xl bg-white px-2.5 py-1.5 shadow-sm ring-1 ring-black/5 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-md group-hover:ring-pioneer-brand/25">
+            <span className="flex items-center rounded-xl transition-transform duration-300 group-hover:-translate-y-0.5 dark:bg-white dark:px-2 dark:py-1 dark:shadow-sm">
               <Image
                 src="/pioneer-logo.png"
                 alt="Pioneer International Campus"
