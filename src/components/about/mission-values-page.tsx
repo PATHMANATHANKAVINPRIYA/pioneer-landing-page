@@ -130,8 +130,8 @@ function MissionHero() {
   return (
     <section className="pioneer-hero mv-hero" aria-labelledby="mission-heading">
       <Image
-        src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80"
-        alt="Students walking together across the Pioneer campus"
+        src="/images/mission-values-hero.jpg"
+        alt="Graduates celebrating at a university campus"
         fill
         priority
         sizes="100vw"
@@ -324,7 +324,7 @@ function ValuesInActionSection() {
 
 function QuoteBanner() {
   return (
-    <section className="bg-primary px-4 py-14 text-primary-foreground sm:px-8 sm:py-20" aria-label="Our promise">
+    <section className="bg-brand-surface px-4 py-14 text-primary-foreground sm:px-8 sm:py-20" aria-label="Our promise">
       <figure className="mv-reveal mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
         <span className="inline-flex size-12 items-center justify-center rounded-full bg-success text-success-foreground">
           <Quote aria-hidden="true" className="size-5" />

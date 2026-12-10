@@ -54,18 +54,25 @@
   --color-pioneer-accent: var(--pioneer-accent);
   --color-pioneer-ring: var(--pioneer-ring);
   --color-pioneer-glow: var(--pioneer-glow);
+
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-surface-strong: var(--brand-surface-strong);
+  --color-brand-navy: var(--brand-navy);
 }
 
 :root {
   --radius: 0.75rem;
 
-  --brand-blue: #045da2;
+  /* Brand palette sampled from the Pioneer logo */
+  --brand-blue: #045ba1;   /* wordmark "Pioneer" */
+  --brand-navy: #054d8b;   /* the "p" mark */
   --sky-blue: color-mix(in srgb, var(--brand-blue) 55%, #ffffff);
+  --success-green: #08a756; /* "Campus" */
+  --danger-red: #d92d20;
   --neutral-white: #ffffff;
-  --neutral-light: #f4f6f8;
-  --neutral-ink: #111827;
-  --success-green: #00ac54;
-  --green-text: color-mix(in srgb, var(--success-green) 70%, var(--neutral-ink));
+  --neutral-light: #f4f7fb;
+  --neutral-ink: #0f172a;
+  --green-text: color-mix(in srgb, var(--success-green) 72%, var(--neutral-ink));
 
   color-scheme: light;
   --background: var(--neutral-white);
@@ -76,70 +83,91 @@
   --popover-foreground: var(--neutral-ink);
   --primary: var(--brand-blue);
   --primary-foreground: var(--neutral-white);
-  --secondary: color-mix(in srgb, var(--sky-blue) 14%, var(--neutral-white));
-  --secondary-foreground: var(--brand-blue);
+  --secondary: color-mix(in srgb, var(--brand-blue) 8%, var(--neutral-white));
+  --secondary-foreground: var(--brand-navy);
   --muted: var(--neutral-light);
-  --muted-foreground: color-mix(in srgb, var(--neutral-ink) 62%, var(--neutral-white));
-  --accent: var(--sky-blue);
-  --accent-foreground: var(--neutral-ink);
-  --destructive: var(--brand-blue);
-  --border: color-mix(in srgb, var(--neutral-ink) 13%, var(--neutral-white));
-  --input: var(--border);
-  --ring: var(--sky-blue);
+  --muted-foreground: #526077;
+  --accent: color-mix(in srgb, var(--brand-blue) 10%, var(--neutral-white));
+  --accent-foreground: var(--brand-navy);
+  --destructive: var(--danger-red);
+  --border: color-mix(in srgb, var(--brand-navy) 12%, var(--neutral-white));
+  --input: color-mix(in srgb, var(--brand-navy) 18%, var(--neutral-white));
+  --ring: color-mix(in srgb, var(--brand-blue) 60%, var(--neutral-white));
   --success: var(--success-green);
-  --success-foreground: var(--neutral-ink);
+  --success-foreground: var(--neutral-white);
 
   --chart-1: var(--brand-blue);
-  --chart-2: var(--sky-blue);
-  --chart-3: var(--neutral-ink);
-  --chart-4: var(--success-green);
+  --chart-2: var(--success-green);
+  --chart-3: var(--brand-navy);
+  --chart-4: var(--sky-blue);
   --chart-5: var(--neutral-light);
 
   --pioneer-brand: var(--brand-blue);
   --pioneer-ink: var(--neutral-ink);
   --pioneer-heading: var(--neutral-ink);
-  --pioneer-text: var(--neutral-ink);
+  --pioneer-text: #334155;
   --pioneer-muted: var(--muted-foreground);
   --pioneer-border: var(--border);
   --pioneer-surface: var(--neutral-white);
-  --pioneer-to: var(--brand-blue);
+  --pioneer-to: var(--brand-navy);
   --pioneer-foreground: var(--neutral-white);
   --pioneer-accent: var(--sky-blue);
-  --pioneer-ring: var(--sky-blue);
+  --pioneer-ring: var(--ring);
   --pioneer-glow: var(--sky-blue);
+
+  /* Surfaces that are always brand-coloured (heroes, CTA bands) */
+  --brand-surface: var(--brand-blue);
+  --brand-surface-strong: var(--brand-navy);
 }
 
+/* Dark theme: deep neutral navy surfaces with brand colours lifted for contrast */
 .dark {
   color-scheme: dark;
-  --background: var(--neutral-ink);
-  --foreground: var(--neutral-white);
-  --card: color-mix(in srgb, var(--brand-blue) 38%, var(--neutral-ink));
-  --card-foreground: var(--neutral-white);
-  --popover: color-mix(in srgb, var(--brand-blue) 38%, var(--neutral-ink));
-  --popover-foreground: var(--neutral-white);
-  --primary: var(--brand-blue);
-  --primary-foreground: var(--neutral-white);
-  --secondary: color-mix(in srgb, var(--brand-blue) 46%, var(--neutral-ink));
-  --secondary-foreground: var(--neutral-white);
-  --muted: color-mix(in srgb, var(--brand-blue) 35%, var(--neutral-ink));
-  --muted-foreground: color-mix(in srgb, var(--neutral-white) 70%, var(--neutral-ink));
-  --accent: var(--sky-blue);
-  --accent-foreground: var(--neutral-ink);
-  --destructive: var(--sky-blue);
-  --border: color-mix(in srgb, var(--neutral-white) 16%, var(--neutral-ink));
-  --input: var(--border);
-  --ring: var(--sky-blue);
-  --success: var(--success-green);
-  --success-foreground: var(--neutral-ink);
-  --green-text: var(--success-green);
+  --sky-blue: #7cb6ec;
+  --green-text: #3ccf88;
 
-  --pioneer-brand: var(--sky-blue);
-  --pioneer-ink: var(--neutral-white);
-  --pioneer-heading: var(--neutral-white);
-  --pioneer-text: color-mix(in srgb, var(--neutral-white) 84%, var(--neutral-ink));
+  --background: #0a1120;
+  --foreground: #e8eef7;
+  --card: #111b2e;
+  --card-foreground: #e8eef7;
+  --popover: #111b2e;
+  --popover-foreground: #e8eef7;
+  --primary: #2f80d0;
+  --primary-foreground: #ffffff;
+  --secondary: #16243b;
+  --secondary-foreground: #cfe2f7;
+  --muted: #0e1728;
+  --muted-foreground: #9aa8bd;
+  --accent: #1a2a44;
+  --accent-foreground: #e8eef7;
+  --destructive: #f97066;
+  --border: #1f2d45;
+  --input: #2a3a55;
+  --ring: #4c97e0;
+  --success: #22b96b;
+  --success-foreground: #04150c;
+
+  --chart-1: #4c97e0;
+  --chart-2: #22b96b;
+  --chart-3: #7cb6ec;
+  --chart-4: #a5c8ee;
+  --chart-5: #1f2d45;
+
+  --pioneer-brand: #6aaaf0;
+  --pioneer-ink: #e8eef7;
+  --pioneer-heading: #f3f7fc;
+  --pioneer-text: #b8c4d6;
   --pioneer-muted: var(--muted-foreground);
   --pioneer-border: var(--border);
   --pioneer-surface: var(--card);
+  --pioneer-to: #0c2a4d;
+  --pioneer-foreground: #ffffff;
+  --pioneer-accent: var(--sky-blue);
+  --pioneer-ring: var(--ring);
+  --pioneer-glow: #2f80d0;
+
+  --brand-surface: #0f2c4f;
+  --brand-surface-strong: #0b2240;
 }
 
 @layer base {
@@ -176,7 +204,7 @@ html.theme-switching *::after {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background-color: var(--brand-blue);
+  background-color: var(--brand-surface);
   color: var(--neutral-white);
 }
 
@@ -193,7 +221,7 @@ html.theme-switching *::after {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background-color: color-mix(in srgb, var(--brand-blue) 40%, transparent);
+  background-color: rgba(10, 18, 28, 0.24);
 }
 
 .home-hero-content {
@@ -239,8 +267,8 @@ html.theme-switching *::after {
 }
 
 .home-primary-link {
-  background-color: var(--brand-blue);
-  color: var(--neutral-white);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
 }
 
 .home-primary-link:hover,
@@ -249,7 +277,7 @@ html.theme-switching *::after {
 }
 
 .home-primary-link:hover {
-  background-color: color-mix(in srgb, var(--brand-blue) 88%, var(--neutral-ink));
+  background-color: color-mix(in srgb, var(--primary) 86%, #000000);
 }
 
 .home-primary-link:focus-visible,
@@ -262,14 +290,14 @@ html.theme-switching *::after {
 
 .home-secondary-link {
   border-color: color-mix(in srgb, var(--neutral-white) 55%, transparent);
-  background-color: color-mix(in srgb, var(--brand-blue) 34%, transparent);
+  background-color: transparent;
   color: var(--foreground);
 }
 
 .home-hero .home-primary-link {
   border-color: transparent;
   background-color: var(--neutral-white);
-  color: var(--brand-blue);
+  color: var(--brand-navy);
 }
 
 .home-hero .home-primary-link:hover {
@@ -284,7 +312,7 @@ html.theme-switching *::after {
 
 .home-values-panel {
   border-radius: var(--radius-3xl);
-  background-color: var(--brand-blue);
+  background-color: var(--brand-surface);
   color: var(--neutral-white);
 }
 
@@ -328,7 +356,7 @@ html.theme-switching *::after {
 
 .home-campus-section {
   scroll-margin-top: 7rem;
-  background-color: var(--brand-blue);
+  background-color: var(--brand-surface);
   color: var(--neutral-white);
 }
 
@@ -340,7 +368,7 @@ html.theme-switching *::after {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background-color: var(--brand-blue);
+  background-color: var(--brand-surface);
   color: var(--neutral-white);
 }
 
@@ -354,7 +382,7 @@ html.theme-switching *::after {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-color: color-mix(in srgb, var(--brand-blue) 48%, transparent);
+  background-color: color-mix(in srgb, var(--brand-surface-strong) 60%, transparent);
 }
 
 .home-campus-link {
@@ -468,6 +496,10 @@ main > section:not(.pioneer-hero) {
   border-bottom: 1px solid var(--pioneer-border);
 }
 
+main > section.home-flush {
+  border-bottom: 0;
+}
+
 .nav-submenu {
   max-height: 0;
   margin-top: 0;
@@ -492,7 +524,7 @@ main > section:not(.pioneer-hero) {
 }
 
 .site-header-utility {
-  background-color: var(--brand-blue);
+  background-color: var(--brand-surface);
   border-bottom: 2px solid color-mix(in srgb, var(--success-green) 70%, transparent);
 }
 

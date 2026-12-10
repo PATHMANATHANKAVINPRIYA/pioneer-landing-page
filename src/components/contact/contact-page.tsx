@@ -1,20 +1,17 @@
 "use client";
 
-import { useState } from "react";
-import { Clock3, Mail, MapPin, Phone } from "lucide-react";
+import { useRef, useState } from "react";
+import { Clock3, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { FormField, fieldA11y } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
-
-const businessTypes = [
-  "Student Inquiry",
-  "Course Information",
-  "Admissions",
-  "Corporate Partnership",
-  "Other",
-];
+import { SimpleSelect } from "@/components/ui/simple-select";
+import { Textarea } from "@/components/ui/textarea";
+import { focusFirstError, validateAndSubmit } from "@/lib/submit-form";
+import { CONTACT_INQUIRY_TYPES, contactSchema, type FieldErrors } from "@/lib/validations";
 
 type FormState = {
   firstName: string;
@@ -35,41 +32,45 @@ const initialForm: FormState = {
 };
 
 export default function ContactPage() {
+  const formRef = useRef<HTMLFormElement>(null);
   const [form, setForm] = useState<FormState>(initialForm);
+  const [errors, setErrors] = useState<FieldErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function updateField(
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
-  ) {
-    const { name, value } = e.target;
+  function setField(name: keyof FormState, value: string) {
     setForm((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) setErrors((prev) => {
+      const next = { ...prev };
+      delete next[name];
+      return next;
+    });
+  }
+
+  function updateField(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    setField(e.target.name as keyof FormState, e.target.value);
   }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setIsSubmitting(true);
+    const result = await validateAndSubmit(
+      contactSchema,
+      form,
+      "/api/contact",
+      "Could not send your message. Please try again."
+    );
+    setIsSubmitting(false);
 
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-
-      const data = (await response.json()) as { ok?: boolean; error?: string };
-
-      if (!response.ok || !data.ok) {
-        toast.error(data.error || "Could not send your message. Please try again.");
-        return;
-      }
-
-      toast.success("Your message has been sent. We'll get back to you soon.");
-      setForm(initialForm);
-    } catch {
-      toast.error("Could not send your message. Please try again.");
-    } finally {
-      setIsSubmitting(false);
+    if (!result.ok) {
+      setErrors(result.fieldErrors);
+      focusFirstError(formRef.current, result.fieldErrors);
+      toast.error(result.message);
+      return;
     }
+
+    toast.success("Your message has been sent. We'll get back to you soon.");
+    setErrors({});
+    setForm(initialForm);
   }
 
   return (
@@ -98,7 +99,7 @@ export default function ContactPage() {
                   <div>
                     <h2 className="m-0 text-lg font-semibold text-pioneer-heading">Address</h2>
                     <p className="mb-0 mt-2 text-sm leading-relaxed text-pioneer-text">
-                      02 Mulgampola Road, Kandy
+                      333/1 William Gopallawa Mawatha, Kandy, Sri Lanka
                     </p>
                   </div>
                 </div>
@@ -147,8 +148,8 @@ export default function ContactPage() {
                   <div>
                     <h2 className="m-0 text-lg font-semibold text-pioneer-heading">Work Hours</h2>
                     <div className="mt-2 space-y-1.5 text-sm text-pioneer-text">
-                      <p className="m-0">Monday - Friday: 08:30 - 05:30</p>
-                      <p className="m-0">Sunday &amp; Saturday: 08:30 - 05:30</p>
+                      <p className="m-0">Monday – Friday: 8:30 AM – 5:30 PM</p>
+                      <p className="m-0">Saturday &amp; Sunday: 8:30 AM – 5:30 PM</p>
                     </div>
                   </div>
                 </div>
@@ -179,73 +180,44 @@ export default function ContactPage() {
                 Please provide your details and inquiry below.
               </p>
 
-              <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label className="mb-1.5 block text-sm font-medium text-pioneer-heading" htmlFor="firstName">
-                      First Name <span className="text-destructive">*</span>
-                    </label>
-                    <Input id="firstName" name="firstName" required placeholder="First" className="bg-background" value={form.firstName} onChange={updateField} />
-                  </div>
-                  <div>
-                    <label className="mb-1.5 block text-sm font-medium text-pioneer-heading" htmlFor="lastName">
-                      Last Name <span className="text-destructive">*</span>
-                    </label>
-                    <Input id="lastName" name="lastName" required placeholder="Last" className="bg-background" value={form.lastName} onChange={updateField} />
-                  </div>
+              <form ref={formRef} className="mt-6 space-y-5" onSubmit={handleSubmit} noValidate>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <FormField id="firstName" label="First name" required error={errors.firstName}>
+                    <Input {...fieldA11y("firstName", errors.firstName)} name="firstName" autoComplete="given-name" placeholder="First name" className="h-10 bg-background" value={form.firstName} onChange={updateField} />
+                  </FormField>
+                  <FormField id="lastName" label="Last name" required error={errors.lastName}>
+                    <Input {...fieldA11y("lastName", errors.lastName)} name="lastName" autoComplete="family-name" placeholder="Last name" className="h-10 bg-background" value={form.lastName} onChange={updateField} />
+                  </FormField>
                 </div>
 
-                <div>
-                  <label className="mb-1.5 block text-sm font-medium text-pioneer-heading" htmlFor="phone">
-                    Phone Number <span className="text-destructive">*</span>
-                  </label>
-                  <Input id="phone" name="phone" type="tel" required placeholder="071 234 5678" className="bg-background" value={form.phone} onChange={updateField} />
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <FormField id="phone" label="Phone number" required error={errors.phone}>
+                    <Input {...fieldA11y("phone", errors.phone)} name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="077 123 4567" className="h-10 bg-background" value={form.phone} onChange={updateField} />
+                  </FormField>
+                  <FormField id="email" label="Email" required error={errors.email}>
+                    <Input {...fieldA11y("email", errors.email)} name="email" type="email" autoComplete="email" placeholder="you@example.com" className="h-10 bg-background" value={form.email} onChange={updateField} />
+                  </FormField>
                 </div>
 
-                <div>
-                  <label className="mb-1.5 block text-sm font-medium text-pioneer-heading" htmlFor="email">
-                    Work Email <span className="text-destructive">*</span>
-                  </label>
-                  <Input id="email" name="email" type="email" required placeholder="you@example.com" className="bg-background" value={form.email} onChange={updateField} />
-                </div>
-
-                <div>
-                  <label className="mb-1.5 block text-sm font-medium text-pioneer-heading" htmlFor="businessType">
-                    Business Type <span className="text-destructive">*</span>
-                  </label>
-                  <select
+                <FormField id="businessType" label="Inquiry type" required error={errors.businessType}>
+                  <SimpleSelect
                     id="businessType"
                     name="businessType"
-                    required
                     value={form.businessType}
-                    onChange={updateField}
-                    className="flex h-9 w-full rounded-lg border border-input bg-background px-3 py-1 text-sm text-foreground shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                  >
-                    <option value="" disabled>Please Select</option>
-                    {businessTypes.map((type) => (
-                      <option key={type} value={type}>{type}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="mb-1.5 block text-sm font-medium text-pioneer-heading" htmlFor="inquiry">
-                    Inquiry Details <span className="text-destructive">*</span>
-                  </label>
-                  <textarea
-                    id="inquiry"
-                    name="inquiry"
-                    required
-                    rows={5}
-                    placeholder="How can we help you?"
-                    value={form.inquiry}
-                    onChange={updateField}
-                    className="flex w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    onValueChange={(value) => setField("businessType", value)}
+                    options={CONTACT_INQUIRY_TYPES}
+                    placeholder="Please select"
+                    error={errors.businessType}
                   />
-                </div>
+                </FormField>
 
-                <Button type="submit" className="min-w-36" disabled={isSubmitting}>
-                  {isSubmitting ? "Sending..." : "Submit"}
+                <FormField id="inquiry" label="Inquiry details" required error={errors.inquiry} hint="Tell us what you'd like to know — at least 10 characters.">
+                  <Textarea {...fieldA11y("inquiry", errors.inquiry)} name="inquiry" rows={5} placeholder="How can we help you?" className="min-h-32 bg-background" value={form.inquiry} onChange={updateField} />
+                </FormField>
+
+                <Button type="submit" size="lg" className="h-11 min-w-40" disabled={isSubmitting}>
+                  {isSubmitting ? <Loader2 aria-hidden="true" className="animate-spin" /> : <Send aria-hidden="true" />}
+                  {isSubmitting ? "Sending…" : "Send message"}
                 </Button>
               </form>
             </CardContent>
@@ -257,12 +229,12 @@ export default function ContactPage() {
             <CardContent className="p-0">
               <div className="border-b border-pioneer-border px-6 py-4">
                 <h2 className="m-0 text-lg font-semibold text-pioneer-heading">Location</h2>
-                <p className="mb-0 mt-1 text-sm text-pioneer-text">02 Mulgampola Road, Kandy</p>
+                <p className="mb-0 mt-1 text-sm text-pioneer-text">333/1 William Gopallawa Mawatha, Kandy, Sri Lanka</p>
               </div>
               <div className="relative aspect-[16/9] w-full bg-muted sm:aspect-[21/9]">
                 <iframe
                   title="Pioneer International Campus location"
-                  src="https://www.google.com/maps?q=02+Mulgampola+Road,+Kandy,+Sri+Lanka&output=embed"
+                  src="https://www.google.com/maps?q=333%2F1+William+Gopallawa+Mawatha,+Kandy,+Sri+Lanka&output=embed"
                   className="absolute inset-0 h-full w-full border-0"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

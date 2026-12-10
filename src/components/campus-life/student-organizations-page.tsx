@@ -107,7 +107,7 @@ const toneStyles = {
 function OrganizationsHero() {
   return (
     <section
-      className="bg-primary px-4 py-10 text-primary-foreground sm:px-8 sm:py-16"
+      className="bg-brand-surface px-4 py-10 text-primary-foreground sm:px-8 sm:py-16"
       aria-labelledby="student-orgs-heading"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[1fr_1.2fr] lg:gap-12">
@@ -239,7 +239,7 @@ function WhyGetInvolved() {
 function OrganizationsCta() {
   return (
     <section
-      className="bg-primary px-4 py-12 text-primary-foreground sm:px-8 sm:py-16"
+      className="bg-brand-surface px-4 py-12 text-primary-foreground sm:px-8 sm:py-16"
       aria-labelledby="student-orgs-cta-heading"
     >
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">

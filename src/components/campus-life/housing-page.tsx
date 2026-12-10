@@ -233,7 +233,7 @@ function MoreCampusLife() {
 
 function HousingCta() {
   return (
-    <section className="bg-primary px-4 py-12 text-primary-foreground sm:px-8 sm:py-16" aria-labelledby="housing-cta-heading">
+    <section className="bg-brand-surface px-4 py-12 text-primary-foreground sm:px-8 sm:py-16" aria-labelledby="housing-cta-heading">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
         <div className="max-w-2xl">
           <h2 id="housing-cta-heading" className="m-0 text-2xl font-bold leading-tight text-balance sm:text-3xl">

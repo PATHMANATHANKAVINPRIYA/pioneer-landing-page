@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   Building2,
@@ -21,11 +22,10 @@ const centers = [
   { title: "Connected Networks", description: "Centers that link disciplines, ideas, and industry for greater impact.", Icon: Network, tone: "green" },
 ] as const;
 
-// Only pages that already exist in the header menu. Change the hrefs to your real routes.
 const related = [
-  { title: "Research Resources", href: "#research-resources", Icon: Library },
-  { title: "Featured Research Projects", href: "#featured-research-projects", Icon: FolderKanban },
-  { title: "Pioneer Innovation Hub", href: "#pioneer-innovation-hub", Icon: Rocket },
+  { title: "Research Resources", href: "/research", Icon: Library },
+  { title: "Featured Research Projects", href: "/research/featured-research-projects", Icon: FolderKanban },
+  { title: "Pioneer Innovation Hub", href: "/research/innovation-hub", Icon: Rocket },
 ] as const;
 
 const CHIP = {
@@ -152,21 +152,21 @@ export default function ResearchCentersPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a
-              href="#join-our-research-community"
+            <Link
+              href="/contact"
               className={cn(buttonVariants({ variant: "secondary", size: "lg" }), "no-underline")}
             >
               Join Our Research Community
-            </a>
-            <a
-              href="#research-focus-areas"
+            </Link>
+            <Link
+              href="/research/focus-areas"
               className={cn(
                 buttonVariants({ variant: "outline", size: "lg" }),
                 "border-white/40 bg-transparent text-white no-underline hover:bg-white/10 hover:text-white"
               )}
             >
               Explore Focus Areas
-            </a>
+            </Link>
           </div>
         </div>
       </section>

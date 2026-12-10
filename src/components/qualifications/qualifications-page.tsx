@@ -31,7 +31,7 @@ export default function QualificationsPage() {
           </p>
           <h1
             id="qualifications-heading"
-            className="m-0 max-w-3xl font-serif text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
+            className="m-0 max-w-3xl text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl"
           >
             Find the right qualification for your future
           </h1>
@@ -70,7 +70,7 @@ export default function QualificationsPage() {
             <Badge variant="secondary" className="bg-success/15 text-success">Subject Areas</Badge>
             <h2
               id="subject-areas-heading"
-              className="mb-0 mt-4 font-serif text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
+              className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
             >
               Explore subjects by area
             </h2>
@@ -131,7 +131,7 @@ export default function QualificationsPage() {
 
                     {/* Content */}
                     <CardContent className="flex h-full flex-col gap-3 p-5">
-                      <h3 className="m-0 font-serif text-xl font-bold leading-snug text-pioneer-heading">
+                      <h3 className="m-0 text-xl font-bold leading-snug text-pioneer-heading">
                         {area.title}
                       </h3>
                       <p className="m-0 line-clamp-3 text-sm leading-relaxed text-pioneer-text text-pretty">
@@ -193,7 +193,7 @@ export default function QualificationsPage() {
                   <p className="m-0 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75">
                     Need Guidance?
                   </p>
-                  <h3 className="m-0 font-serif text-2xl font-bold leading-snug text-white text-balance">
+                  <h3 className="m-0 text-2xl font-bold leading-snug text-white text-balance">
                     Not sure which qualification to choose?
                   </h3>
                   <p className="m-0 text-sm leading-relaxed text-white/85 text-pretty">

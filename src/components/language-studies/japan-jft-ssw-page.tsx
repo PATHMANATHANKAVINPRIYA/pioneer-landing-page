@@ -21,7 +21,7 @@ const entryRequirements = [
 export default function JapanJftSswPage() {
   return (
     <main>
-      <section className="bg-primary px-4 py-12 text-primary-foreground sm:px-8 sm:py-20">
+      <section className="bg-brand-surface px-4 py-12 text-primary-foreground sm:px-8 sm:py-20">
         <div className="mx-auto max-w-7xl">
           <Badge variant="secondary" className="mt-6 bg-primary-foreground/15 text-primary-foreground">
             JAPAN - JFT SSW Exam

@@ -1,41 +1,5 @@
 import { Resend } from "resend";
-import { z } from "zod";
-
-const optionalText = z.string().trim().max(200).optional().or(z.literal(""));
-const requiredText = (message: string, max = 200) =>
-  z.string().trim().min(1, message).max(max);
-
-const applySchema = z.object({
-  firstName: requiredText("First name is required.", 100),
-  middleName: optionalText,
-  lastName: requiredText("Last name is required.", 100),
-  dob: requiredText("Date of birth is required.", 30),
-  occupation: requiredText("Occupation is required.", 100),
-  gender: requiredText("Gender is required.", 50),
-  maritalStatus: requiredText("Marital status is required.", 50),
-  email: z.string().trim().email("Please enter a valid email address.").max(254),
-  address1: optionalText,
-  city: optionalText,
-  state: optionalText,
-  postalCode: optionalText,
-  country: optionalText,
-  parentName: requiredText("Parent name is required.", 100),
-  parentNumber: requiredText("Parent number is required.", 30),
-  school: optionalText,
-  olYear: optionalText,
-  alYear: optionalText,
-  qualification: optionalText,
-  completionYear: optionalText,
-  result: optionalText,
-  employerName: optionalText,
-  designation: optionalText,
-  fromDate: optionalText,
-  toDate: optionalText,
-  source: z.array(z.string().trim().max(100)).max(20).optional().default([]),
-  declarationAccepted: z.literal("yes", { message: "Please accept the declaration." }),
-  declarationName: requiredText("Declaration name is required.", 100),
-  declarationDate: requiredText("Declaration date/time is required.", 50),
-});
+import { applySchema, getFieldErrors } from "@/lib/validations";
 
 const labels: Record<string, string> = {
   firstName: "First name",
@@ -90,8 +54,11 @@ export async function POST(request: Request) {
 
   const parsed = applySchema.safeParse(body);
   if (!parsed.success) {
-    const firstIssue = parsed.error.issues[0]?.message || "Please check your details.";
-    return Response.json({ error: firstIssue }, { status: 400 });
+    const fieldErrors = getFieldErrors(parsed.error);
+    return Response.json(
+      { error: Object.values(fieldErrors)[0] || "Please check your details.", fieldErrors },
+      { status: 400 }
+    );
   }
 
   const data = parsed.data;
@@ -100,7 +67,9 @@ export async function POST(request: Request) {
   const lines: string[] = ["New application form submission", ""];
   for (const [key, label] of Object.entries(labels)) {
     const value = data[key as keyof typeof data];
-    if (Array.isArray(value)) {
+    if (typeof value === "boolean") {
+      lines.push(`${label}: ${value ? "Yes" : "No"}`);
+    } else if (Array.isArray(value)) {
       lines.push(`${label}: ${value.length ? value.join(", ") : "-"}`);
     } else {
       const text = typeof value === "string" ? value.trim() : "";

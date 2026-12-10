@@ -260,7 +260,7 @@ export default function StudyAbroadPage() {
         </div>
       </section>
 
-      <section className="bg-primary px-4 py-12 text-primary-foreground sm:px-8 sm:py-16">
+      <section className="bg-brand-surface px-4 py-12 text-primary-foreground sm:px-8 sm:py-16">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-3xl">
             <p className="m-0 text-sm font-semibold uppercase tracking-[0.14em] text-primary-foreground/75">Start Your Journey</p>

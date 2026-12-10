@@ -319,7 +319,7 @@ export default function ResearchOverviewPage() {
             <ul className="m-0 mt-6 flex list-none flex-col gap-2.5 p-0 text-sm text-white/90">
               {innovationFacts.map((fact) => (
                 <li key={fact} className="flex items-start gap-2.5">
-                  <CircleCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-sky-300" />
+                  <CircleCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />
                   {fact}
                 </li>
               ))}

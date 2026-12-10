@@ -65,9 +65,9 @@ const discover: Array<{
     Icon: BookOpen,
   },
   {
-    title: "Our Leadership",
-    description: "Meet the team guiding Pioneer's vision and growth.",
-    href: "/leadership",
+    title: "Our Branches",
+    description: "Visit our main campus in Kandy or our new Hatton branch.",
+    href: "/branches",
     Icon: Users,
   },
   {
@@ -85,7 +85,7 @@ const discover: Array<{
   {
     title: "Explore Our Campus",
     description: "Discover our learning spaces, facilities, and campus life.",
-    href: "/campus",
+    href: "/about/virtual-campus-tour",
     Icon: Building2,
   },
   {
