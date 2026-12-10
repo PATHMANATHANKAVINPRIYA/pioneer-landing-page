@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Clock3, Mail, MapPin, Phone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,7 +15,65 @@ const businessTypes = [
   "Other",
 ];
 
+type FormState = {
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email: string;
+  businessType: string;
+  inquiry: string;
+};
+
+const initialForm: FormState = {
+  firstName: "",
+  lastName: "",
+  phone: "",
+  email: "",
+  businessType: "",
+  inquiry: "",
+};
+
 export default function ContactPage() {
+  const [form, setForm] = useState<FormState>(initialForm);
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [message, setMessage] = useState("");
+
+  function updateField(
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+  ) {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  }
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setStatus("submitting");
+    setMessage("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      const data = (await response.json()) as { ok?: boolean; error?: string };
+
+      if (!response.ok || !data.ok) {
+        setStatus("error");
+        setMessage(data.error || "Could not send your message. Please try again.");
+        return;
+      }
+
+      setStatus("success");
+      setMessage("Thank you. Your message has been sent.");
+      setForm(initialForm);
+    } catch {
+      setStatus("error");
+      setMessage("Could not send your message. Please try again.");
+    }
+  }
+
   return (
     <main>
       <section className="bg-muted px-4 py-10 sm:px-8 sm:py-16">
@@ -24,7 +83,7 @@ export default function ContactPage() {
             Get in Touch
           </h1>
           <p className="mb-0 mt-5 max-w-2xl text-base leading-relaxed text-pioneer-text text-pretty sm:text-lg">
-            Have a question or need more information? We’re here to help. Reach out to Pioneer International Campus and our team will get back to you.
+            Have a question or need more information? We&apos;re here to help. Reach out to Pioneer International Campus and our team will get back to you.
           </p>
         </div>
       </section>
@@ -107,7 +166,7 @@ export default function ContactPage() {
                   <div>
                     <h2 className="m-0 text-lg font-semibold text-pioneer-heading">Send us a message</h2>
                     <p className="mb-0 mt-2 text-sm leading-relaxed text-pioneer-text">
-                      Fill out the form and we’ll get back to you as soon as possible.
+                      Fill out the form and we&apos;ll get back to you as soon as possible.
                     </p>
                   </div>
                 </div>
@@ -122,44 +181,46 @@ export default function ContactPage() {
                 Please provide your details and inquiry below.
               </p>
 
-              <form className="mt-6 space-y-4" onSubmit={(e) => e.preventDefault()}>
+              <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1.5 block text-sm font-medium text-pioneer-heading">
+                    <label className="mb-1.5 block text-sm font-medium text-pioneer-heading" htmlFor="firstName">
                       First Name <span className="text-destructive">*</span>
                     </label>
-                    <Input name="firstName" required placeholder="First" className="bg-background" />
+                    <Input id="firstName" name="firstName" required placeholder="First" className="bg-background" value={form.firstName} onChange={updateField} />
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-sm font-medium text-pioneer-heading">
+                    <label className="mb-1.5 block text-sm font-medium text-pioneer-heading" htmlFor="lastName">
                       Last Name <span className="text-destructive">*</span>
                     </label>
-                    <Input name="lastName" required placeholder="Last" className="bg-background" />
+                    <Input id="lastName" name="lastName" required placeholder="Last" className="bg-background" value={form.lastName} onChange={updateField} />
                   </div>
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-pioneer-heading">
+                  <label className="mb-1.5 block text-sm font-medium text-pioneer-heading" htmlFor="phone">
                     Phone Number <span className="text-destructive">*</span>
                   </label>
-                  <Input name="phone" type="tel" required placeholder="071 234 5678" className="bg-background" />
+                  <Input id="phone" name="phone" type="tel" required placeholder="071 234 5678" className="bg-background" value={form.phone} onChange={updateField} />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-pioneer-heading">
+                  <label className="mb-1.5 block text-sm font-medium text-pioneer-heading" htmlFor="email">
                     Work Email <span className="text-destructive">*</span>
                   </label>
-                  <Input name="email" type="email" required placeholder="you@example.com" className="bg-background" />
+                  <Input id="email" name="email" type="email" required placeholder="you@example.com" className="bg-background" value={form.email} onChange={updateField} />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-pioneer-heading">
+                  <label className="mb-1.5 block text-sm font-medium text-pioneer-heading" htmlFor="businessType">
                     Business Type <span className="text-destructive">*</span>
                   </label>
                   <select
+                    id="businessType"
                     name="businessType"
                     required
-                    defaultValue=""
+                    value={form.businessType}
+                    onChange={updateField}
                     className="flex h-9 w-full rounded-lg border border-input bg-background px-3 py-1 text-sm text-foreground shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   >
                     <option value="" disabled>Please Select</option>
@@ -170,19 +231,37 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-pioneer-heading">
+                  <label className="mb-1.5 block text-sm font-medium text-pioneer-heading" htmlFor="inquiry">
                     Inquiry Details <span className="text-destructive">*</span>
                   </label>
                   <textarea
+                    id="inquiry"
                     name="inquiry"
                     required
                     rows={5}
                     placeholder="How can we help you?"
+                    value={form.inquiry}
+                    onChange={updateField}
                     className="flex w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   />
                 </div>
 
-                <Button type="submit" className="min-w-36">Submit</Button>
+                {message ? (
+                  <p
+                    role="status"
+                    className={`m-0 rounded-lg px-3 py-2 text-sm ${
+                      status === "success"
+                        ? "bg-success/10 text-success"
+                        : "bg-destructive/10 text-destructive"
+                    }`}
+                  >
+                    {message}
+                  </p>
+                ) : null}
+
+                <Button type="submit" className="min-w-36" disabled={status === "submitting"}>
+                  {status === "submitting" ? "Sending..." : "Submit"}
+                </Button>
               </form>
             </CardContent>
           </Card>
