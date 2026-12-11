@@ -5,7 +5,6 @@ import AthleticsPage from "@/components/campus-life/athletics-page";
 import DiningServicesPage from "@/components/campus-life/dining-services-page";
 import HealthWellnessPage from "@/components/campus-life/health-wellness-page";
 import HousingPage from "@/components/campus-life/housing-page";
-import StudentOrganizationsPage from "@/components/campus-life/student-organizations-page";
 
 type CampusLifeEntry = {
   title: string;
@@ -31,12 +30,6 @@ const pages: Record<string, CampusLifeEntry> = {
     description:
       "Feel at home with comfortable living spaces that make campus life more connected, convenient, and memorable at Pioneer International Campus.",
     Page: HousingPage,
-  },
-  "student-organizations": {
-    title: "Student Organizations",
-    description:
-      "Find your community, discover new interests, and create lasting connections beyond the classroom at Pioneer International Campus.",
-    Page: StudentOrganizationsPage,
   },
   "health-wellness": {
     title: "Health & Wellness",
