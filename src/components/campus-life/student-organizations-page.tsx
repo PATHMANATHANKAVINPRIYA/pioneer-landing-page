@@ -3,75 +3,13 @@ import Link from "next/link";
 import {
   ArrowRight,
   Award,
-  Briefcase,
-  Code2,
-  HandHeart,
-  Languages,
   Lightbulb,
-  Trophy,
   Users,
   type LucideIcon,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-
-type Organization = {
-  category: string;
-  name: string;
-  description: string;
-  Icon: LucideIcon;
-  tone: "blue" | "green";
-};
-
-const organizations: Organization[] = [
-  {
-    category: "Technology",
-    name: "IT & Computing Society",
-    description: "A student community focused on technology, computing, digital skills, and innovation.",
-    Icon: Code2,
-    tone: "blue",
-  },
-  {
-    category: "Business",
-    name: "Pioneer Business Leadership Forum",
-    description:
-      "A platform for students interested in business, entrepreneurship, leadership, and professional development.",
-    Icon: Briefcase,
-    tone: "green",
-  },
-  {
-    category: "Languages",
-    name: "English Language & Oratory Guild",
-    description:
-      "Build communication, presentation, public speaking, and English language skills through collaborative activities.",
-    Icon: Languages,
-    tone: "blue",
-  },
-  {
-    category: "Recreation",
-    name: "Student Sports & Fitness Club",
-    description:
-      "Promote an active campus lifestyle through sports, fitness, recreation, and team-based activities.",
-    Icon: Trophy,
-    tone: "green",
-  },
-  {
-    category: "Community",
-    name: "Community Outreach & Service Alliance",
-    description:
-      "Encourage students to participate in community initiatives, social activities, and meaningful service projects.",
-    Icon: HandHeart,
-    tone: "blue",
-  },
-  {
-    category: "Professional",
-    name: "Young HR & Management Association",
-    description:
-      "Develop practical knowledge and professional connections in human resources, management, leadership, and workplace skills.",
-    Icon: Users,
-    tone: "green",
-  },
-];
+import { studentOrganizations } from "@/lib/student-organizations";
 
 const benefits: Array<{ title: string; description: string; Icon: LucideIcon }> = [
   {
@@ -166,30 +104,32 @@ function GetInvolved() {
         </p>
 
         <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2">
-          {organizations.map(({ category, name, description, Icon, tone }) => {
+          {studentOrganizations.map(({ slug, category, name, shortDescription, Icon, tone }) => {
             const styles = toneStyles[tone];
             return (
-              <li key={name} className="mv-reveal">
-                <Card className="group h-full gap-0 border-pioneer-border py-0 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                  <CardContent className="flex h-full flex-col gap-3 p-5">
-                    <div className="flex items-center justify-between gap-3">
-                      <Badge variant="secondary" className={styles.pill}>
-                        {category}
-                      </Badge>
-                      <span
-                        className={`inline-flex size-9 items-center justify-center rounded-full transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6 motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0 ${styles.icon}`}
-                      >
-                        <Icon aria-hidden="true" className="size-4" />
+              <li key={slug} className="mv-reveal">
+                <Link href={`/campus-life/student-organizations/${slug}`} className="block h-full rounded-xl no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring">
+                  <Card className="group h-full gap-0 border-pioneer-border py-0 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                    <CardContent className="flex h-full flex-col gap-3 p-5">
+                      <div className="flex items-center justify-between gap-3">
+                        <Badge variant="secondary" className={styles.pill}>
+                          {category}
+                        </Badge>
+                        <span
+                          className={`inline-flex size-9 items-center justify-center rounded-full transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6 motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0 ${styles.icon}`}
+                        >
+                          <Icon aria-hidden="true" className="size-4" />
+                        </span>
+                      </div>
+                      <h3 className="m-0 text-lg font-semibold leading-snug text-pioneer-heading">{name}</h3>
+                      <p className="m-0 text-sm leading-relaxed text-pioneer-text text-pretty">{shortDescription}</p>
+                      <span className="mt-auto inline-flex items-center gap-2 pt-1 text-sm font-semibold text-pioneer-brand">
+                        View organization
+                        <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
                       </span>
-                    </div>
-                    <h3 className="m-0 text-lg font-semibold leading-snug text-pioneer-heading">{name}</h3>
-                    <p className="m-0 text-sm leading-relaxed text-pioneer-text text-pretty">{description}</p>
-                    <span
-                      className={`mt-auto h-1 w-10 rounded-full transition-all duration-300 group-hover:w-20 motion-reduce:transition-none ${styles.bar}`}
-                      aria-hidden="true"
-                    />
-                  </CardContent>
-                </Card>
+                    </CardContent>
+                  </Card>
+                </Link>
               </li>
             );
           })}
