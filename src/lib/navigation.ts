@@ -77,7 +77,6 @@ export const NAV: Array<NavItem | string> = [
       { title: "News", id: "news", href: "/community/news" },
       { title: "Alumni Network", id: "alumni-network", href: "/community/alumni-network" },
       { title: "Events Calendar", id: "events-calendar", href: "/community/events-calendar" },
-      { title: "Student Organizations", id: "community-student-organizations", href: "/community/student-organizations" },
       { title: "Student Club", id: "student-club", href: "/community/student-club" },
       { title: "Corporate Partnerships", id: "corporate-partnerships", href: "/corporate-partnerships" },
     ],

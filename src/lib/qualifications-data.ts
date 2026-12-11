@@ -8,11 +8,11 @@ import {
   Languages,
   Lightbulb,
   Monitor,
-  Sparkles,
+  Star,
   Users,
 } from "lucide-react";
 
-export type QualificationAreaIconName = "BriefcaseBusiness" | "Calculator" | "GraduationCap" | "HeartPulse" | "Languages" | "Monitor" | "Sparkles" | "Brain" | "Users";
+export type QualificationAreaIconName = "BriefcaseBusiness" | "Calculator" | "GraduationCap" | "HeartPulse" | "Languages" | "Monitor" | "Star" | "Brain" | "Users";
 
 export const qualificationAreaIcons: Record<QualificationAreaIconName, LucideIcon> = {
   BriefcaseBusiness,
@@ -21,7 +21,7 @@ export const qualificationAreaIcons: Record<QualificationAreaIconName, LucideIco
   HeartPulse,
   Languages,
   Monitor,
-  Sparkles,
+  Star,
   Brain,
   Users,
 };
@@ -2279,8 +2279,8 @@ export const qualificationAreas: QualificationArea[] = [
     findCourses: "Explore our diploma programmes in modeling and related professional fields. Use the tabs below to browse all available courses and diploma pathways.",
     coursesIntro: "Choose a diploma pathway that helps you build skills for study, work, and professional opportunities.",
     tabs: ["diploma"],
-    Icon: Sparkles,
-    iconName: "Sparkles" as const,
+    Icon: Star,
+    iconName: "Star" as const,
     subjects: [
       make(modeling, {
         slug: "diploma-in-professional-modeling",

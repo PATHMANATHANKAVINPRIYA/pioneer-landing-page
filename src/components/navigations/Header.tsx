@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import {
   ArrowRight,
   ChevronDown,
@@ -26,10 +26,13 @@ const THEME_OPTIONS = [
   { value: "system", label: "System Default", Icon: Monitor },
 ] as const;
 
+/** Never notifies: used only to detect that hydration has finished. */
+const subscribeToNothing = () => () => {};
+
 const TOP_LIST =
-  "m-0 flex list-none flex-col gap-0.5 p-0 xl:flex-row xl:flex-nowrap xl:items-center xl:justify-center xl:gap-0";
+  "m-0 flex list-none flex-col gap-0.5 p-0 md:flex-row md:flex-nowrap md:items-center md:justify-center md:gap-0";
 const SUBMENU_LIST =
-  "nav-submenu m-0 ml-2 flex list-none flex-col gap-0.5 border-l border-border pl-3 xl:ml-0";
+  "nav-submenu m-0 ml-2 flex list-none flex-col gap-0.5 border-l border-border pl-3 md:ml-0";
 
 function NavItems({
   items,
@@ -90,12 +93,12 @@ function NavEntry({
 
   return (
     <li
-      className={isTop ? "relative xl:shrink-0" : "relative"}
+      className={isTop ? "relative md:shrink-0" : "relative"}
       onPointerEnter={(event) => {
         if (
           hasChildren &&
           event.pointerType === "mouse" &&
-          window.matchMedia("(min-width: 80rem)").matches
+          window.matchMedia("(min-width: 48rem)").matches
         ) {
           setSubmenuOpen(true);
         }
@@ -104,7 +107,7 @@ function NavEntry({
         if (
           hasChildren &&
           event.pointerType === "mouse" &&
-          window.matchMedia("(min-width: 80rem)").matches
+          window.matchMedia("(min-width: 48rem)").matches
         ) {
           setSubmenuOpen(false);
         }
@@ -114,7 +117,7 @@ function NavEntry({
           hasChildren &&
           event.target instanceof Node &&
           event.currentTarget.contains(event.target) &&
-          window.matchMedia("(min-width: 80rem)").matches
+          window.matchMedia("(min-width: 48rem)").matches
         ) {
           setSubmenuOpen(true);
         }
@@ -135,7 +138,17 @@ function NavEntry({
       >
         <Link
           href={getHref(item)}
-          onClick={() => {
+          onClick={(event) => {
+            const touchDesktop =
+              window.matchMedia("(min-width: 48rem)").matches &&
+              !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+            if (hasChildren && touchDesktop) {
+              event.preventDefault();
+              setSubmenuOpen((current) => !current);
+              return;
+            }
+
             setSubmenuOpen(false);
             onNavigate();
           }}
@@ -143,7 +156,7 @@ function NavEntry({
           className={[
             "flex min-h-10 flex-1 items-center whitespace-nowrap rounded-xl px-3 py-2 text-[15px] no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring focus-visible:ring-inset",
             isTop
-              ? `font-medium xl:min-h-9 xl:flex-none xl:justify-center xl:gap-1 xl:rounded-full xl:px-2 xl:py-1.5 xl:text-[13px] ${active ? "text-pioneer-brand" : "text-foreground/80 hover:text-pioneer-brand"
+              ? `font-medium md:min-h-8 md:flex-none md:justify-center md:gap-1 md:rounded-full md:px-1 md:py-1.5 md:text-[11px] lg:min-h-9 lg:px-2 lg:text-[12px] xl:min-h-9 xl:px-2 xl:text-[13px] ${active ? "text-pioneer-brand" : "text-foreground/80 hover:text-pioneer-brand"
               }`
               : `text-sm ${active
                 ? "bg-secondary font-medium text-pioneer-brand"
@@ -155,7 +168,7 @@ function NavEntry({
           {hasChildren && (
             <ChevronDown
               aria-hidden="true"
-              className={`hidden size-3.5 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none xl:block ${submenuOpen ? "rotate-180" : ""
+              className={`hidden size-3.5 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none md:block ${submenuOpen ? "rotate-180" : ""
                 }`}
             />
           )}
@@ -169,7 +182,7 @@ function NavEntry({
             onClick={() => setSubmenuOpen((current) => !current)}
             className={[
               "inline-flex shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-pioneer-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring focus-visible:ring-inset",
-              isTop ? "mr-1.5 size-8 xl:hidden" : "mr-1 size-8",
+              isTop ? "mr-1.5 size-8 md:hidden" : "mr-1 size-8",
             ].join(" ")}
           >
             <ChevronDown
@@ -202,8 +215,7 @@ const utilityAction =
 function ThemeMenu() {
   const { preference, setTheme } = useTheme();
   const menuRef = useRef<HTMLDetailsElement>(null);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useSyncExternalStore(subscribeToNothing, () => true, () => false);
   const selectedOption = (mounted ? THEME_OPTIONS.find((o) => o.value === preference) : undefined) ?? THEME_OPTIONS[2];
   const CurrentIcon = selectedOption.Icon;
 
@@ -291,7 +303,7 @@ export default function Header() {
           aria-label="Close navigation overlay"
           tabIndex={-1}
           onClick={() => setOpen(false)}
-          className="fixed inset-0 z-40 cursor-default bg-neutral-950/40 backdrop-blur-[2px] xl:hidden"
+          className="fixed inset-0 z-40 cursor-default bg-neutral-950/40 backdrop-blur-[2px] md:hidden"
         />
       )}
 
@@ -322,7 +334,8 @@ export default function Header() {
             </div>
 
             <p className="m-0 hidden min-w-0 flex-1 truncate px-2 text-center text-[11px] font-medium text-white/85 md:block">
-              We Pioneer Education Provides Recognized Qualifications Worldwide
+              &ldquo;We Pioneer Education Provides Recognized Qualifications
+              Worldwide&rdquo;
             </p>
 
             <div className="flex shrink-0 items-center gap-0.5">
@@ -346,12 +359,12 @@ export default function Header() {
         </div>
 
         {/* Main Navigation */}
-        <div className="relative z-10 mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:h-[4.5rem] sm:px-6 md:h-[4.5rem] md:gap-1 lg:h-[4.75rem] lg:gap-4">
+        <div className="relative z-10 mx-auto flex h-16 max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 sm:h-[4.5rem] sm:px-6 md:h-auto md:gap-x-3 md:px-3 md:py-2 lg:gap-x-4 lg:px-4 lg:py-2 xl:h-[4.75rem] xl:flex-nowrap xl:gap-4 xl:px-6 xl:py-0">
           {/* Logo */}
           <Link
             href="/"
             aria-label="Pioneer International Campus home"
-            className="group flex shrink-0 items-center no-underline"
+            className="group order-1 flex shrink-0 items-center no-underline"
             onClick={() => setOpen(false)}
           >
             <span className="flex items-center rounded-xl transition-transform duration-300 group-hover:-translate-y-0.5 dark:bg-white dark:px-2 dark:py-1 dark:shadow-sm">
@@ -361,7 +374,7 @@ export default function Header() {
                 width={300}
                 height={91}
                 preload
-                className="h-9 w-auto object-contain sm:h-10 md:h-8 lg:h-11"
+                className="h-9 w-auto object-contain sm:h-10 md:h-8 lg:h-9 xl:h-11"
               />
             </span>
           </Link>
@@ -371,11 +384,11 @@ export default function Header() {
             id="primary-navigation"
             aria-label="Primary navigation"
             className={`${open ? "flex" : "hidden"
-              } absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-7.25rem)] flex-col gap-2 overflow-y-auto overscroll-contain border-b border-border bg-background p-3 shadow-[0_28px_50px_-24px_rgba(17,24,39,0.45)] xl:static xl:flex xl:max-h-none xl:flex-1 xl:flex-row xl:items-center xl:justify-center xl:overflow-visible xl:border-0 xl:bg-transparent xl:p-0 xl:shadow-none`}
+              } absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-7.25rem)] flex-col gap-2 overflow-y-auto overscroll-contain border-b border-border bg-background p-3 shadow-[0_28px_50px_-24px_rgba(17,24,39,0.45)] md:static md:order-3 md:flex md:max-h-none md:basis-full md:flex-row md:items-center md:justify-center md:gap-0 md:overflow-visible md:border-0 md:bg-transparent md:p-0 md:shadow-none xl:order-2 xl:flex-1 xl:basis-0`}
           >
             <NavItems items={NAV} pathname={pathname} onNavigate={() => setOpen(false)} />
 
-            <div className="mt-2 flex flex-col gap-2 border-t border-border pt-3 xl:hidden">
+            <div className="mt-2 flex flex-col gap-2 border-t border-border pt-3 md:hidden">
               <a className={mobileContactLink} href="tel:+94777784784">
                 <Phone aria-hidden="true" className="size-4 shrink-0 text-pioneer-brand" />
                 +94 77 778 4784
@@ -388,7 +401,7 @@ export default function Header() {
           </nav>
 
           {/* Actions */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="order-2 flex shrink-0 items-center gap-1.5 sm:gap-2 xl:order-3">
             <Link
               href="/apply-now"
               className="group inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground no-underline shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:min-h-10 sm:px-4 sm:text-sm md:px-3 md:text-xs lg:px-4 lg:text-sm"
@@ -408,7 +421,7 @@ export default function Header() {
               aria-expanded={open}
               aria-label={open ? "Close navigation" : "Open navigation"}
               onClick={() => setOpen((current) => !current)}
-              className="inline-flex size-10 items-center justify-center rounded-lg border border-border bg-card text-foreground shadow-sm transition-colors hover:border-pioneer-brand/30 hover:bg-muted hover:text-pioneer-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring xl:hidden"
+              className="inline-flex size-10 items-center justify-center rounded-lg border border-border bg-card text-foreground shadow-sm transition-colors hover:border-pioneer-brand/30 hover:bg-muted hover:text-pioneer-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring md:hidden"
             >
               {open ? (
                 <X aria-hidden="true" className="size-5" />

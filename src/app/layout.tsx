@@ -32,6 +32,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full bg-background antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <script
+          // Set the palette before the page paints so dark-mode reloads don't flash light.
+          dangerouslySetInnerHTML={{
+            __html: `try{var s=localStorage.getItem("theme");var d=s==="dark"||((!s||s==="system")&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){}`,
+          }}
+        />
         <ThemeProvider>
           <ScrollToTop />
           <Header />
@@ -39,11 +45,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <Toaster />
         </ThemeProvider>
-        <Script
-          src={`${process.env.NEXT_PUBLIC_CHATBOT_URL ?? "http://localhost:3000"}/embed.js`}
-          data-vendor-id="vendor_123"
-          strategy="lazyOnload"
-        />
+        {process.env.NEXT_PUBLIC_CHATBOT_URL ? (
+          <Script
+            src={`${process.env.NEXT_PUBLIC_CHATBOT_URL}/embed.js`}
+            data-vendor-id="vendor_123"
+            strategy="lazyOnload"
+          />
+        ) : null}
       </body>
     </html>
   );

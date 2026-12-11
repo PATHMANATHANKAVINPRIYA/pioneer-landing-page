@@ -2,12 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  Award,
   Briefcase,
   Code2,
   HandHeart,
   Languages,
   Lightbulb,
-  Sparkles,
   Trophy,
   Users,
   type LucideIcon,
@@ -82,7 +82,7 @@ const benefits: Array<{ title: string; description: string; Icon: LucideIcon }> 
   {
     title: "Develop Leadership",
     description: "Take part in collaborative opportunities that help you grow your leadership skills.",
-    Icon: Sparkles,
+    Icon: Award,
   },
   {
     title: "Discover New Interests",
