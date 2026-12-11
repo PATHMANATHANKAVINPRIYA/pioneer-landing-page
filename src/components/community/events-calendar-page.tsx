@@ -10,8 +10,8 @@ import {
   Clock,
   Mail,
   MapPin,
+  Lightbulb,
   Phone,
-  Sparkles,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -61,7 +61,7 @@ const CATEGORY: Record<Category, { label: string; badge: string }> = {
 
 const eventTypes = [
   { title: "Campus Gatherings", description: "Events that bring students, staff, and the wider community together.", Icon: Users },
-  { title: "Learning & Inspiration", description: "Talks, workshops, and experiences that spark ideas and growth.", Icon: Sparkles },
+  { title: "Learning & Inspiration", description: "Talks, workshops, and experiences that spark ideas and growth.", Icon: Lightbulb },
   { title: "Moments to Remember", description: "Celebrations and milestones that make campus life meaningful.", Icon: CalendarDays },
   { title: "On Campus in Kandy", description: "Join experiences hosted at Pioneer International Campus.", Icon: MapPin },
 ];

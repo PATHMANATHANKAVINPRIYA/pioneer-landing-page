@@ -550,12 +550,13 @@ main > section.home-flush {
   border-bottom: 2px solid color-mix(in srgb, var(--success-green) 70%, transparent);
 }
 
-@media (min-width: 80rem) {
+@media (min-width: 48rem) {
   #primary-navigation > ul {
     gap: 0.125rem;
   }
 
   #primary-navigation .nav-submenu {
+    display: none;
     position: absolute;
     top: 100%;
     left: 0;
@@ -575,13 +576,10 @@ main > section.home-flush {
     opacity: 0;
     pointer-events: none;
     transform: translateY(-0.375rem);
-    transition:
-      opacity 180ms ease,
-      transform 180ms ease,
-      visibility 180ms ease;
   }
 
   #primary-navigation .nav-submenu[data-open="true"] {
+    display: flex;
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
@@ -593,8 +591,24 @@ main > section.home-flush {
     left: 100%;
   }
 
+  /* Anchor the last dropdown to the right so it stays inside narrow screens. */
+  #primary-navigation > ul > li:nth-last-child(2) > .nav-submenu {
+    left: auto;
+    right: 0;
+  }
+
   #primary-navigation .nav-submenu > li > div > a {
     padding-inline: 0.75rem;
+  }
+}
+
+/* The two-row header is taller between md and xl; keep in-page anchors clear. */
+@media (min-width: 48rem) and (max-width: 79.999rem) {
+  .home-section,
+  .home-learning-item,
+  .home-campus-section,
+  main > section:not(.pioneer-hero) {
+    scroll-margin-top: 9rem;
   }
 }
 

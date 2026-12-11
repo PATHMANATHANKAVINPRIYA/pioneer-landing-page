@@ -10,7 +10,7 @@ import {
   Clock,
   MapPin,
   Newspaper,
-  Sparkles,
+  Star,
   type LucideIcon,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -37,7 +37,7 @@ const EVENTS_HREF = "/community/events-calendar";
 
 const stories: Array<{ id: string; title: string; description: string; Icon: LucideIcon }> = [
   { id: "campus-stories", title: "Campus Stories", description: "Updates and moments that capture life at Pioneer International Campus.", Icon: Newspaper },
-  { id: "community-highlights", title: "Community Highlights", description: "The people, events, and milestones shaping our growing community.", Icon: Sparkles },
+  { id: "community-highlights", title: "Community Highlights", description: "The people, events, and milestones shaping our growing community.", Icon: Star },
   { id: "latest-updates", title: "Latest Updates", description: "Stay informed about announcements and important campus news.", Icon: CalendarDays },
 ];
 

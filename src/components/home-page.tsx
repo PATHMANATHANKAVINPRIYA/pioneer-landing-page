@@ -15,7 +15,6 @@ import {
   MapPin,
   Phone,
   ShieldCheck,
-  Sparkles,
   Wallet,
 } from "lucide-react";
 import { qualificationAreas } from "@/lib/qualifications-data";
@@ -145,7 +144,6 @@ function Hero() {
         muted
         playsInline
         preload="auto"
-        poster="/images/pioneer-learning-hero.png"
         aria-hidden="true"
         className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
       >
@@ -346,7 +344,7 @@ function About() {
           <ul className="m-0 mt-7 grid list-none grid-cols-2 gap-3 p-0">
             {["Critical thinking", "Creativity", "Leadership", "Adaptability"].map((value) => (
               <li key={value} className="flex items-center gap-2.5 rounded-xl border border-pioneer-border bg-card px-4 py-3 text-sm font-medium text-pioneer-heading">
-                <Sparkles aria-hidden="true" className="size-4 shrink-0 text-green-text" />
+                <BadgeCheck aria-hidden="true" className="size-4 shrink-0 text-green-text" />
                 {value}
               </li>
             ))}
