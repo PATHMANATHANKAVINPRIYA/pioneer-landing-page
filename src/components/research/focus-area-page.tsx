@@ -51,7 +51,7 @@ export default function FocusAreaPage({ area }: { area: FocusArea }) {
               <Badge variant="secondary" className="bg-primary/10 text-pioneer-brand">
                 Funding: {area.funding}
               </Badge>
-              <Badge variant="secondary" className="bg-success/15 text-success">
+              <Badge variant="secondary" className="bg-success/15 text-green-text">
                 Publications: {area.publications}
               </Badge>
             </div>
@@ -119,7 +119,7 @@ export default function FocusAreaPage({ area }: { area: FocusArea }) {
                   </div>
                   <div className="rounded-xl bg-muted p-4">
                     <p className="m-0 text-xs font-medium text-pioneer-text">Publications</p>
-                    <p className="m-0 mt-1 text-2xl font-bold text-success">{area.publications}</p>
+                    <p className="m-0 mt-1 text-2xl font-bold text-green-text">{area.publications}</p>
                   </div>
                 </div>
               </CardContent>
@@ -128,7 +128,7 @@ export default function FocusAreaPage({ area }: { area: FocusArea }) {
             <Card className="gap-0 border-pioneer-border py-0 shadow-sm">
               <CardContent className="p-6">
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex size-10 items-center justify-center rounded-xl bg-success/15 text-success">
+                  <span className="inline-flex size-10 items-center justify-center rounded-xl bg-success/15 text-green-text">
                     <BookOpen aria-hidden="true" className="size-5" />
                   </span>
                   <div>

@@ -72,8 +72,8 @@ const innovationFacts = [
 
 // Alternate blue / green by position
 const tone = (i: number) => (i % 2 === 0 ? "blue" : "green");
-const CHIP = { blue: "bg-primary/10 text-primary", green: "bg-success/10 text-success" };
-const TEXT = { blue: "text-primary", green: "text-success" };
+const CHIP = { blue: "bg-primary/10 text-pioneer-brand", green: "bg-success/10 text-green-text" };
+const TEXT = { blue: "text-pioneer-brand", green: "text-green-text" };
 const TOP = { blue: "border-t-primary", green: "border-t-success" };
 
 function AccentBars() {
@@ -98,7 +98,7 @@ function SectionHead({
 }) {
   return (
     <div className="max-w-3xl">
-      <Badge variant="secondary" className="bg-success/15 text-success">{kicker}</Badge>
+      <Badge variant="secondary" className="bg-success/15 text-green-text">{kicker}</Badge>
       <h2
         id={id}
         className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
@@ -169,7 +169,7 @@ export default function ResearchOverviewPage() {
       <section className="bg-background px-4 py-12 sm:px-8 sm:py-20" aria-labelledby="innovation-tomorrow-heading">
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
           <div>
-            <Badge variant="secondary" className="bg-success/15 text-success">
+            <Badge variant="secondary" className="bg-success/15 text-green-text">
               Where Innovation Meets Tomorrow
             </Badge>
             <h2
@@ -218,7 +218,7 @@ export default function ResearchOverviewPage() {
                       </span>
                       <h3 className="m-0 text-base font-semibold leading-snug text-pioneer-heading">{title}</h3>
                       <p className="m-0 text-sm leading-relaxed text-pioneer-text text-pretty">{description}</p>
-                      <span className="mt-auto inline-flex items-center gap-1.5 pt-1 text-xs font-semibold text-primary">
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-1 text-xs font-semibold text-pioneer-brand">
                         Explore
                         <ArrowRight
                           aria-hidden="true"
@@ -259,8 +259,8 @@ export default function ResearchOverviewPage() {
                     <h3 className="m-0 text-base font-semibold leading-snug text-pioneer-heading">{title}</h3>
                     <p className="m-0 text-sm leading-relaxed text-pioneer-text text-pretty">{description}</p>
                     <div className="mt-auto flex flex-wrap gap-2 pt-2">
-                      <Badge variant="secondary" className="bg-primary/10 text-primary">Funding: {funding}</Badge>
-                      <Badge variant="secondary" className="bg-success/15 text-success">Publications: {publications}</Badge>
+                      <Badge variant="secondary" className="bg-primary/10 text-pioneer-brand">Funding: {funding}</Badge>
+                      <Badge variant="secondary" className="bg-success/15 text-green-text">Publications: {publications}</Badge>
                     </div>
                   </CardContent>
                 </Card>
@@ -285,10 +285,10 @@ export default function ResearchOverviewPage() {
               <li key={project.title}>
                 <Card className="h-full gap-0 border-pioneer-border py-0 shadow-sm transition-shadow hover:shadow-md motion-reduce:transition-none">
                   <CardContent className="flex h-full flex-col gap-3 p-6">
-                    <Badge variant="secondary" className="w-fit bg-success/15 text-success">Featured Project</Badge>
+                    <Badge variant="secondary" className="w-fit bg-success/15 text-green-text">Featured Project</Badge>
                     <h3 className="m-0 text-xl font-bold leading-snug text-pioneer-heading">{project.title}</h3>
                     <p className="m-0 text-sm leading-relaxed text-pioneer-text text-pretty">{project.description}</p>
-                    <p className="m-0 mt-auto flex items-center gap-2 border-t border-pioneer-border pt-4 text-xs font-medium text-primary">
+                    <p className="m-0 mt-auto flex items-center gap-2 border-t border-pioneer-border pt-4 text-xs font-medium text-pioneer-brand">
                       <UserRound aria-hidden="true" className="size-4 shrink-0" />
                       Lead: {project.lead}
                     </p>
@@ -319,7 +319,7 @@ export default function ResearchOverviewPage() {
             <ul className="m-0 mt-6 flex list-none flex-col gap-2.5 p-0 text-sm text-white/90">
               {innovationFacts.map((fact) => (
                 <li key={fact} className="flex items-start gap-2.5">
-                  <CircleCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />
+                  <CircleCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-green-text" />
                   {fact}
                 </li>
               ))}

@@ -31,7 +31,7 @@ export default function CsrPage() {
     <main>
       <section className="bg-muted px-4 py-10 sm:px-8 sm:py-16">
         <div className="mx-auto max-w-7xl">
-          <Badge variant="secondary" className="bg-success/15 text-success">Corporate Social Responsibility</Badge>
+          <Badge variant="secondary" className="bg-success/15 text-green-text">Corporate Social Responsibility</Badge>
           <h1 className="mt-5 mb-0 max-w-4xl text-4xl font-bold leading-[1.06] text-pioneer-heading text-balance sm:text-6xl">
             Making a Difference Beyond the Classroom
           </h1>
@@ -69,7 +69,7 @@ export default function CsrPage() {
 
             <div className="mt-6 flex flex-wrap gap-2">
               <Badge variant="secondary" className="bg-primary/10 text-pioneer-brand">Community Project</Badge>
-              <Badge variant="secondary" className="bg-success/15 text-success">Student-Led Initiative</Badge>
+              <Badge variant="secondary" className="bg-success/15 text-green-text">Student-Led Initiative</Badge>
             </div>
           </div>
         </div>

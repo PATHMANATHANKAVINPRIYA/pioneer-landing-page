@@ -34,7 +34,7 @@ const related: Array<{ title: string; description: string; href: string; Icon: L
   { title: "Tuition & Costs", description: "Understand Your Study Investment", href: "/admissions/tuition-costs", Icon: Wallet },
 ];
 
-const CHIP = ["bg-primary/10 text-primary", "bg-success/10 text-success"];
+const CHIP = ["bg-primary/10 text-pioneer-brand", "bg-success/10 text-green-text"];
 
 export default function VisitCampusPage() {
   return (
@@ -61,7 +61,7 @@ export default function VisitCampusPage() {
             </p>
             <p className="m-0 mt-6">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-pioneer-border bg-card px-3.5 py-1.5 text-xs font-medium text-pioneer-heading shadow-sm">
-                <MapPin aria-hidden="true" className="size-3.5 text-success" />
+                <MapPin aria-hidden="true" className="size-3.5 text-green-text" />
                 Kandy Campus · Guided In-Person Visits
               </span>
             </p>
@@ -87,7 +87,7 @@ export default function VisitCampusPage() {
       >
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-12">
           <div>
-            <Badge variant="secondary" className="bg-success/15 text-success">
+            <Badge variant="secondary" className="bg-success/15 text-green-text">
               Experience Pioneer in Kandy
             </Badge>
             <h2

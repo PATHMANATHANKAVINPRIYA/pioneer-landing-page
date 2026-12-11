@@ -55,7 +55,7 @@ export default function QualificationCourseCard({ card }: { card: QualificationC
           <div className="flex min-w-0 flex-1 flex-col items-end gap-1.5">
             <Badge
               variant="secondary"
-              className="h-auto max-w-full whitespace-normal bg-success/15 text-right text-success"
+              className="h-auto max-w-full whitespace-normal bg-success/15 text-right text-green-text"
             >
               {badge}
             </Badge>

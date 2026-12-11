@@ -34,12 +34,10 @@ function DetailRow({
   value: string;
 }) {
   return (
-    <div className="flex items-start gap-3 border-t border-border py-3 first:border-t-0 first:pt-0 last:pb-0">
+    <div className="grid grid-cols-[auto_1fr] items-start gap-x-3 border-t border-border py-3 first:border-t-0 first:pt-0 last:pb-0">
       <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-pioneer-brand" />
-      <div className="min-w-0">
-        <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">{label}</dt>
-        <dd className="m-0 mt-0.5 text-sm font-medium text-pioneer-heading">{value}</dd>
-      </div>
+      <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">{label}</dt>
+      <dd className="col-start-2 m-0 mt-0.5 text-sm font-medium text-pioneer-heading">{value}</dd>
     </div>
   );
 }
@@ -92,7 +90,7 @@ export default function QualificationDetailLayout({
           <div className="mt-6 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="secondary" className="bg-success/15 text-success">{qualification.areaTitle}</Badge>
+                <Badge variant="secondary" className="bg-success/15 text-green-text">{qualification.areaTitle}</Badge>
                 <Badge variant="secondary" className="bg-primary/10 text-pioneer-brand">{detail.label}</Badge>
               </div>
               <h1 className="mt-5 mb-0 max-w-4xl text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl">

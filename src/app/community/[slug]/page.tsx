@@ -5,6 +5,7 @@ import AlumniNetworkPage from "@/components/community/alumni-network-page";
 import EventsCalendarPage from "@/components/community/events-calendar-page";
 import NewsPage from "@/components/community/news-page";
 import StudentAchievementsPage from "@/components/community/student-achievements-page";
+import StudentClubPage from "@/components/community/student-club-page";
 import StudentOrganizationsPage from "@/components/community/student-organizations-page";
 
 type CommunityEntry = {
@@ -39,6 +40,11 @@ const pages: Record<string, CommunityEntry> = {
     title: "Student Organizations",
     description: "Find your circle, follow your passions, and turn campus connections into lasting experiences.",
     Page: StudentOrganizationsPage,
+  },
+  "student-club": {
+    title: "Student Club",
+    description: "Join student clubs at Pioneer International Campus to connect, create, and make the most of campus life.",
+    Page: StudentClubPage,
   },
 };
 

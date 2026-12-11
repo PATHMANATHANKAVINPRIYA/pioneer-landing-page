@@ -90,7 +90,7 @@ export default function StudyAbroadCountryPage({ country }: { country: StudyAbro
 
           <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
             <div>
-              <Badge variant="secondary" className="bg-success/15 text-success">
+              <Badge variant="secondary" className="bg-success/15 text-green-text">
                 Study Abroad Destination
               </Badge>
               <h1 className="mt-5 mb-0 max-w-4xl text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl">
@@ -150,7 +150,7 @@ export default function StudyAbroadCountryPage({ country }: { country: StudyAbro
                 <ul className="m-0 mt-4 space-y-3 p-0 list-none">
                   {country.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-pioneer-text">
-                      <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />
+                      <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-green-text" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -206,7 +206,7 @@ export default function StudyAbroadCountryPage({ country }: { country: StudyAbro
             {supportCards.map(({ title, description, Icon }) => (
               <Card key={title} className="h-full gap-0 border-pioneer-border py-0 shadow-sm">
                 <CardContent className="p-6">
-                  <span className="inline-flex size-11 items-center justify-center rounded-xl bg-success/15 text-success">
+                  <span className="inline-flex size-11 items-center justify-center rounded-xl bg-success/15 text-green-text">
                     <Icon aria-hidden="true" className="size-5" />
                   </span>
                   <h3 className="mt-4 mb-0 text-lg font-semibold text-pioneer-heading">{title}</h3>

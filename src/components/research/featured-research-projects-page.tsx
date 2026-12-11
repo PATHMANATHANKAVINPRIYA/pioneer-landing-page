@@ -92,10 +92,10 @@ export default function FeaturedResearchProjectsPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
           <div>
             <div className="flex flex-wrap gap-2">
-              <Badge variant="secondary" className="bg-success/15 text-success">
+              <Badge variant="secondary" className="bg-success/15 text-green-text">
                 Research & Innovation
               </Badge>
-              <Badge variant="secondary" className="bg-success/15 text-success">
+              <Badge variant="secondary" className="bg-success/15 text-green-text">
                 Research in Action
               </Badge>
             </div>
@@ -142,7 +142,7 @@ export default function FeaturedResearchProjectsPage() {
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
-              <Badge variant="secondary" className="bg-success/15 text-success">
+              <Badge variant="secondary" className="bg-success/15 text-green-text">
                 Research in Action
               </Badge>
               <h2

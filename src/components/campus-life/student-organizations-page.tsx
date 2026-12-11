@@ -98,8 +98,8 @@ const toneStyles = {
     bar: "bg-primary",
   },
   green: {
-    pill: "bg-success/15 text-success",
-    icon: "bg-success/15 text-success group-hover:bg-success group-hover:text-success-foreground",
+    pill: "bg-success/15 text-green-text",
+    icon: "bg-success/15 text-green-text group-hover:bg-success group-hover:text-success-foreground",
     bar: "bg-success",
   },
 } as const;
@@ -204,7 +204,7 @@ function WhyGetInvolved() {
     <section className="bg-muted px-4 py-12 sm:px-8 sm:py-20" aria-labelledby="why-involved-heading">
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 flex flex-col items-start gap-3">
-          <Badge variant="secondary" className="bg-success/15 text-success">
+          <Badge variant="secondary" className="bg-success/15 text-green-text">
             Beyond the Classroom
           </Badge>
           <h2

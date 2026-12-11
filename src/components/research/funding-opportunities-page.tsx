@@ -11,8 +11,8 @@ const opportunities = [
 ] as const;
 
 const TONES = {
-  blue: { border: "border-t-primary", chip: "bg-primary/10 text-primary" },
-  green: { border: "border-t-success", chip: "bg-success/10 text-success" },
+  blue: { border: "border-t-primary", chip: "bg-primary/10 text-pioneer-brand" },
+  green: { border: "border-t-success", chip: "bg-success/10 text-green-text" },
 };
 
 export default function FundingOpportunitiesPage() {
@@ -49,7 +49,7 @@ export default function FundingOpportunitiesPage() {
 
       <section className="bg-background px-4 py-12 sm:px-8 sm:py-20" aria-labelledby="funding-support-heading">
         <div className="mx-auto max-w-5xl">
-          <Badge variant="secondary" className="bg-success/15 text-success">
+          <Badge variant="secondary" className="bg-success/15 text-green-text">
             Research Grants &amp; Fellowship Programs
           </Badge>
           <h2

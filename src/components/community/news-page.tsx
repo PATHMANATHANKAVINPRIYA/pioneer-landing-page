@@ -127,9 +127,9 @@ export default function NewsPage() {
   const chipTone = (id: string) => (stories.findIndex((s) => s.id === id) % 2 === 0 ? "blue" : "green");
 
   const chip = (id: string) =>
-    chipTone(id) === "blue" ? "bg-primary/10 text-primary" : "bg-success/10 text-success";
+    chipTone(id) === "blue" ? "bg-primary/10 text-pioneer-brand" : "bg-success/10 text-green-text";
   const badge = (id: string) =>
-    chipTone(id) === "blue" ? "bg-success/15 text-success" : "bg-primary/10 text-primary";
+    chipTone(id) === "blue" ? "bg-success/15 text-green-text" : "bg-primary/10 text-pioneer-brand";
 
   return (
     <main>
@@ -166,7 +166,7 @@ export default function NewsPage() {
                   "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none",
                   filter === f.id
                     ? "border-pioneer-to bg-pioneer-to text-white"
-                    : "border-pioneer-border bg-card text-pioneer-text hover:border-primary hover:text-primary"
+                    : "border-pioneer-border bg-card text-pioneer-text hover:border-primary hover:text-pioneer-brand"
                 )}
               >
                 {f.label}
@@ -246,7 +246,7 @@ export default function NewsPage() {
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <Badge variant="secondary" className="bg-success/15 text-success">Coming Up</Badge>
+              <Badge variant="secondary" className="bg-success/15 text-green-text">Coming Up</Badge>
               <h2
                 id="news-events-heading"
                 className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
@@ -272,7 +272,7 @@ export default function NewsPage() {
           ) : (
             <Card className="mt-8 gap-0 rounded-2xl border-dashed border-pioneer-border bg-muted py-0 shadow-none">
               <CardContent className="flex flex-col items-start gap-1 p-6 sm:p-8">
-                <span className="mb-2 inline-flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <span className="mb-2 inline-flex size-10 items-center justify-center rounded-lg bg-primary/10 text-pioneer-brand">
                   <CalendarDays aria-hidden="true" className="size-5" />
                 </span>
                 <p className="m-0 text-base font-semibold text-pioneer-heading">No upcoming events yet</p>

@@ -43,7 +43,7 @@ const highlights: Highlight[] = [
 
 const iconTone = {
   blue: "bg-primary/10 text-pioneer-brand group-hover:bg-primary group-hover:text-primary-foreground",
-  green: "bg-success/15 text-success group-hover:bg-success group-hover:text-success-foreground",
+  green: "bg-success/15 text-green-text group-hover:bg-success group-hover:text-success-foreground",
 } as const;
 
 function WellnessHero() {
@@ -64,7 +64,7 @@ function WellnessHero() {
           />
         </div>
         <div className="flex flex-col items-start">
-          <Badge variant="secondary" className="home-reveal home-reveal-delay-1 mb-4 gap-2 bg-background px-3 py-1 text-xs font-semibold text-success shadow-sm">
+          <Badge variant="secondary" className="home-reveal home-reveal-delay-1 mb-4 gap-2 bg-background px-3 py-1 text-xs font-semibold text-green-text shadow-sm">
             <span className="relative flex size-1.5" aria-hidden="true">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60 motion-reduce:animate-none" />
               <span className="relative inline-flex size-1.5 rounded-full bg-success" />

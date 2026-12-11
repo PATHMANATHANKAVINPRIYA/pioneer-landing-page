@@ -34,21 +34,21 @@ const highlights: Array<{
 const STYLE = {
   blue: {
     card: "border-primary bg-primary text-primary-foreground",
-    chip: "bg-white text-primary",
+    chip: "bg-white text-pioneer-brand",
     title: "text-white",
     text: "text-white/90",
     bar: "bg-success",
   },
   white: {
     card: "border-pioneer-border bg-card",
-    chip: "bg-primary/10 text-primary",
+    chip: "bg-primary/10 text-pioneer-brand",
     title: "text-pioneer-heading",
     text: "text-pioneer-text",
     bar: "bg-primary",
   },
   green: {
     card: "border-success/30 bg-success/10",
-    chip: "bg-white text-success",
+    chip: "bg-white text-green-text",
     title: "text-pioneer-heading",
     text: "text-pioneer-text",
     bar: "bg-primary",
@@ -63,7 +63,7 @@ const related: Array<{ title: string; description: string; href: string; Icon: L
   { title: "Graduate", description: "Master’s, PGD & Doctorate Programmes", href: "/admissions/graduate-admissions", Icon: Landmark },
 ];
 
-const CHIP = ["bg-primary/10 text-primary", "bg-success/10 text-success"];
+const CHIP = ["bg-primary/10 text-pioneer-brand", "bg-success/10 text-green-text"];
 
 export default function InternationalStudentsPage() {
   return (
@@ -92,13 +92,13 @@ export default function InternationalStudentsPage() {
             <ul className="m-0 mt-6 flex list-none flex-wrap gap-2 p-0">
               <li>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-pioneer-border bg-card px-3 py-1.5 text-xs font-medium text-pioneer-heading shadow-sm">
-                  <MapPin aria-hidden="true" className="size-3.5 text-primary" />
+                  <MapPin aria-hidden="true" className="size-3.5 text-pioneer-brand" />
                   Kandy, Sri Lanka
                 </span>
               </li>
               <li>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-pioneer-border bg-card px-3 py-1.5 text-xs font-medium text-pioneer-heading shadow-sm">
-                  <Globe aria-hidden="true" className="size-3.5 text-success" />
+                  <Globe aria-hidden="true" className="size-3.5 text-green-text" />
                   50+ Countries Represented
                 </span>
               </li>
@@ -138,7 +138,7 @@ export default function InternationalStudentsPage() {
         <div className="mx-auto max-w-6xl">
           <Card className="gap-0 border-pioneer-border py-0 shadow-sm">
             <CardContent className="p-6 sm:p-8">
-              <Badge variant="secondary" className="bg-success/15 text-success">
+              <Badge variant="secondary" className="bg-success/15 text-green-text">
                 International Study Opportunities
               </Badge>
               <h2

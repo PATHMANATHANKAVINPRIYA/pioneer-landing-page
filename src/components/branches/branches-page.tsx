@@ -51,10 +51,10 @@ export default function BranchesPage() {
             <Card key={branch.name} className="gap-0 border-pioneer-border py-0 shadow-sm">
               <CardContent className="flex h-full flex-col p-6 sm:p-8">
                 <div className="flex flex-wrap items-center gap-3">
-                  <Badge variant="secondary" className={branch.featured ? "bg-primary/10 text-pioneer-brand" : "bg-success/15 text-success"}>
+                  <Badge variant="secondary" className={branch.featured ? "bg-primary/10 text-pioneer-brand" : "bg-success/15 text-green-text"}>
                     {branch.status}
                   </Badge>
-                  {!branch.featured && <span className="text-sm font-medium text-success">Applications Now Open</span>}
+                  {!branch.featured && <span className="text-sm font-medium text-green-text">Applications Now Open</span>}
                 </div>
 
                 <h2 className="mt-5 mb-0 text-2xl font-bold leading-tight text-pioneer-heading sm:text-3xl">{branch.name}</h2>

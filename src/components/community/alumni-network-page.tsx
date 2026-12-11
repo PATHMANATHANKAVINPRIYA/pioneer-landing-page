@@ -49,8 +49,8 @@ const CONTACT_PHONE_DISPLAY = "+94 77 778 4784";
 const CONTACT_PHONE_HREF = "tel:+94777784784";
 
 const ACCENT = [
-  { chip: "bg-primary text-primary-foreground", line: "group-hover:bg-primary", num: "text-primary/10" },
-  { chip: "bg-success text-success-foreground", line: "group-hover:bg-success", num: "text-success/15" },
+  { chip: "bg-primary text-primary-foreground", line: "group-hover:bg-primary", num: "text-pioneer-brand/10" },
+  { chip: "bg-success text-success-foreground", line: "group-hover:bg-success", num: "text-green-text/15" },
 ];
 
 const EMPTY_ALUMNI = { name: "", email: "", programme: "", message: "" };
@@ -100,11 +100,10 @@ export default function AlumniNetworkPage() {
     <main>
       {/* Full-bleed hero */}
       <section className="relative isolate overflow-hidden bg-pioneer-to text-white" aria-labelledby="alumni-heading">
-        <Image src="/images/mission-campus.png" alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-pioneer-to via-pioneer-to/80 to-pioneer-to/20" />
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-pioneer-to/60 to-transparent" />
+        <Image src="/images/mission-campus.png" alt="Pioneer International Campus" fill priority sizes="100vw" className="object-cover" />
+        <div className="home-hero-scrim" aria-hidden="true" />
 
-        <div className="mx-auto max-w-6xl px-4 pb-36 pt-16 sm:px-8 sm:pb-44 sm:pt-24">
+        <div className="relative z-[2] mx-auto max-w-6xl px-4 pb-36 pt-16 sm:px-8 sm:pb-44 sm:pt-24">
           <p className="m-0 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/80">
             <span className="h-px w-10 bg-success" aria-hidden="true" />
             Alumni Network
@@ -156,14 +155,13 @@ export default function AlumniNetworkPage() {
               <li key={title}>
                 <article className="group relative h-full overflow-hidden rounded-2xl border border-pioneer-border bg-card p-6 shadow-lg transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                   <span
+                    data-index={String(i + 1).padStart(2, "0")}
                     className={cn(
-                      "pointer-events-none absolute right-4 top-2 select-none text-6xl font-bold leading-none",
+                      "pillar-index pointer-events-none absolute right-4 top-2 select-none text-6xl font-bold leading-none",
                       a.num
                     )}
                     aria-hidden="true"
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+                  />
                   <span className={cn("relative inline-flex size-11 items-center justify-center rounded-xl", a.chip)}>
                     <Icon aria-hidden="true" className="size-5" />
                   </span>
@@ -191,7 +189,7 @@ export default function AlumniNetworkPage() {
       >
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
           <div>
-            <p className="m-0 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-success">
+            <p className="m-0 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-green-text">
               <span className="h-px w-10 bg-success" aria-hidden="true" />
               Stay in touch
             </p>
@@ -211,7 +209,7 @@ export default function AlumniNetworkPage() {
                   href={CONTACT_PHONE_HREF}
                   className="group flex items-center gap-4 rounded-2xl border border-pioneer-border bg-card p-4 no-underline shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
                 >
-                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-pioneer-brand">
                     <Phone aria-hidden="true" className="size-5" />
                   </span>
                   <span>
@@ -225,7 +223,7 @@ export default function AlumniNetworkPage() {
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="group flex items-center gap-4 rounded-2xl border border-pioneer-border bg-card p-4 no-underline shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
                 >
-                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-success/10 text-success">
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-success/10 text-green-text">
                     <Mail aria-hidden="true" className="size-5" />
                   </span>
                   <span className="min-w-0">
@@ -272,7 +270,7 @@ export default function AlumniNetworkPage() {
                 {isSubmitting ? "Sending…" : "Send update"}
               </Button>
               {sent && (
-                <p className="m-0 inline-flex items-center gap-1.5 text-sm text-success" role="status">
+                <p className="m-0 inline-flex items-center gap-1.5 text-sm text-green-text" role="status">
                   <CheckCircle2 aria-hidden="true" className="size-4" />
                   Update sent — thank you!
                 </p>
@@ -293,9 +291,9 @@ export default function AlumniNetworkPage() {
               <li key={title}>
                 <Link
                   href={href}
-                  className="group inline-flex items-center gap-2 rounded-full border border-pioneer-border bg-card px-4 py-2.5 text-sm font-medium text-pioneer-heading no-underline shadow-sm transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
+                  className="group inline-flex items-center gap-2 rounded-full border border-pioneer-border bg-card px-4 py-2.5 text-sm font-medium text-pioneer-heading no-underline shadow-sm transition-colors hover:border-primary hover:text-pioneer-brand focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
                 >
-                  <Icon aria-hidden="true" className="size-4 text-primary" />
+                  <Icon aria-hidden="true" className="size-4 text-pioneer-brand" />
                   {title}
                   <ArrowRight
                     aria-hidden="true"

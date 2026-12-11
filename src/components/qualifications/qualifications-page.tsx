@@ -51,7 +51,7 @@ export default function QualificationsPage() {
               >
                 <BadgeCheck
                   aria-hidden="true"
-                  className={cn("size-4 shrink-0", i % 2 === 0 ? "text-primary" : "text-success")}
+                  className={cn("size-4 shrink-0", i % 2 === 0 ? "text-pioneer-brand" : "text-green-text")}
                 />
                 <span className="text-sm font-medium text-pioneer-heading">{item}</span>
               </li>
@@ -67,7 +67,7 @@ export default function QualificationsPage() {
       >
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
-            <Badge variant="secondary" className="bg-success/15 text-success">Subject Areas</Badge>
+            <Badge variant="secondary" className="bg-success/15 text-green-text">Subject Areas</Badge>
             <h2
               id="subject-areas-heading"
               className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
@@ -89,7 +89,7 @@ export default function QualificationsPage() {
 
               return (
                 <li key={area.slug} id={area.slug} className="scroll-mt-28">
-                  <Card className="group h-full gap-0 overflow-hidden rounded-2xl border-pioneer-border py-0 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                  <Card className="group relative h-full gap-0 overflow-hidden rounded-2xl border-pioneer-border py-0 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                     {/* Image */}
                     <Link
                       href={areaHref}
@@ -107,7 +107,7 @@ export default function QualificationsPage() {
                       ) : (
                         <Icon
                           aria-hidden="true"
-                          className="absolute left-1/2 top-1/2 size-16 -translate-x-1/2 -translate-y-1/2 text-primary/20"
+                          className="absolute left-1/2 top-1/2 size-16 -translate-x-1/2 -translate-y-1/2 text-pioneer-brand/20"
                         />
                       )}
                       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/35 to-transparent" />
@@ -115,19 +115,20 @@ export default function QualificationsPage() {
                       <span
                         className={cn(
                           "absolute bottom-3 left-3 inline-flex size-10 items-center justify-center rounded-xl bg-card shadow-md",
-                          blue ? "text-primary" : "text-success"
+                          blue ? "text-pioneer-brand" : "text-green-text"
                         )}
                       >
                         <Icon aria-hidden="true" className="size-5" />
                       </span>
 
-                      <Badge
-                        variant="secondary"
-                        className="absolute right-3 top-3 bg-card/95 text-pioneer-heading shadow-sm"
-                      >
-                        {subjects.length} {subjects.length === 1 ? "Subject" : "Subjects"}
-                      </Badge>
                     </Link>
+
+                    <Badge
+                      variant="secondary"
+                      className="pointer-events-none absolute right-3 top-3 z-10 bg-card/95 text-pioneer-heading shadow-sm"
+                    >
+                      {subjects.length} {subjects.length === 1 ? "Subject" : "Subjects"}
+                    </Badge>
 
                     {/* Content */}
                     <CardContent className="flex h-full flex-col gap-3 p-5">
@@ -153,7 +154,7 @@ export default function QualificationsPage() {
                               {qualification ? (
                                 <Link
                                   href={getQualificationHref(qualification.areaSlug, qualification.slug)}
-                                  className="line-clamp-2 text-pioneer-text no-underline hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                                  className="line-clamp-2 min-h-6 py-1 text-pioneer-text no-underline hover:text-pioneer-brand hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                                 >
                                   {subject.title}
                                 </Link>
@@ -164,7 +165,7 @@ export default function QualificationsPage() {
                           );
                         })}
                         {extra > 0 && (
-                          <li className={cn("pl-3.5 text-xs font-medium", blue ? "text-primary" : "text-success")}>
+                          <li className={cn("pl-3.5 text-xs font-medium", blue ? "text-pioneer-brand" : "text-green-text")}>
                             +{extra} more
                           </li>
                         )}
@@ -172,7 +173,7 @@ export default function QualificationsPage() {
 
                       <Link
                         href={areaHref}
-                        className="mt-auto inline-flex items-center gap-2 border-t border-pioneer-border pt-4 text-sm font-semibold text-pioneer-heading no-underline transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                        className="mt-auto inline-flex items-center gap-2 border-t border-pioneer-border pt-4 text-sm font-semibold text-pioneer-heading no-underline transition-colors hover:text-pioneer-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                       >
                         Explore {area.title}
                         <ArrowRight

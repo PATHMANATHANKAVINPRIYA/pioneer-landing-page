@@ -104,7 +104,7 @@ export default function StudyAbroadPage() {
       <section className="bg-muted px-4 py-10 sm:px-8 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>
-            <Badge variant="secondary" className="bg-success/15 text-success">
+            <Badge variant="secondary" className="bg-success/15 text-green-text">
               Study Abroad
             </Badge>
             <p className="home-kicker m-0 mb-3 mt-5">Your Global Journey Starts Here</p>
@@ -246,7 +246,7 @@ export default function StudyAbroadPage() {
               <Card key={title} className="gap-0 border-pioneer-border py-0 shadow-sm">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between gap-4">
-                    <span className="inline-flex size-11 items-center justify-center rounded-xl bg-success/15 text-success">
+                    <span className="inline-flex size-11 items-center justify-center rounded-xl bg-success/15 text-green-text">
                       <Icon aria-hidden="true" className="size-5" />
                     </span>
                     <span className="text-xs font-semibold tracking-[0.14em] text-muted-foreground">0{index + 1}</span>
@@ -273,7 +273,7 @@ export default function StudyAbroadPage() {
           </div>
           <Link
             href="/apply-now"
-            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-primary no-underline transition-colors hover:bg-white/90"
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-pioneer-brand no-underline transition-colors hover:bg-white/90"
           >
             Apply Now
             <ArrowRight aria-hidden="true" className="size-4" />

@@ -10,7 +10,7 @@ function ListSection({ title, items }: { title: string; items: string[] }) {
       <ul className="m-0 mt-4 space-y-3 p-0 list-none">
         {items.map((item) => (
           <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-pioneer-text sm:text-base">
-            <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />
+            <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-green-text" />
             <span>{item}</span>
           </li>
         ))}
@@ -65,7 +65,7 @@ export default function QualificationDetailPage({ qualification }: { qualificati
                   <ul className="m-0 mt-3 grid gap-2.5 p-0 list-none sm:grid-cols-2">
                     {semester.units.map((unit) => (
                       <li key={unit} className="flex items-start gap-2.5 text-sm leading-relaxed text-pioneer-text">
-                        <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />
+                        <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-green-text" />
                         <span>{unit}</span>
                       </li>
                     ))}
@@ -87,7 +87,7 @@ export default function QualificationDetailPage({ qualification }: { qualificati
           <ul className="m-0 mt-4 grid gap-3 p-0 list-none sm:grid-cols-2">
             {detail.units.map((unit) => (
               <li key={unit} className="flex items-start gap-3 rounded-xl border border-pioneer-border bg-card px-4 py-3 text-sm leading-relaxed text-pioneer-text shadow-sm">
-                <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />
+                <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-green-text" />
                 <span>{unit}</span>
               </li>
             ))}

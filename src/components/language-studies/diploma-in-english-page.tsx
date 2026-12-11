@@ -78,7 +78,7 @@ export default function DiplomaInEnglishPage() {
                 <ul className="m-0 space-y-3 p-0 list-none">
                   {mandatoryUnits.map((unit) => (
                     <li key={unit} className="flex items-start gap-3 text-sm leading-relaxed text-pioneer-text">
-                      <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />
+                      <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-green-text" />
                       <span>{unit}</span>
                     </li>
                   ))}

@@ -36,7 +36,7 @@ export default function CommunityStudentOrganizationsPage() {
             ))}
           </div>
           <div className="mt-8">
-            <Badge variant="secondary" className="bg-success/15 text-success">Campus Life</Badge>
+            <Badge variant="secondary" className="bg-success/15 text-green-text">Campus Life</Badge>
             <p className="mb-0 mt-3 text-sm text-pioneer-text">
               Looking for clubs and societies?{" "}
               <Link href="/campus-life/student-organizations" className="inline-flex items-center gap-1 font-semibold text-pioneer-brand no-underline">

@@ -101,7 +101,7 @@ export default function QualificationAreaPage({ areaSlug }: { areaSlug: string }
                     {area.findCourses}
                   </p>
                   <div className="mt-5 flex items-center gap-2 border-t border-border pt-4">
-                    <Badge variant="secondary" className="bg-success/15 text-success">
+                    <Badge variant="secondary" className="bg-success/15 text-green-text">
                       {cards.length} {cards.length === 1 ? "programme" : "programmes"}
                     </Badge>
                   </div>

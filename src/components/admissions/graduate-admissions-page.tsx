@@ -35,7 +35,7 @@ const related: Array<{ title: string; description: string; href: string; Icon: L
   { title: "Tuition & Costs", description: "Understand Your Study Investment", href: "/admissions/tuition-costs", Icon: Landmark },
 ];
 
-const CHIP = ["bg-primary/10 text-primary", "bg-success/10 text-success"];
+const CHIP = ["bg-primary/10 text-pioneer-brand", "bg-success/10 text-green-text"];
 
 export default function GraduateAdmissionsPage() {
   return (
@@ -77,7 +77,7 @@ export default function GraduateAdmissionsPage() {
           <Card className="relative z-10 -mt-10 gap-0 border-pioneer-border py-0 shadow-lg sm:-mt-14">
             <CardContent className="flex items-start justify-between gap-6 p-6 sm:p-8">
               <div>
-                <Badge variant="secondary" className="bg-success/15 text-success">
+                <Badge variant="secondary" className="bg-success/15 text-green-text">
                   Master’s, PGD &amp; Doctorate Programmes
                 </Badge>
                 <h2 className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl">
@@ -92,7 +92,7 @@ export default function GraduateAdmissionsPage() {
                     <li key={p}>
                       <Badge
                         variant="secondary"
-                        className={i % 2 === 0 ? "bg-primary/10 text-primary" : "bg-success/15 text-success"}
+                        className={i % 2 === 0 ? "bg-primary/10 text-pioneer-brand" : "bg-success/15 text-green-text"}
                       >
                         {p}
                       </Badge>

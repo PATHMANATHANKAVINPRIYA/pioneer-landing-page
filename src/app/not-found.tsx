@@ -45,7 +45,7 @@ export default function NotFound() {
                 Helpful links:
               </span>
               <Link
-                href="/programmes"
+                href="/qualifications"
                 className="text-pioneer-brand underline-offset-4 hover:underline"
               >
                 Programmes
@@ -76,12 +76,11 @@ export default function NotFound() {
                 className="pointer-events-none absolute -bottom-8 -left-8 size-32 rounded-full bg-success/10"
               />
               <div className="relative flex flex-col items-center gap-5 text-center">
-                <p
+                <span
                   aria-hidden="true"
-                  className="m-0 text-7xl font-bold leading-none tracking-tight text-pioneer-brand/10 sm:text-8xl"
-                >
-                  404
-                </p>
+                  data-code="404"
+                  className="error-code m-0 text-7xl font-bold leading-none tracking-tight text-pioneer-brand/10 sm:text-8xl"
+                />
                 <Image
                   src="/pioneer-logo-student.png"
                   alt="Pioneer International Campus"

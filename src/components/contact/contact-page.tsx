@@ -77,7 +77,7 @@ export default function ContactPage() {
     <main>
       <section className="bg-muted px-4 py-10 sm:px-8 sm:py-16">
         <div className="mx-auto max-w-7xl">
-          <Badge variant="secondary" className="bg-success/15 text-success">Contact Us</Badge>
+          <Badge variant="secondary" className="bg-success/15 text-green-text">Contact Us</Badge>
           <h1 className="mt-5 mb-0 max-w-4xl text-4xl font-bold leading-[1.06] text-pioneer-heading text-balance sm:text-6xl">
             Get in Touch
           </h1>
@@ -159,7 +159,7 @@ export default function ContactPage() {
             <Card className="gap-0 border-pioneer-border bg-muted py-0 shadow-sm">
               <CardContent className="p-6">
                 <div className="flex items-start gap-4">
-                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-success/15 text-success">
+                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-success/15 text-green-text">
                     <Mail aria-hidden="true" className="size-5" />
                   </span>
                   <div>

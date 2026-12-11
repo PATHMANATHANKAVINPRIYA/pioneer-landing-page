@@ -111,7 +111,7 @@ const faculties: Faculty[] = [
   },
 ];
 
-const avatarStyles = ["bg-primary/10 text-primary", "bg-success/10 text-success"];
+const avatarStyles = ["bg-primary/10 text-pioneer-brand", "bg-success/10 text-green-text"];
 
 function initials(name: string) {
   return name
@@ -170,7 +170,7 @@ function FacultyPanel({ faculty }: { faculty: Faculty }) {
 
           <CardContent className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
             <div className="flex flex-wrap items-center gap-3">
-              <Badge variant="secondary" className="bg-success/15 text-success">
+              <Badge variant="secondary" className="bg-success/15 text-green-text">
                 {faculty.name}
               </Badge>
               {faculty.memberCount && (
@@ -192,7 +192,7 @@ function FacultyPanel({ faculty }: { faculty: Faculty }) {
         <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <div className="flex items-center gap-3">
-              <span className="inline-flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <span className="inline-flex size-10 items-center justify-center rounded-xl bg-primary/10 text-pioneer-brand">
                 <Users aria-hidden="true" className="size-5" />
               </span>
               <div>
@@ -307,7 +307,7 @@ export default function CommunityOverviewPage() {
         <div className="mx-auto max-w-7xl">
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
             <div>
-              <Badge variant="secondary" className="bg-success/15 text-success">
+              <Badge variant="secondary" className="bg-success/15 text-green-text">
                 Pioneer Community
               </Badge>
               <h1
@@ -366,7 +366,7 @@ export default function CommunityOverviewPage() {
                     <p
                       className={cn(
                         "m-0 text-3xl font-bold leading-none",
-                        index % 2 === 0 ? "text-primary" : "text-success",
+                        index % 2 === 0 ? "text-pioneer-brand" : "text-green-text",
                       )}
                     >
                       {item.value}
