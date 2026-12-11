@@ -22,11 +22,11 @@ export default function LegalPage({ kicker, title, intro, lastUpdated, notice, s
     <main>
       <section className="bg-muted px-4 py-10 sm:px-8 sm:py-16">
         <div className="mx-auto max-w-7xl">
-          <Badge variant="secondary" className="bg-success/15 text-success">{kicker}</Badge>
+          <Badge variant="secondary" className="bg-success/15 text-green-text">{kicker}</Badge>
           <h1 className="mt-5 mb-0 max-w-4xl text-4xl font-bold leading-[1.06] text-pioneer-heading text-balance sm:text-6xl">
             {title}
           </h1>
-          <div className="mt-5 max-w-3xl text-base leading-relaxed text-pioneer-text text-pretty sm:text-lg">{intro}</div>
+          <div className="mt-5 max-w-3xl text-base leading-relaxed text-pioneer-text text-pretty sm:text-lg [&_a]:text-pioneer-brand [&_a]:underline [&_a]:underline-offset-2">{intro}</div>
           <p className="mb-0 mt-4 text-sm text-pioneer-muted">Last updated: {lastUpdated}</p>
         </div>
       </section>
@@ -58,7 +58,7 @@ export default function LegalPage({ kicker, title, intro, lastUpdated, notice, s
                 <h2 id={`${section.id}-heading`} className="m-0 text-xl font-semibold text-pioneer-heading sm:text-2xl">
                   {index + 1}. {section.heading}
                 </h2>
-                <div className="mt-3 text-[0.95rem] leading-relaxed text-pioneer-text [&_a]:text-pioneer-brand [&_li]:pl-1 [&_p]:m-0 [&_strong]:text-pioneer-heading [&_ul]:m-0 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5 [&>*+*]:mt-3!">
+                <div className="mt-3 text-[0.95rem] leading-relaxed text-pioneer-text [&_a]:text-pioneer-brand [&_a]:underline [&_a]:underline-offset-2 [&_li]:pl-1 [&_p]:m-0 [&_strong]:text-pioneer-heading [&_ul]:m-0 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5 [&>*+*]:mt-3!">
                   {section.body}
                 </div>
               </section>

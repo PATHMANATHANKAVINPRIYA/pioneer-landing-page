@@ -43,7 +43,7 @@ export default function CorporatePartnershipsPage() {
     <main>
       <section className="bg-muted px-4 py-10 sm:px-8 sm:py-16">
         <div className="mx-auto max-w-7xl">
-          <Badge variant="secondary" className="bg-success/15 text-success">
+          <Badge variant="secondary" className="bg-success/15 text-green-text">
             Corporate Partnerships
           </Badge>
           <h1 className="mt-5 mb-0 max-w-4xl text-4xl font-bold leading-[1.06] text-pioneer-heading text-balance sm:text-6xl">

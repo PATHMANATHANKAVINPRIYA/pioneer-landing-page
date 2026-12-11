@@ -16,8 +16,8 @@ const partnerships = [
 ] as const;
 
 const CHIP = {
-  blue: "bg-primary/10 text-primary",
-  green: "bg-success/10 text-success",
+  blue: "bg-primary/10 text-pioneer-brand",
+  green: "bg-success/10 text-green-text",
 };
 
 export default function IndustryPartnershipsPage() {
@@ -44,7 +44,7 @@ export default function IndustryPartnershipsPage() {
             <dl className="m-0 mt-6 grid max-w-md grid-cols-2 gap-3">
               {stats.map(({ value, label }) => (
                 <div key={label} className="rounded-xl border border-pioneer-border bg-card px-4 py-3 shadow-sm">
-                  <dt className="text-2xl font-bold leading-none text-primary">{value}</dt>
+                  <dt className="text-2xl font-bold leading-none text-pioneer-brand">{value}</dt>
                   <dd className="m-0 mt-1.5 text-xs text-pioneer-text">{label}</dd>
                 </div>
               ))}
@@ -67,7 +67,7 @@ export default function IndustryPartnershipsPage() {
       {/* Collaborations */}
       <section className="bg-background px-4 py-12 sm:px-8 sm:py-20" aria-labelledby="partnerships-impact-heading">
         <div className="mx-auto max-w-6xl">
-          <Badge variant="secondary" className="bg-success/15 text-success">
+          <Badge variant="secondary" className="bg-success/15 text-green-text">
             Strategic Industry Collaborations
           </Badge>
           <h2

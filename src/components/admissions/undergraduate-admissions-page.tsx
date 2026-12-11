@@ -35,7 +35,7 @@ const related: Array<{ title: string; description: string; href: string; Icon: L
   { title: "Tuition & Costs", description: "Understand Your Study Investment", href: "/admissions/tuition-costs", Icon: GraduationCap },
 ];
 
-const CHIP = ["bg-primary/10 text-primary", "bg-success/10 text-success"];
+const CHIP = ["bg-primary/10 text-pioneer-brand", "bg-success/10 text-green-text"];
 
 export default function UndergraduateAdmissionsPage() {
   return (
@@ -72,8 +72,8 @@ export default function UndergraduateAdmissionsPage() {
                       className={cn(
                         "rounded-lg border px-2.5 py-1 text-xs font-semibold",
                         last
-                          ? "border-success/40 bg-success/15 text-success"
-                          : "border-primary/25 bg-primary/10 text-primary"
+                          ? "border-success/40 bg-success/15 text-green-text"
+                          : "border-primary/25 bg-primary/10 text-pioneer-brand"
                       )}
                     >
                       {step}
@@ -104,7 +104,7 @@ export default function UndergraduateAdmissionsPage() {
         aria-labelledby="undergraduate-start-heading"
       >
         <div className="mx-auto max-w-6xl">
-          <Badge variant="secondary" className="bg-success/15 text-success">
+          <Badge variant="secondary" className="bg-success/15 text-green-text">
             Diploma, HND &amp; Degree Pathways
           </Badge>
           <h2

@@ -54,8 +54,8 @@ type CampusEvent = {
 const events: CampusEvent[] = [];
 
 const CATEGORY: Record<Category, { label: string; badge: string }> = {
-  talk: { label: "Talks & Workshops", badge: "bg-primary/10 text-primary" },
-  gathering: { label: "Student & Staff Gatherings", badge: "bg-success/15 text-success" },
+  talk: { label: "Talks & Workshops", badge: "bg-primary/10 text-pioneer-brand" },
+  gathering: { label: "Student & Staff Gatherings", badge: "bg-success/15 text-green-text" },
   milestone: { label: "Annual Milestones", badge: "bg-pioneer-to/10 text-pioneer-to" },
 };
 
@@ -282,13 +282,13 @@ export default function EventsCalendarPage() {
             <ul className="m-0 mt-6 flex list-none flex-wrap gap-2 p-0">
               <li>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-pioneer-border bg-card px-3 py-1.5 text-xs font-medium text-pioneer-heading shadow-sm">
-                  <CalendarDays aria-hidden="true" className="size-3.5 text-primary" />
+                  <CalendarDays aria-hidden="true" className="size-3.5 text-pioneer-brand" />
                   1,200+ Annual Events
                 </span>
               </li>
               <li>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-pioneer-border bg-card px-3 py-1.5 text-xs font-medium text-pioneer-heading shadow-sm">
-                  <MapPin aria-hidden="true" className="size-3.5 text-success" />
+                  <MapPin aria-hidden="true" className="size-3.5 text-green-text" />
                   Kandy Campus
                 </span>
               </li>
@@ -352,7 +352,7 @@ export default function EventsCalendarPage() {
       {/* Schedule: calendar + selected day */}
       <section className="bg-background px-4 py-12 sm:px-8 sm:py-20" aria-labelledby="events-plan-heading">
         <div className="mx-auto max-w-6xl">
-          <Badge variant="secondary" className="bg-success/15 text-success">Plan Your Month</Badge>
+          <Badge variant="secondary" className="bg-success/15 text-green-text">Plan Your Month</Badge>
           <h2
             id="events-plan-heading"
             className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
@@ -376,7 +376,7 @@ export default function EventsCalendarPage() {
                     "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none",
                     category === c
                       ? "border-primary bg-primary text-primary-foreground"
-                      : "border-pioneer-border bg-card text-pioneer-text hover:border-primary hover:text-primary"
+                      : "border-pioneer-border bg-card text-pioneer-text hover:border-primary hover:text-pioneer-brand"
                   )}
                 >
                   {c === "all" ? "All programmes" : CATEGORY[c].label}
@@ -428,7 +428,7 @@ export default function EventsCalendarPage() {
 
             {/* Selected day */}
             <div aria-live="polite">
-              <p className="m-0 text-xs font-semibold uppercase tracking-[0.16em] text-success">
+              <p className="m-0 text-xs font-semibold uppercase tracking-[0.16em] text-green-text">
                 {isToday ? "Today" : "Selected date"}
               </p>
               <h3 className="mb-0 mt-1 text-2xl font-bold text-pioneer-heading">
@@ -493,7 +493,7 @@ export default function EventsCalendarPage() {
                   <span
                     className={cn(
                       "inline-flex size-10 shrink-0 items-center justify-center rounded-lg",
-                      i % 2 === 0 ? "bg-primary/10 text-primary" : "bg-success/10 text-success"
+                      i % 2 === 0 ? "bg-primary/10 text-pioneer-brand" : "bg-success/10 text-green-text"
                     )}
                   >
                     <Icon aria-hidden="true" className="size-5" />

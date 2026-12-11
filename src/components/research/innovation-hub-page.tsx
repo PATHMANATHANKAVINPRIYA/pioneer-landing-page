@@ -24,10 +24,10 @@ const facts = [
   "100+ Strategic partnerships with leading global companies",
 ];
 
-const TEXT = { blue: "text-primary", green: "text-success" };
+const TEXT = { blue: "text-pioneer-brand", green: "text-green-text" };
 const CHIP = {
-  blue: "bg-primary/10 text-primary",
-  green: "bg-success/10 text-success",
+  blue: "bg-primary/10 text-pioneer-brand",
+  green: "bg-success/10 text-green-text",
 };
 
 export default function InnovationHubPage() {
@@ -76,7 +76,7 @@ export default function InnovationHubPage() {
       <section className="bg-background px-4 py-12 sm:px-8 sm:py-20" aria-labelledby="innovation-impact-heading">
         <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <Badge variant="secondary" className="bg-success/15 text-success">
+            <Badge variant="secondary" className="bg-success/15 text-green-text">
               Entrepreneurship &amp; Startup Development
             </Badge>
             <h2
@@ -93,7 +93,7 @@ export default function InnovationHubPage() {
                 <li key={fact} className="flex items-start gap-2.5">
                   <CircleCheck
                     aria-hidden="true"
-                    className={`mt-0.5 size-4 shrink-0 ${i % 2 === 0 ? "text-primary" : "text-success"}`}
+                    className={`mt-0.5 size-4 shrink-0 ${i % 2 === 0 ? "text-pioneer-brand" : "text-green-text"}`}
                   />
                   {fact}
                 </li>

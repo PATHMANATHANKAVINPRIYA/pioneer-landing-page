@@ -195,7 +195,7 @@ function ExploreCampusLife() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div className="flex flex-col items-start gap-3">
-            <Badge variant="secondary" className="bg-success/15 text-success">
+            <Badge variant="secondary" className="bg-success/15 text-green-text">
               Explore Campus Life
             </Badge>
             <h2

@@ -37,8 +37,8 @@ const related: Array<{ title: string; description: string; href: string; Icon: L
   { title: "International Students", description: "International Study Opportunities", href: "/admissions/international-students", Icon: Users },
 ];
 
-const CHIP = ["bg-primary/10 text-primary", "bg-success/10 text-success"];
-const TAG = ["bg-primary/10 text-primary", "bg-success/15 text-success"];
+const CHIP = ["bg-primary/10 text-pioneer-brand", "bg-success/10 text-green-text"];
+const TAG = ["bg-primary/10 text-pioneer-brand", "bg-success/15 text-green-text"];
 
 export default function TuitionCostsPage() {
   return (
@@ -109,7 +109,7 @@ export default function TuitionCostsPage() {
         aria-labelledby="tuition-plan-heading"
       >
         <div className="mx-auto max-w-6xl">
-          <Badge variant="secondary" className="bg-success/15 text-success">
+          <Badge variant="secondary" className="bg-success/15 text-green-text">
             Understand Your Study Investment
           </Badge>
           <h2

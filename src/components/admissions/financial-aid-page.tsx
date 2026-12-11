@@ -11,7 +11,7 @@ const highlights = [
   { title: "Accessible Education", description: "We aim to help more learners pursue quality education with confidence.", Icon: HandCoins },
 ];
 
-const CHIP = ["bg-primary/10 text-primary", "bg-success/10 text-success"];
+const CHIP = ["bg-primary/10 text-pioneer-brand", "bg-success/10 text-green-text"];
 
 export default function FinancialAidPage() {
   return (
@@ -63,7 +63,7 @@ export default function FinancialAidPage() {
       >
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
           <div>
-            <Badge variant="secondary" className="bg-success/15 text-success">
+            <Badge variant="secondary" className="bg-success/15 text-green-text">
               Flexible Fees &amp; Support Options
             </Badge>
             <h2

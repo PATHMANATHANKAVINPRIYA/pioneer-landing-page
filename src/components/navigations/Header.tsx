@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -17,121 +17,8 @@ import {
   X,
 } from "lucide-react";
 import { useTheme, type ThemePreference } from "@/components/ThemeProvider";
-
-type NavItem = {
-  title: string;
-  id?: string;
-  href?: string;
-  children?: Array<NavItem | string>;
-};
-
-const NAV: Array<NavItem | string> = [
-  {
-    title: "About",
-    children: [
-      { title: "About Pioneer International", id: "about-pioneer-international", href: "/about" },
-      { title: "Vision", id: "vision", href: "/about/vision" },
-      { title: "Mission & Values", id: "mission-and-values", href: "/about/mission-and-values" },
-      { title: "Our History & Heritage", id: "history-and-heritage", href: "/about/history-and-heritage" },
-      { title: "Rankings & Accreditations", id: "rankings-and-accreditations", href: "/about/rankings-and-accreditations" },
-      { title: "Virtual Campus Tour", id: "virtual-campus-tour", href: "/about/virtual-campus-tour" },
-      { title: "Research & Innovation", id: "research-and-innovation", href: "/research" },
-    ],
-  },
-  {
-    title: "Programmes",
-    children: [
-      { title: "Qualifications", id: "qualifications", href: "/qualifications" },
-      { title: "Business", id: "programmes-business", href: "/qualifications/business" },
-      { title: "Computing", id: "programmes-computing", href: "/qualifications/computing" },
-      { title: "Accountancy", id: "programmes-accountancy", href: "/qualifications/accountancy" },
-      { title: "Education", id: "programmes-education", href: "/qualifications/education" },
-      { title: "Health", id: "programmes-health", href: "/qualifications/health" },
-      { title: "Language Studies", id: "language-studies", href: "/qualifications/language" },
-      { title: "Modeling", id: "programmes-modeling", href: "/qualifications/modeling" },
-      { title: "Human Resource Management", id: "programmes-hrm", href: "/qualifications/hrm" },
-      { title: "Psychology", id: "programmes-psychology", href: "/qualifications/psychology" },
-    ],
-  },
-  {
-    title: "Research",
-    children: [
-      { title: "Research Overview", id: "research-overview", href: "/research" },
-      { title: "Featured Research Projects", id: "featured-research-projects", href: "/research/featured-research-projects" },
-      { title: "Publications", id: "publications", href: "/research/publications" },
-      { title: "Funding Opportunities", id: "funding-opportunities", href: "/research/funding-opportunities" },
-      { title: "Research Centers", id: "research-centers", href: "/research/research-centers" },
-      { title: "Industry Partnerships", id: "industry-partnerships", href: "/research/industry-partnerships" },
-      { title: "Innovation Hub", id: "innovation-hub", href: "/research/innovation-hub" },
-      {
-        title: "Research Focus Areas",
-        id: "research-focus-areas",
-        href: "/research/focus-areas",
-        children: [
-          { title: "Artificial Intelligence", id: "focus-artificial-intelligence", href: "/research/focus-areas/artificial-intelligence" },
-          { title: "Climate & Sustainability", id: "focus-climate-sustainability", href: "/research/focus-areas/climate-sustainability" },
-          { title: "Biomedical Sciences", id: "focus-biomedical-sciences", href: "/research/focus-areas/biomedical-sciences" },
-          { title: "Quantum Computing", id: "focus-quantum-computing", href: "/research/focus-areas/quantum-computing" },
-          { title: "Global Health", id: "focus-global-health", href: "/research/focus-areas/global-health" },
-          { title: "Space Exploration", id: "focus-space-exploration", href: "/research/focus-areas/space-exploration" },
-        ],
-      },
-
-    ],
-  },
-  {
-    title: "Campus Life",
-    children: [
-      { title: "Campus Life Overview", id: "campus-life-overview", href: "/campus-life" },
-      { title: "Dining Services", id: "dining-services", href: "/campus-life/dining-services" },
-      { title: "Athletics", id: "athletics", href: "/campus-life/athletics" },
-      { title: "Housing & Residence", id: "housing-residence", href: "/campus-life/housing-residence" },
-      { title: "Student Organizations", id: "student-organizations", href: "/campus-life/student-organizations" },
-      { title: "Health & Wellness", id: "health-wellness", href: "/campus-life/health-wellness" },
-    ],
-  },
-  {
-    title: "Community",
-    children: [
-      { title: "Communities", id: "communities", href: "/community" },
-      { title: "Student Achievements", id: "student-achievements", href: "/community/student-achievements" },
-      { title: "News", id: "news", href: "/community/news" },
-      { title: "Alumni Network", id: "alumni-network", href: "/community/alumni-network" },
-      { title: "Events Calendar", id: "events-calendar", href: "/community/events-calendar" },
-      { title: "Student Organizations", id: "community-student-organizations", href: "/community/student-organizations" },
-      { title: "Corporate Partnerships", id: "corporate-partnerships", href: "/corporate-partnerships" },
-    ],
-  },
-  {
-    title: "Admissions",
-    children: [
-      { title: "How to Apply", id: "how-to-apply", href: "/admissions" },
-      { title: "Undergraduate Admissions", id: "undergraduate-admissions", href: "/admissions/undergraduate-admissions" },
-      { title: "Graduate Admissions", id: "graduate-admissions", href: "/admissions/graduate-admissions" },
-      { title: "International Students", id: "international-students", href: "/admissions/international-students" },
-      { title: "Financial Aid & Scholarships", id: "financial-aid-scholarships", href: "/admissions/financial-aid-scholarships" },
-      { title: "Visit Campus", id: "visit-campus", href: "/admissions/visit-campus" },
-      { title: "Tuition & Costs", id: "tuition-costs", href: "/admissions/tuition-costs" },
-    ],
-  },
-  {
-    title: "Study Abroad",
-    children: [
-      { title: "Study Abroad Overview", id: "study-abroad", href: "/study-abroad" },
-      { title: "Australia", id: "study-abroad-australia", href: "/study-abroad/australia" },
-      { title: "UK", id: "study-abroad-uk", href: "/study-abroad/uk" },
-      { title: "Canada", id: "study-abroad-canada", href: "/study-abroad/canada" },
-    ],
-  },
-  {
-    title: "Branches",
-    children: [
-      { title: "Branch Network", id: "branches", href: "/branches" },
-      { title: "Hatton (Now Open)", id: "hatton-branch", href: "/branches/hatton" },
-    ],
-  },
-  { title: "Contact", id: "contact", href: "/contact" },
-];
+import SiteSearch from "@/components/navigations/site-search";
+import { getId, getHref, itemIsActive, matchesHref, NAV, normalize, type NavItem } from "@/lib/navigation";
 
 const THEME_OPTIONS = [
   { value: "light", label: "Light Mode", Icon: Sun },
@@ -139,46 +26,10 @@ const THEME_OPTIONS = [
   { value: "system", label: "System Default", Icon: Monitor },
 ] as const;
 
-function slug(s: string) {
-  return s
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-}
-
-function normalize(item: NavItem | string): NavItem {
-  return typeof item === "string" ? { title: item } : item;
-}
-
-function getId(item: NavItem) {
-  return item.id || slug(item.title);
-}
-
-function getHref(item: NavItem) {
-  if (item.href) return item.href;
-  const firstChild = item.children?.[0];
-  if (firstChild) {
-    const child = normalize(firstChild);
-    return child.href ?? `/#${getId(child)}`;
-  }
-  return `/#${getId(item)}`;
-}
-
-function matchesHref(pathname: string, href?: string) {
-  if (!href || href === "/" || href.includes("#")) return false;
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
-
-function itemIsActive(item: NavItem, pathname: string): boolean {
-  if (matchesHref(pathname, item.href)) return true;
-  return Boolean(item.children?.some((child) => itemIsActive(normalize(child), pathname)));
-}
-
 const TOP_LIST =
-  "m-0 flex list-none flex-col gap-0.5 p-0 md:flex-row md:flex-nowrap md:items-center md:justify-center md:gap-0";
+  "m-0 flex list-none flex-col gap-0.5 p-0 xl:flex-row xl:flex-nowrap xl:items-center xl:justify-center xl:gap-0";
 const SUBMENU_LIST =
-  "nav-submenu m-0 ml-2 flex list-none flex-col gap-0.5 border-l border-border pl-3 md:ml-0";
+  "nav-submenu m-0 ml-2 flex list-none flex-col gap-0.5 border-l border-border pl-3 xl:ml-0";
 
 function NavItems({
   items,
@@ -239,12 +90,12 @@ function NavEntry({
 
   return (
     <li
-      className={isTop ? "relative md:shrink-0" : "relative"}
+      className={isTop ? "relative xl:shrink-0" : "relative"}
       onPointerEnter={(event) => {
         if (
           hasChildren &&
           event.pointerType === "mouse" &&
-          window.matchMedia("(min-width: 48rem)").matches
+          window.matchMedia("(min-width: 80rem)").matches
         ) {
           setSubmenuOpen(true);
         }
@@ -253,7 +104,7 @@ function NavEntry({
         if (
           hasChildren &&
           event.pointerType === "mouse" &&
-          window.matchMedia("(min-width: 48rem)").matches
+          window.matchMedia("(min-width: 80rem)").matches
         ) {
           setSubmenuOpen(false);
         }
@@ -263,7 +114,7 @@ function NavEntry({
           hasChildren &&
           event.target instanceof Node &&
           event.currentTarget.contains(event.target) &&
-          window.matchMedia("(min-width: 48rem)").matches
+          window.matchMedia("(min-width: 80rem)").matches
         ) {
           setSubmenuOpen(true);
         }
@@ -292,7 +143,7 @@ function NavEntry({
           className={[
             "flex min-h-10 flex-1 items-center whitespace-nowrap rounded-xl px-3 py-2 text-[15px] no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring focus-visible:ring-inset",
             isTop
-              ? `font-medium md:min-h-9 md:flex-none md:justify-center md:gap-0.5 md:rounded-full md:px-1.5 md:py-1.5 md:text-[11px] lg:gap-1 lg:px-2 lg:text-[13px] ${active ? "text-pioneer-brand" : "text-foreground/80 hover:text-pioneer-brand"
+              ? `font-medium xl:min-h-9 xl:flex-none xl:justify-center xl:gap-1 xl:rounded-full xl:px-2 xl:py-1.5 xl:text-[13px] ${active ? "text-pioneer-brand" : "text-foreground/80 hover:text-pioneer-brand"
               }`
               : `text-sm ${active
                 ? "bg-secondary font-medium text-pioneer-brand"
@@ -304,7 +155,7 @@ function NavEntry({
           {hasChildren && (
             <ChevronDown
               aria-hidden="true"
-              className={`hidden size-3.5 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none md:block ${submenuOpen ? "rotate-180" : ""
+              className={`hidden size-3.5 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none xl:block ${submenuOpen ? "rotate-180" : ""
                 }`}
             />
           )}
@@ -318,7 +169,7 @@ function NavEntry({
             onClick={() => setSubmenuOpen((current) => !current)}
             className={[
               "inline-flex shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-pioneer-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring focus-visible:ring-inset",
-              isTop ? "mr-1.5 size-8 md:hidden" : "mr-1 size-8",
+              isTop ? "mr-1.5 size-8 xl:hidden" : "mr-1 size-8",
             ].join(" ")}
           >
             <ChevronDown
@@ -440,7 +291,7 @@ export default function Header() {
           aria-label="Close navigation overlay"
           tabIndex={-1}
           onClick={() => setOpen(false)}
-          className="fixed inset-0 z-40 cursor-default bg-neutral-950/40 backdrop-blur-[2px] md:hidden"
+          className="fixed inset-0 z-40 cursor-default bg-neutral-950/40 backdrop-blur-[2px] xl:hidden"
         />
       )}
 
@@ -487,6 +338,8 @@ export default function Header() {
               <a className={utilityAction} href="/csr">
                 CSR
               </a>
+              <span aria-hidden="true" className="h-3.5 w-px bg-white/25" />
+              <SiteSearch />
               <ThemeMenu />
             </div>
           </div>
@@ -518,11 +371,11 @@ export default function Header() {
             id="primary-navigation"
             aria-label="Primary navigation"
             className={`${open ? "flex" : "hidden"
-              } absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-7rem)] flex-col gap-2 overflow-y-auto overscroll-contain border-b border-border bg-background p-3 shadow-[0_28px_50px_-24px_rgba(17,24,39,0.45)] md:static md:flex md:max-h-none md:flex-1 md:flex-row md:items-center md:justify-center md:overflow-visible md:border-0 md:bg-transparent md:p-0 md:shadow-none`}
+              } absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-7.25rem)] flex-col gap-2 overflow-y-auto overscroll-contain border-b border-border bg-background p-3 shadow-[0_28px_50px_-24px_rgba(17,24,39,0.45)] xl:static xl:flex xl:max-h-none xl:flex-1 xl:flex-row xl:items-center xl:justify-center xl:overflow-visible xl:border-0 xl:bg-transparent xl:p-0 xl:shadow-none`}
           >
             <NavItems items={NAV} pathname={pathname} onNavigate={() => setOpen(false)} />
 
-            <div className="mt-2 flex flex-col gap-2 border-t border-border pt-3 md:hidden">
+            <div className="mt-2 flex flex-col gap-2 border-t border-border pt-3 xl:hidden">
               <a className={mobileContactLink} href="tel:+94777784784">
                 <Phone aria-hidden="true" className="size-4 shrink-0 text-pioneer-brand" />
                 +94 77 778 4784
@@ -555,7 +408,7 @@ export default function Header() {
               aria-expanded={open}
               aria-label={open ? "Close navigation" : "Open navigation"}
               onClick={() => setOpen((current) => !current)}
-              className="inline-flex size-10 items-center justify-center rounded-lg border border-border bg-card text-foreground shadow-sm transition-colors hover:border-pioneer-brand/30 hover:bg-muted hover:text-pioneer-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring md:hidden"
+              className="inline-flex size-10 items-center justify-center rounded-lg border border-border bg-card text-foreground shadow-sm transition-colors hover:border-pioneer-brand/30 hover:bg-muted hover:text-pioneer-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring xl:hidden"
             >
               {open ? (
                 <X aria-hidden="true" className="size-5" />

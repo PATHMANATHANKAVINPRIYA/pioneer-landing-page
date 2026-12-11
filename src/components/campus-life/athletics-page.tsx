@@ -50,7 +50,7 @@ const toneStyles = {
   },
   "plain-green": {
     card: "border-pioneer-border bg-card",
-    icon: "bg-success/15 text-success",
+    icon: "bg-success/15 text-green-text",
     bar: "bg-success",
   },
   "plain-blue": {

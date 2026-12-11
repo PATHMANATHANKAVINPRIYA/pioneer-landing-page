@@ -59,7 +59,7 @@ export default function VirtualCampusTourPage() {
               </div>
             </div>
             <CardContent className="p-6">
-              <Badge variant="secondary" className="bg-success/15 text-success">Explore Pioneer</Badge>
+              <Badge variant="secondary" className="bg-success/15 text-green-text">Explore Pioneer</Badge>
               <h2 id="tour-experience-heading" className="mt-4 mb-0 text-2xl font-bold leading-tight text-pioneer-heading text-balance sm:text-3xl">
                 Experience Campus Life, Anywhere
               </h2>

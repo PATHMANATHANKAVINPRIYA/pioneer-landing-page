@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import QualificationAreaPage from "@/components/qualifications/qualification-area-page";
 import { getQualificationArea, qualificationAreas } from "@/lib/qualifications-data";
 
@@ -20,10 +21,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function Page({ params }: Props) {
+async function QualificationAreaContent({ params }: Props) {
   const { area } = await params;
   const item = getQualificationArea(area);
   if (!item) notFound();
 
   return <QualificationAreaPage areaSlug={item.slug} />;
+}
+
+export default function Page({ params }: Props) {
+  return (
+    <Suspense>
+      <QualificationAreaContent params={params} />
+    </Suspense>
+  );
 }

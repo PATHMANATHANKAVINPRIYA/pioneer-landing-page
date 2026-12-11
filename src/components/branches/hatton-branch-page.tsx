@@ -52,7 +52,7 @@ export default function HattonBranchPage() {
       <section className="bg-muted px-4 py-10 sm:px-8 sm:py-16" aria-labelledby="hatton-heading">
         <div className="mx-auto max-w-7xl">
           <p className="home-kicker m-0 mb-4 mt-5">Branch Network</p>
-          <Badge variant="secondary" className="bg-success/15 text-success">After O/L Intake · Applications Now Open</Badge>
+          <Badge variant="secondary" className="bg-success/15 text-green-text">After O/L Intake · Applications Now Open</Badge>
           <h1 id="hatton-heading" className="mt-5 mb-0 max-w-4xl text-4xl font-bold leading-[1.08] text-pioneer-heading text-balance sm:text-6xl">
             Pioneer International Campus, Hatton
           </h1>
@@ -94,7 +94,7 @@ export default function HattonBranchPage() {
 
       <section className="bg-background px-4 py-12 sm:px-8 sm:py-20" aria-labelledby="hatton-programmes-heading">
         <div className="mx-auto max-w-7xl">
-          <Badge variant="secondary" className="bg-success/15 text-success">Diploma Programmes</Badge>
+          <Badge variant="secondary" className="bg-success/15 text-green-text">Diploma Programmes</Badge>
           <h2 id="hatton-programmes-heading" className="mt-4 mb-0 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl">
             Programmes at Hatton
           </h2>
@@ -125,7 +125,7 @@ export default function HattonBranchPage() {
           <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
             <li>
               <a href={branch.phoneHref} className="flex h-full items-center gap-4 rounded-2xl border border-pioneer-border bg-card p-5 no-underline shadow-sm transition-shadow hover:shadow-md">
-                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><Phone aria-hidden="true" className="size-5" /></span>
+                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-pioneer-brand"><Phone aria-hidden="true" className="size-5" /></span>
                 <span>
                   <span className="block text-xs font-medium text-pioneer-text">Apply now / call</span>
                   <span className="block text-base font-semibold text-pioneer-heading">{branch.phoneDisplay}</span>
@@ -134,7 +134,7 @@ export default function HattonBranchPage() {
             </li>
             <li>
               <a href={mapsHref} target="_blank" rel="noopener noreferrer" className="flex h-full items-center gap-4 rounded-2xl border border-pioneer-border bg-card p-5 no-underline shadow-sm transition-shadow hover:shadow-md">
-                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-success/15 text-success"><MapPin aria-hidden="true" className="size-5" /></span>
+                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-success/15 text-green-text"><MapPin aria-hidden="true" className="size-5" /></span>
                 <span>
                   <span className="block text-xs font-medium text-pioneer-text">Address</span>
                   <span className="block text-base font-semibold text-pioneer-heading">{branch.address}</span>
@@ -143,7 +143,7 @@ export default function HattonBranchPage() {
             </li>
             <li>
               <a href={`https://${branch.website}`} target="_blank" rel="noopener noreferrer" className="flex h-full items-center gap-4 rounded-2xl border border-pioneer-border bg-card p-5 no-underline shadow-sm transition-shadow hover:shadow-md">
-                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><Globe aria-hidden="true" className="size-5" /></span>
+                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-pioneer-brand"><Globe aria-hidden="true" className="size-5" /></span>
                 <span>
                   <span className="block text-xs font-medium text-pioneer-text">Website</span>
                   <span className="block text-base font-semibold text-pioneer-heading">{branch.website}</span>
@@ -152,7 +152,7 @@ export default function HattonBranchPage() {
             </li>
             <li>
               <div className="flex h-full items-center gap-4 rounded-2xl border border-pioneer-border bg-card p-5 shadow-sm">
-                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-success/15 text-success"><Users aria-hidden="true" className="size-5" /></span>
+                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-success/15 text-green-text"><Users aria-hidden="true" className="size-5" /></span>
                 <span>
                   <span className="block text-xs font-medium text-pioneer-text">Facebook</span>
                   <span className="block text-base font-semibold text-pioneer-heading">{branch.facebook}</span>

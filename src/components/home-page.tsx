@@ -212,7 +212,7 @@ function Hero() {
           className="home-reveal home-reveal-delay-3 hidden rounded-2xl border border-white/15 bg-white/10 p-6 shadow-2xl shadow-black/20 backdrop-blur-md lg:block"
         >
           <p className="m-0 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-white/75">
-            <CalendarDays aria-hidden="true" className="size-4 text-success" />
+            <CalendarDays aria-hidden="true" className="size-4 text-green-text" />
             Next intake
           </p>
 
@@ -227,7 +227,7 @@ function Hero() {
           <ul className="m-0 mt-5 flex list-none flex-col gap-3 border-t border-white/15 p-0 pt-5 text-sm text-white/90">
             {["UK-recognised awarding bodies", "Personal admissions guidance", "Flexible payment plans"].map((item) => (
               <li key={item} className="flex items-center gap-2.5">
-                <ShieldCheck aria-hidden="true" className="size-4 shrink-0 text-success" />
+                <ShieldCheck aria-hidden="true" className="size-4 shrink-0 text-green-text" />
                 {item}
               </li>
             ))}
@@ -321,7 +321,7 @@ function About() {
             />
           </div>
           <div className="absolute -bottom-6 left-6 right-6 flex items-center gap-4 rounded-2xl border border-pioneer-border bg-card p-4 shadow-lg sm:left-auto sm:right-8 sm:w-80">
-            <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-success/15 text-success">
+            <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-success/15 text-green-text">
               <GraduationCap aria-hidden="true" className="size-5" />
             </span>
             <p className="m-0 text-sm font-medium leading-snug text-pioneer-heading">
@@ -346,7 +346,7 @@ function About() {
           <ul className="m-0 mt-7 grid list-none grid-cols-2 gap-3 p-0">
             {["Critical thinking", "Creativity", "Leadership", "Adaptability"].map((value) => (
               <li key={value} className="flex items-center gap-2.5 rounded-xl border border-pioneer-border bg-card px-4 py-3 text-sm font-medium text-pioneer-heading">
-                <Sparkles aria-hidden="true" className="size-4 shrink-0 text-success" />
+                <Sparkles aria-hidden="true" className="size-4 shrink-0 text-green-text" />
                 {value}
               </li>
             ))}
@@ -407,9 +407,11 @@ function Pathways() {
               href={href}
               className="group relative flex min-h-60 flex-col overflow-hidden rounded-2xl border border-pioneer-border bg-card p-7 no-underline transition-[border-color,box-shadow] duration-200 hover:border-primary/30 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span aria-hidden="true" className="absolute right-6 top-5 text-6xl font-bold leading-none text-primary/[0.07]">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+              <span
+                aria-hidden="true"
+                data-index={String(index + 1).padStart(2, "0")}
+                className="pathway-index absolute right-6 top-5 text-6xl font-bold leading-none text-pioneer-brand/[0.07]"
+              />
               <span className="inline-flex size-11 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                 <Icon aria-hidden="true" className="size-5" />
               </span>
@@ -451,7 +453,7 @@ function Intakes() {
                 <div className="min-w-0 flex-1">
                   <h3 className="m-0 text-lg font-semibold leading-snug text-pioneer-heading">{intake.title}</h3>
                   <p className="m-0 mt-1.5 flex items-start gap-1.5 text-sm text-pioneer-text">
-                    <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />
+                    <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-green-text" />
                     {intake.location}
                   </p>
                 </div>

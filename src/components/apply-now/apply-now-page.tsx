@@ -241,7 +241,7 @@ export default function ApplyNowPage() {
               <ul className="m-0 flex list-none flex-col gap-3 p-0">
                 {programmes.map((programme) => (
                   <li key={programme} className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 px-4 py-3">
-                    <GraduationCap aria-hidden="true" className="size-5 shrink-0 text-success" />
+                    <GraduationCap aria-hidden="true" className="size-5 shrink-0 text-green-text" />
                     <span className="text-sm font-medium">{programme}</span>
                   </li>
                 ))}
@@ -253,7 +253,7 @@ export default function ApplyNowPage() {
             <p className="m-0 mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-white/75">Registration closes in</p>
             <Countdown />
             <div className="mt-6 flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-4">
-              <Clock3 aria-hidden="true" className="size-5 shrink-0 text-success" />
+              <Clock3 aria-hidden="true" className="size-5 shrink-0 text-green-text" />
               <p className="m-0 text-sm text-white/90">Register now and secure your place for the next intake.</p>
             </div>
           </div>
@@ -381,7 +381,7 @@ export default function ApplyNowPage() {
                   {isSubmitting ? "Submitting…" : "Submit application"}
                 </Button>
                 <p className="m-0 inline-flex items-center gap-2 text-xs text-muted-foreground">
-                  <CheckCircle2 aria-hidden="true" className="size-4 text-success" />
+                  <CheckCircle2 aria-hidden="true" className="size-4 text-green-text" />
                   Your details will be reviewed by our admissions team.
                 </p>
               </div>

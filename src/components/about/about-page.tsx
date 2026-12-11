@@ -216,7 +216,7 @@ function DiscoverSection() {
     <section className="bg-muted px-4 py-12 sm:px-8 sm:py-20" aria-labelledby="discover-heading">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-col items-start gap-3 sm:mb-10">
-          <p className="m-0 inline-flex items-center rounded-full bg-success/15 px-3 py-1 text-xs font-semibold text-success">
+          <p className="m-0 inline-flex items-center rounded-full bg-success/15 px-3 py-1 text-xs font-semibold text-green-text">
             Explore Pioneer
           </p>
           <h2

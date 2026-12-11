@@ -68,7 +68,7 @@ const moreCampusLife: Array<{
 
 const iconTone = {
   blue: "bg-primary/10 text-pioneer-brand group-hover:bg-primary group-hover:text-primary-foreground",
-  green: "bg-success/15 text-success group-hover:bg-success group-hover:text-success-foreground",
+  green: "bg-success/15 text-green-text group-hover:bg-success group-hover:text-success-foreground",
 } as const;
 
 function HousingHero() {
@@ -76,7 +76,7 @@ function HousingHero() {
     <section className="bg-muted px-4 py-10 sm:px-8 sm:py-16" aria-labelledby="housing-heading">
       <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[1fr_1.1fr] lg:gap-12">
         <div className="flex flex-col items-start">
-          <Badge variant="secondary" className="home-reveal mb-4 gap-2 bg-background px-3 py-1 text-xs font-semibold text-success shadow-sm">
+          <Badge variant="secondary" className="home-reveal mb-4 gap-2 bg-background px-3 py-1 text-xs font-semibold text-green-text shadow-sm">
             <span className="relative flex size-1.5" aria-hidden="true">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60 motion-reduce:animate-none" />
               <span className="relative inline-flex size-1.5 rounded-full bg-success" />
@@ -147,7 +147,7 @@ function LivingOnCampus() {
                 key={item}
                 className="mv-reveal group flex items-center gap-3 rounded-full bg-muted px-4 py-3 text-sm leading-snug text-pioneer-text transition-all duration-300 hover:translate-x-1 hover:bg-primary/10 motion-reduce:transition-none motion-reduce:hover:translate-x-0"
               >
-                <CheckCircle2 aria-hidden="true" className="size-4 shrink-0 text-success" />
+                <CheckCircle2 aria-hidden="true" className="size-4 shrink-0 text-green-text" />
                 <span>{item}</span>
               </li>
             ))}
@@ -187,7 +187,7 @@ function MoreCampusLife() {
     <section className="bg-muted px-4 py-12 sm:px-8 sm:py-20" aria-labelledby="more-campus-life-heading">
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 flex flex-col items-start gap-3">
-          <Badge variant="secondary" className="bg-success/15 text-success">
+          <Badge variant="secondary" className="bg-success/15 text-green-text">
             More on Campus Life
           </Badge>
           <h2

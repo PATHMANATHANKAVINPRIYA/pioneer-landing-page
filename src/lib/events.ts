@@ -27,8 +27,8 @@ export type CampusEvent = {
 export const events: CampusEvent[] = [];
 
 export const CATEGORY: Record<Category, { label: string; badge: string }> = {
-  talk: { label: "Talks & Workshops", badge: "bg-primary/10 text-primary" },
-  gathering: { label: "Student & Staff Gatherings", badge: "bg-success/15 text-success" },
+  talk: { label: "Talks & Workshops", badge: "bg-primary/10 text-pioneer-brand" },
+  gathering: { label: "Student & Staff Gatherings", badge: "bg-success/15 text-green-text" },
   milestone: { label: "Annual Milestones", badge: "bg-pioneer-to/10 text-pioneer-to" },
 };
 

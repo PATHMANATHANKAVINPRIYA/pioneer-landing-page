@@ -55,12 +55,12 @@ const optionalMaterials = [
 type Tone = "blue" | "green";
 const tone = (i: number): Tone => (i % 2 === 0 ? "blue" : "green");
 
-const TEXT: Record<Tone, string> = { blue: "text-primary", green: "text-success" };
+const TEXT: Record<Tone, string> = { blue: "text-pioneer-brand", green: "text-green-text" };
 const SOLID: Record<Tone, string> = { blue: "bg-primary text-primary-foreground", green: "bg-success text-success-foreground" };
 const DOT: Record<Tone, string> = { blue: "bg-primary", green: "bg-success" };
 const PILL: Record<Tone, string> = {
-  blue: "border-primary/40 bg-primary/10 text-primary",
-  green: "border-success/40 bg-success/15 text-success",
+  blue: "border-primary/40 bg-primary/10 text-pioneer-brand",
+  green: "border-success/40 bg-success/15 text-green-text",
 };
 const STEPS_BARS: Record<Tone, string[]> = {
   blue: ["bg-primary/10", "bg-primary/15", "bg-primary/25", "bg-primary", "bg-primary/80"],
@@ -94,7 +94,7 @@ function AccentBars() {
 function SectionHead({ kicker, id, title, text }: { kicker: string; id: string; title: string; text?: string }) {
   return (
     <div className="max-w-3xl">
-      <Badge variant="secondary" className="bg-success/15 text-success">{kicker}</Badge>
+      <Badge variant="secondary" className="bg-success/15 text-green-text">{kicker}</Badge>
       <h2
         id={id}
         className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
@@ -167,7 +167,7 @@ export default function AdmissionsOverviewPage() {
       <section className="border-t border-pioneer-border bg-muted px-4 py-12 sm:px-8 sm:py-16" aria-labelledby="future-starts-heading">
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
           <div>
-            <Badge variant="secondary" className="bg-success/15 text-success">Admissions</Badge>
+            <Badge variant="secondary" className="bg-success/15 text-green-text">Admissions</Badge>
             <h2
               id="future-starts-heading"
               className="mb-0 mt-4 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl"
@@ -272,7 +272,7 @@ export default function AdmissionsOverviewPage() {
                       {index === 2 && (
                         <span
                           aria-hidden="true"
-                          className="hidden justify-self-end lg:col-start-3 lg:flex lg:size-6 lg:items-center lg:justify-center lg:self-center lg:justify-self-center lg:rounded-full lg:bg-primary/10 lg:text-primary"
+                          className="hidden justify-self-end lg:col-start-3 lg:flex lg:size-6 lg:items-center lg:justify-center lg:self-center lg:justify-self-center lg:rounded-full lg:bg-primary/10 lg:text-pioneer-brand"
                         >
                           <ChevronDown className="size-3.5" />
                         </span>
@@ -290,7 +290,7 @@ export default function AdmissionsOverviewPage() {
       <section className="bg-background px-4 py-12 sm:px-8 sm:py-20" aria-labelledby="deadlines-heading">
         <div className="mx-auto max-w-6xl">
           <div className="flex items-center gap-3">
-            <span className="inline-flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <span className="inline-flex size-9 items-center justify-center rounded-lg bg-primary/10 text-pioneer-brand">
               <CalendarDays aria-hidden="true" className="size-4" />
             </span>
             <h2
@@ -358,14 +358,14 @@ export default function AdmissionsOverviewPage() {
         <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
           <Card className="gap-0 border-pioneer-border py-0 shadow-sm">
             <CardContent className="p-6 sm:p-8">
-              <p className="m-0 text-[11px] font-semibold uppercase tracking-wider text-success">Application Requirements</p>
+              <p className="m-0 text-[11px] font-semibold uppercase tracking-wider text-green-text">Application Requirements</p>
               <h2 className="mb-0 mt-2 text-2xl font-bold leading-tight text-pioneer-heading text-balance sm:text-3xl">
                 Required Materials
               </h2>
               <ul className="m-0 mt-5 flex list-none flex-col gap-3 p-0">
                 {requiredMaterials.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-pioneer-text">
-                    <CircleCheckBig aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />
+                    <CircleCheckBig aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-green-text" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -375,14 +375,14 @@ export default function AdmissionsOverviewPage() {
 
           <Card className="gap-0 border-pioneer-border py-0 shadow-sm">
             <CardContent className="p-6 sm:p-8">
-              <p className="m-0 text-[11px] font-semibold uppercase tracking-wider text-primary">Application Requirements</p>
+              <p className="m-0 text-[11px] font-semibold uppercase tracking-wider text-pioneer-brand">Application Requirements</p>
               <h2 className="mb-0 mt-2 text-2xl font-bold leading-tight text-pioneer-heading text-balance sm:text-3xl">
                 Optional Materials
               </h2>
               <ul className="m-0 mt-5 flex list-none flex-col gap-3 p-0">
                 {optionalMaterials.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-pioneer-text">
-                    <CircleCheckBig aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <CircleCheckBig aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-pioneer-brand" />
                     <span>{item}</span>
                   </li>
                 ))}

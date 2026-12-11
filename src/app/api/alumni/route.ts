@@ -6,8 +6,7 @@ export async function POST(request: Request) {
   const toEmail = process.env.CONTACT_TO_EMAIL || "info@pioneereducations.com";
   const fromEmail =
     process.env.ALUMNI_FROM_EMAIL ||
-    process.env.CONTACT_FROM_EMAIL ||
-    "Pioneer International Campus <Contact@pioneeredu.lk>";
+    "Pioneer International Campus <Alumni@pioneeredu.lk>";
 
   if (!apiKey) {
     return Response.json({ error: "Email service is not configured." }, { status: 500 });

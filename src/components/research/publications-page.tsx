@@ -11,8 +11,8 @@ const highlights = [
 ] as const;
 
 const TONES = {
-  blue: { border: "border-t-primary", chip: "bg-primary/10 text-primary" },
-  green: { border: "border-t-success", chip: "bg-success/10 text-success" },
+  blue: { border: "border-t-primary", chip: "bg-primary/10 text-pioneer-brand" },
+  green: { border: "border-t-success", chip: "bg-success/10 text-green-text" },
 };
 
 export default function PublicationsPage() {
@@ -61,7 +61,7 @@ export default function PublicationsPage() {
       <section className="bg-background px-4 py-12 sm:px-8 sm:py-20" aria-labelledby="publications-highlights-heading">
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div>
-            <Badge variant="secondary" className="bg-success/15 text-success">
+            <Badge variant="secondary" className="bg-success/15 text-green-text">
               Academic Insights &amp; Discoveries
             </Badge>
             <h2

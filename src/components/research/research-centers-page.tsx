@@ -29,8 +29,8 @@ const related = [
 ] as const;
 
 const CHIP = {
-  blue: "bg-primary/10 text-primary",
-  green: "bg-success/10 text-success",
+  blue: "bg-primary/10 text-pioneer-brand",
+  green: "bg-success/10 text-green-text",
 };
 
 export default function ResearchCentersPage() {
@@ -78,7 +78,7 @@ export default function ResearchCentersPage() {
       {/* Overview */}
       <section className="border-t border-pioneer-border bg-muted px-4 py-12 sm:px-8 sm:py-20" aria-labelledby="centers-overview-heading">
         <div className="mx-auto max-w-6xl">
-          <Badge variant="secondary" className="bg-success/15 text-success">
+          <Badge variant="secondary" className="bg-success/15 text-green-text">
             200+ Innovation &amp; Research Hubs
           </Badge>
           <h2
@@ -125,7 +125,7 @@ export default function ResearchCentersPage() {
                   href={href}
                   className="group flex h-full items-center gap-3 rounded-2xl border border-pioneer-border bg-card p-4 no-underline shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"
                 >
-                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-pioneer-brand">
                     <Icon aria-hidden="true" className="size-4" />
                   </span>
                   <span className="flex-1 text-sm font-semibold text-pioneer-heading">{title}</span>

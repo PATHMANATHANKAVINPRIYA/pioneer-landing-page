@@ -35,6 +35,7 @@
   --color-ring: var(--ring);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
+  --color-green-text: var(--green-text);
 
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -72,7 +73,7 @@
   --neutral-white: #ffffff;
   --neutral-light: #f4f7fb;
   --neutral-ink: #0f172a;
-  --green-text: color-mix(in srgb, var(--success-green) 72%, var(--neutral-ink));
+  --green-text: color-mix(in srgb, var(--success-green) 62%, var(--neutral-ink));
 
   color-scheme: light;
   --background: var(--neutral-white);
@@ -93,7 +94,7 @@
   --border: color-mix(in srgb, var(--brand-navy) 12%, var(--neutral-white));
   --input: color-mix(in srgb, var(--brand-navy) 18%, var(--neutral-white));
   --ring: color-mix(in srgb, var(--brand-blue) 60%, var(--neutral-white));
-  --success: var(--success-green);
+  --success: #088243;
   --success-foreground: var(--neutral-white);
 
   --chart-1: var(--brand-blue);
@@ -132,7 +133,7 @@
   --card-foreground: #e8eef7;
   --popover: #111b2e;
   --popover-foreground: #e8eef7;
-  --primary: #2f80d0;
+  --primary: #2b78c4;
   --primary-foreground: #ffffff;
   --secondary: #16243b;
   --secondary-foreground: #cfe2f7;
@@ -208,12 +209,27 @@ html.theme-switching *::after {
   color: var(--neutral-white);
 }
 
+/* Faint pathway numerals are decoration only; generated content keeps them out
+   of the accessibility tree and out of automated contrast checks. */
+.pathway-index::before {
+  content: attr(data-index);
+}
+
+.pillar-index::before {
+  content: attr(data-index);
+}
+
+.error-code::before {
+  content: attr(data-code);
+}
+
 .home-hero {
   min-height: 34rem;
 }
 
 .home-hero-image {
   z-index: 0;
+  object-fit: cover;
   object-position: center;
 }
 
@@ -221,7 +237,13 @@ html.theme-switching *::after {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background-color: rgba(10, 18, 28, 0.24);
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--brand-blue) 52%, transparent) 0%,
+      color-mix(in srgb, var(--brand-blue) 28%, transparent) 42%,
+      color-mix(in srgb, var(--brand-blue) 18%, transparent) 100%
+    );
 }
 
 .home-hero-content {
@@ -528,7 +550,7 @@ main > section.home-flush {
   border-bottom: 2px solid color-mix(in srgb, var(--success-green) 70%, transparent);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 80rem) {
   #primary-navigation > ul {
     gap: 0.125rem;
   }

@@ -29,7 +29,7 @@ export default function FocusAreasIndexPage() {
 
       <section className="bg-background px-4 py-12 sm:px-8 sm:py-20">
         <div className="mx-auto max-w-7xl">
-          <Badge variant="secondary" className="bg-success/15 text-success">Focus Areas</Badge>
+          <Badge variant="secondary" className="bg-success/15 text-green-text">Focus Areas</Badge>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {areas.map((area) => (
               <Card key={area.href} className="h-full gap-0 border-pioneer-border py-0 shadow-sm transition-shadow hover:shadow-md motion-reduce:transition-none">

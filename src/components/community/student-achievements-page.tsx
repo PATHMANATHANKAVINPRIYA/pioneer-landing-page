@@ -22,7 +22,7 @@ export default function StudentAchievementsPage() {
                 Celebrating the talent, dedication, and achievements that set our students apart.
               </p>
             </div>
-            <Badge variant="secondary" className="w-fit bg-success/15 text-success">Pioneer Pride</Badge>
+            <Badge variant="secondary" className="w-fit bg-success/15 text-green-text">Pioneer Pride</Badge>
           </div>
         </div>
       </section>
