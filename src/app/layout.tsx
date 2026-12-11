@@ -45,13 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <Toaster />
         </ThemeProvider>
-        {process.env.NEXT_PUBLIC_CHATBOT_URL ? (
-          <Script
-            src={`${process.env.NEXT_PUBLIC_CHATBOT_URL}/embed.js`}
-            data-vendor-id="vendor_123"
-            strategy="lazyOnload"
-          />
-        ) : null}
+        <script src="https://chatbot-user-ten.vercel.app/embed.js" data-vendor-id="80eac621-018d-4415-b216-b564d0564c44" defer></script>
       </body>
     </html>
   );
