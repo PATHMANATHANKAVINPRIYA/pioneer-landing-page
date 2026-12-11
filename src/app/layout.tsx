@@ -5,6 +5,7 @@ import "./globals.css";
 import Header from "@/components/navigations/Header";
 import Footer from "@/components/navigations/Footer";
 import ThemeProvider from "@/components/ThemeProvider";
+import PageLoader from "@/components/page-loader";
 import ScrollToTop from "@/components/scroll-to-top";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -34,10 +35,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <script
           // Set the palette before the page paints so dark-mode reloads don't flash light.
+          // Also arm the reload splash before first paint; it stays out of the way
+          // for reduced-motion readers and when JavaScript is unavailable.
           dangerouslySetInnerHTML={{
-            __html: `try{var s=localStorage.getItem("theme");var d=s==="dark"||((!s||s==="system")&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){}`,
+            __html: `try{var s=localStorage.getItem("theme");var d=s==="dark"||((!s||s==="system")&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("page-loading");}}catch(e){}`,
           }}
         />
+        <PageLoader />
         <ThemeProvider>
           <ScrollToTop />
           <Header />
