@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Clock3, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
+import { ArrowRight, Clock3, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,30 @@ import { SimpleSelect } from "@/components/ui/simple-select";
 import { Textarea } from "@/components/ui/textarea";
 import { focusFirstError, validateAndSubmit } from "@/lib/submit-form";
 import { CONTACT_INQUIRY_TYPES, contactSchema, type FieldErrors } from "@/lib/validations";
+
+const branches = [
+  {
+    name: "Kandy (Main Campus)",
+    status: "Main Campus",
+    description:
+      "Our main campus in Kandy, offering programmes and student support in a vibrant learning environment.",
+    address: "333/1 William Gopallawa Mawatha, Kandy, Sri Lanka",
+    phone: "+94 77 778 4784",
+    phoneHref: "tel:+94777784784",
+    mapHref:
+      "https://www.google.com/maps/search/?api=1&query=333%2F1+William+Gopallawa+Mawatha%2C+Kandy%2C+Sri+Lanka",
+  },
+  {
+    name: "Hatton Branch",
+    status: "Now Open",
+    description:
+      "Now open in Hatton with physical classes and diploma programmes. Applications are now open.",
+    address: "No. 86/14, Dunbar Road, Hatton",
+    phone: "077 2020 504",
+    phoneHref: "tel:+94772020504",
+    mapHref: "https://www.google.com/maps/search/?api=1&query=No.+86%2F14%2C+Dunbar+Road%2C+Hatton",
+  },
+] as const;
 
 type FormState = {
   firstName: string;
@@ -87,7 +111,64 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-background px-4 py-12 sm:px-8 sm:py-20">
+      <section className="bg-background px-4 py-12 sm:px-8 sm:py-16">
+        <div id="branches" className="mx-auto mt-0 max-w-7xl scroll-mt-28">
+          <div className="max-w-2xl">
+            <p className="home-kicker m-0 mb-3">Branch Network</p>
+            <h2 className="m-0 text-2xl font-bold leading-tight text-pioneer-heading text-balance sm:text-3xl">
+              Our Branch Network
+            </h2>
+            <p className="mb-0 mt-3 text-sm leading-relaxed text-pioneer-text text-pretty sm:text-base">
+              Visit our main campus in Kandy or our Hatton branch.
+            </p>
+          </div>
+
+          <div className="mt-6 grid gap-6 lg:grid-cols-2">
+            {branches.map((branch) => (
+              <Card key={branch.name} className="gap-0 border-pioneer-border py-0 shadow-sm">
+                <CardContent className="flex h-full flex-col p-6">
+                  <Badge
+                    variant="secondary"
+                    className={branch.status === "Main Campus" ? "w-fit bg-primary/10 text-pioneer-brand" : "w-fit bg-success/15 text-green-text"}
+                  >
+                    {branch.status}
+                  </Badge>
+                  <h3 className="mt-4 mb-0 text-xl font-bold text-pioneer-heading">{branch.name}</h3>
+                  <p className="mb-0 mt-3 text-sm leading-relaxed text-pioneer-text text-pretty">{branch.description}</p>
+
+                  <div className="mt-5 space-y-3 text-sm text-pioneer-text">
+                    <p className="m-0 flex items-start gap-3">
+                      <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-pioneer-brand" />
+                      <span>{branch.address}</span>
+                    </p>
+                    <p className="m-0 flex items-center gap-3">
+                      <Phone aria-hidden="true" className="size-4 shrink-0 text-pioneer-brand" />
+                      <a href={branch.phoneHref} className="text-pioneer-text no-underline hover:text-pioneer-brand">
+                        {branch.phone}
+                      </a>
+                    </p>
+                  </div>
+
+                  <div className="mt-6">
+                    <a
+                      href={branch.mapHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-pioneer-brand no-underline hover:underline"
+                    >
+                      Get directions
+                      <ArrowRight aria-hidden="true" className="size-4" />
+                    </a>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+      </section>
+
+      <section className="bg-muted px-4 py-12 sm:px-8 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="space-y-5">
             <Card className="gap-0 border-pioneer-border py-0 shadow-sm">

@@ -20,6 +20,8 @@ export type LeadershipRole = {
   role: string;
   group: LeadershipRoleGroup;
   responsibility: string;
+  /** Display name for the role holder. Use a real confirmed name; keep "To be announced" when not confirmed. */
+  name?: string;
 };
 
 export type StudentOrganization = {
@@ -38,50 +40,40 @@ export type StudentOrganization = {
   membershipNotes: string[];
 };
 
-export const organizationLeadershipRoles: LeadershipRole[] = [
-  {
-    role: "President",
-    group: "Executive",
-    responsibility: "Leads the organization, represents members, and guides the annual plan.",
-  },
-  {
-    role: "Vice President",
-    group: "Executive",
-    responsibility: "Supports the President and oversees delivery of key initiatives.",
-  },
-  {
-    role: "Secretary",
-    group: "Executive",
-    responsibility: "Maintains records, meeting notes, and official communication.",
-  },
-  {
-    role: "Assistant Secretary",
-    group: "Executive",
-    responsibility: "Assists with documentation and coordination across activities.",
-  },
-  {
-    role: "Treasurer",
-    group: "Executive",
-    responsibility: "Tracks budgets, expenses, and transparent use of organization funds.",
-  },
-  {
-    role: "Committee Members",
-    group: "Committee",
-    responsibility: "Support planning and help run programmes, events, and initiatives.",
-  },
-  {
-    role: "Coordinators",
-    group: "Coordination",
-    responsibility: "Coordinate specific activities, communications, or project areas.",
-  },
-  {
-    role: "General Members",
-    group: "Membership",
-    responsibility: "Participate in meetings, events, and community activities.",
-  },
-];
-
-const sharedLeadershipRoles = organizationLeadershipRoles;
+function roles(names: Partial<Record<string, string>> = {}): LeadershipRole[] {
+  return [
+    {
+      role: "President",
+      group: "Executive",
+      responsibility: "Leads the organization, represents members, and guides the annual plan.",
+      name: names.President ?? "To be announced",
+    },
+    {
+      role: "Vice President",
+      group: "Executive",
+      responsibility: "Supports the President and oversees delivery of key initiatives.",
+      name: names["Vice President"] ?? "To be announced",
+    },
+    {
+      role: "Secretary",
+      group: "Executive",
+      responsibility: "Maintains records, meeting notes, and official communication.",
+      name: names.Secretary ?? "To be announced",
+    },
+    {
+      role: "Assistant Secretary",
+      group: "Executive",
+      responsibility: "Assists with documentation and coordination across activities.",
+      name: names["Assistant Secretary"] ?? "To be announced",
+    },
+    {
+      role: "Treasurer",
+      group: "Executive",
+      responsibility: "Tracks budgets, expenses, and transparent use of organization funds.",
+      name: names.Treasurer ?? "To be announced",
+    },
+  ];
+}
 
 export const studentOrganizations: StudentOrganization[] = [
   {
@@ -98,7 +90,13 @@ export const studentOrganizations: StudentOrganization[] = [
     whoCanJoin: "Open to Pioneer students interested in IT, computing, and digital skills.",
     meetingCadence: "Regular meetings and activity sessions during the academic term.",
     academicYear: "2025 / 2026 Academic Year",
-    leadershipRoles: sharedLeadershipRoles,
+    leadershipRoles: roles({
+      President: "Mohammad Rauf",
+      "Vice President": "Ahammed M.",
+      Secretary: "Chandi Malwis",
+      "Assistant Secretary": "Puwana",
+      Treasurer: "Chamil T. Gamage",
+    }),
     membershipNotes: [
       "Membership is open to interested students through the campus student activities process.",
       "Leadership positions are appointed for the stated academic year and reviewed by authorized staff.",
@@ -119,7 +117,13 @@ export const studentOrganizations: StudentOrganization[] = [
     whoCanJoin: "Open to Pioneer students interested in business, leadership, and entrepreneurship.",
     meetingCadence: "Regular meetings and activity sessions during the academic term.",
     academicYear: "2025 / 2026 Academic Year",
-    leadershipRoles: sharedLeadershipRoles,
+    leadershipRoles: roles({
+      President: "Pandula Hasitha",
+      "Vice President": "Lasanthi Bandara",
+      Secretary: "Sawani Ranasinghe",
+      "Assistant Secretary": "Sachin Samalka",
+      Treasurer: "Akeetha Hansini",
+    }),
     membershipNotes: [
       "Membership is open to interested students through the campus student activities process.",
       "Leadership positions are appointed for the stated academic year and reviewed by authorized staff.",
@@ -140,7 +144,11 @@ export const studentOrganizations: StudentOrganization[] = [
     whoCanJoin: "Open to Pioneer students who want to strengthen English and communication skills.",
     meetingCadence: "Regular meetings and activity sessions during the academic term.",
     academicYear: "2025 / 2026 Academic Year",
-    leadershipRoles: sharedLeadershipRoles,
+    leadershipRoles: roles({
+      President: "Dilip Liyanaarachchi",
+      "Vice President": "Yasiru D. Fernando",
+      Secretary: "C. C. B. Gamage",
+    }),
     membershipNotes: [
       "Membership is open to interested students through the campus student activities process.",
       "Leadership positions are appointed for the stated academic year and reviewed by authorized staff.",
@@ -161,7 +169,7 @@ export const studentOrganizations: StudentOrganization[] = [
     whoCanJoin: "Open to Pioneer students interested in sports, fitness, and recreation.",
     meetingCadence: "Regular meetings and activity sessions during the academic term.",
     academicYear: "2025 / 2026 Academic Year",
-    leadershipRoles: sharedLeadershipRoles,
+    leadershipRoles: roles(),
     membershipNotes: [
       "Membership is open to interested students through the campus student activities process.",
       "Leadership positions are appointed for the stated academic year and reviewed by authorized staff.",
@@ -182,7 +190,7 @@ export const studentOrganizations: StudentOrganization[] = [
     whoCanJoin: "Open to Pioneer students who want to contribute through community service.",
     meetingCadence: "Regular meetings and activity sessions during the academic term.",
     academicYear: "2025 / 2026 Academic Year",
-    leadershipRoles: sharedLeadershipRoles,
+    leadershipRoles: roles(),
     membershipNotes: [
       "Membership is open to interested students through the campus student activities process.",
       "Leadership positions are appointed for the stated academic year and reviewed by authorized staff.",
@@ -203,7 +211,7 @@ export const studentOrganizations: StudentOrganization[] = [
     whoCanJoin: "Open to Pioneer students interested in HR, management, and workplace skills.",
     meetingCadence: "Regular meetings and activity sessions during the academic term.",
     academicYear: "2025 / 2026 Academic Year",
-    leadershipRoles: sharedLeadershipRoles,
+    leadershipRoles: roles(),
     membershipNotes: [
       "Membership is open to interested students through the campus student activities process.",
       "Leadership positions are appointed for the stated academic year and reviewed by authorized staff.",

@@ -38,11 +38,13 @@ const toneStyles = {
 
 function HierarchyNode({
   role,
+  name,
   responsibility,
   styles,
   highlight = false,
 }: {
   role: string;
+  name?: string;
   responsibility: string;
   styles: (typeof toneStyles)[OrganizationTone];
   highlight?: boolean;
@@ -51,19 +53,17 @@ function HierarchyNode({
     <div
       className={`relative w-full rounded-2xl border p-4 shadow-sm ${highlight ? styles.nodeTop : styles.node}`}
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-start gap-3">
-          <span className={`mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full ${styles.icon}`}>
-            <UserRound aria-hidden="true" className="size-4" />
-          </span>
-          <div>
-            <p className="m-0 text-sm font-semibold leading-snug text-pioneer-heading sm:text-base">{role}</p>
-            <p className="m-0 mt-1 text-xs leading-relaxed text-pioneer-muted">{responsibility}</p>
-          </div>
-        </div>
-        <span className={`inline-flex shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-medium ${styles.badge}`}>
-          Open
+      <div className="flex items-start gap-3">
+        <span className={`mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full ${styles.icon}`}>
+          <UserRound aria-hidden="true" className="size-4" />
         </span>
+        <div className="min-w-0">
+          <p className="m-0 text-[11px] font-semibold uppercase tracking-[0.12em] text-pioneer-muted">{role}</p>
+          <p className="m-0 mt-1 text-sm font-semibold leading-snug text-pioneer-heading sm:text-base">
+            {name || "To be announced"}
+          </p>
+          <p className="m-0 mt-1 text-xs leading-relaxed text-pioneer-muted">{responsibility}</p>
+        </div>
       </div>
     </div>
   );
@@ -91,9 +91,6 @@ export default function OrganizationDetailPage({
   const byRole = (role: string) => organization.leadershipRoles.find((r) => r.role === role);
   const president = byRole("President");
   const executives = ["Vice President", "Secretary", "Assistant Secretary", "Treasurer"]
-    .map(byRole)
-    .filter((r): r is NonNullable<typeof r> => Boolean(r));
-  const support = ["Committee Members", "Coordinators", "General Members"]
     .map(byRole)
     .filter((r): r is NonNullable<typeof r> => Boolean(r));
 
@@ -228,12 +225,12 @@ export default function OrganizationDetailPage({
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-3xl">
-              <p className="home-kicker m-0 mb-3">Leadership &amp; membership</p>
+              <p className="home-kicker m-0 mb-3">Leadership hierarchy</p>
               <h2 id="leadership-heading" className="m-0 text-3xl font-bold leading-tight text-pioneer-heading text-balance sm:text-4xl">
-                Organization leadership structure
+                Organization leadership
               </h2>
               <p className="mb-0 mt-4 text-base leading-relaxed text-pioneer-text text-pretty">
-                Each Pioneer student organization follows a clear leadership structure. Role holders and membership records are appointed and maintained by authorized campus staff for the current academic year.
+                Key leadership roles for the current academic year. Names are updated by the campus office when appointments are confirmed.
               </p>
             </div>
             <Badge variant="secondary" className={styles.pill}>
@@ -245,9 +242,10 @@ export default function OrganizationDetailPage({
             {/* Top: President */}
             {president ? (
               <div className="mx-auto max-w-md">
-                <LevelLabel label="Executive lead" />
+                <LevelLabel label="President" />
                 <HierarchyNode
                   role={president.role}
+                  name={president.name}
                   responsibility={president.responsibility}
                   styles={styles}
                   highlight
@@ -273,43 +271,18 @@ export default function OrganizationDetailPage({
                     {executives.map((role) => (
                       <div key={role.role} className="flex flex-col items-center">
                         <div className={`mb-0 h-4 w-px lg:hidden ${styles.line}`} aria-hidden="true" />
-                        <HierarchyNode role={role.role} responsibility={role.responsibility} styles={styles} />
+                        <HierarchyNode
+                          role={role.role}
+                          name={role.name}
+                          responsibility={role.responsibility}
+                          styles={styles}
+                        />
                       </div>
                     ))}
                   </div>
                 </div>
               </>
             ) : null}
-
-            {/* Support / members */}
-            {support.length > 0 ? (
-              <>
-                <ConnectorDown styles={styles} />
-                <div className="mx-auto hidden h-px w-full max-w-3xl lg:block" aria-hidden="true">
-                  <div className={`h-px w-full ${styles.line}`} />
-                </div>
-                <div className="mx-auto max-w-5xl">
-                  <div className="hidden justify-around lg:flex" aria-hidden="true">
-                    {support.map((role) => (
-                      <div key={role.role} className={`h-6 w-px ${styles.line}`} />
-                    ))}
-                  </div>
-                  <LevelLabel label="Committee & membership" />
-                  <div className="grid gap-4 md:grid-cols-3">
-                    {support.map((role) => (
-                      <div key={role.role} className="flex flex-col items-center">
-                        <div className={`mb-0 h-4 w-px lg:hidden ${styles.line}`} aria-hidden="true" />
-                        <HierarchyNode role={role.role} responsibility={role.responsibility} styles={styles} />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </>
-            ) : null}
-
-            <p className="m-0 mt-6 text-center text-xs leading-relaxed text-pioneer-muted">
-              Appointments and member records for every role are managed by authorized campus staff for the stated academic year.
-            </p>
           </div>
 
           <Card className={`mt-8 gap-0 py-0 shadow-sm ${styles.soft}`}>

@@ -13,8 +13,8 @@ const FOOTER_GROUPS = [
       ["Our History & Heritage", "/about/history-and-heritage"],
       ["Rankings & Accreditations", "/about/rankings-and-accreditations"],
       ["Qualifications", "/qualifications"],
-      ["Branches", "/branches"],
       ["Campus Life", "/campus-life"],
+      ["Branch Network", "/contact#branches"],
     ],
   },
   {

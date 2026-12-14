@@ -67,7 +67,7 @@ const discover: Array<{
   {
     title: "Our Branches",
     description: "Visit our main campus in Kandy or our new Hatton branch.",
-    href: "/branches",
+    href: "/contact#branches",
     Icon: Users,
   },
   {
