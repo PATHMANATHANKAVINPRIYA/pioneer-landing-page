@@ -72,7 +72,7 @@ export default function QualificationDetailLayout({
     .slice(0, 5);
 
   return (
-    <main>
+    <main id="main-content">
       <section className="bg-muted px-4 py-8 sm:px-8 sm:py-12">
         <div className="mx-auto max-w-7xl">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm font-medium text-muted-foreground">

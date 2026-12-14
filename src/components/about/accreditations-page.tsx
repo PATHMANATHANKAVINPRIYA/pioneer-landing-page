@@ -265,7 +265,7 @@ function AccreditationCta() {
 
 export default function AccreditationsPage() {
   return (
-    <main>
+    <main id="main-content">
       <AccreditationHero />
       <RegistrationSection />
       <BenchmarksSection />

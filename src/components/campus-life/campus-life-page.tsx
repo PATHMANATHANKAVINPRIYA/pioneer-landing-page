@@ -294,7 +294,7 @@ function CampusFacilities() {
 
 export default function CampusLifePage() {
   return (
-    <main>
+    <main id="main-content">
       <Hero />
       <StatsBand />
       <WhereLearningMeetsLiving />

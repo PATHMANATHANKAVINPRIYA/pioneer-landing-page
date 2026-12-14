@@ -59,7 +59,7 @@ function EventTile({ event }: { event: CampusEvent }) {
               aria-hidden="true"
             >
               <span className="text-lg font-bold leading-none">{start.getDate()}</span>
-              <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider">
+              <span className="mt-0.5 text-xs font-semibold uppercase tracking-wider">
                 {start.toLocaleDateString("en-GB", { month: "short" })}
               </span>
             </div>
@@ -132,10 +132,10 @@ export default function NewsPage() {
     chipTone(id) === "blue" ? "bg-success/15 text-green-text" : "bg-primary/10 text-pioneer-brand";
 
   return (
-    <main>
+    <main id="main-content">
       {/* Hero */}
       <section
-        className="border-b border-pioneer-border bg-gradient-to-br from-secondary via-muted to-background px-4 py-10 sm:px-8 sm:py-14"
+        className="border-b border-pioneer-border bg-muted px-4 py-10 sm:px-8 sm:py-14"
         aria-labelledby="news-heading"
       >
         <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-12">

@@ -224,7 +224,7 @@ export default function ApplyNowPage() {
   }
 
   return (
-    <main>
+    <main id="main-content">
       <section className="bg-brand-surface px-4 py-12 text-white sm:px-8 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-start">
           <div>

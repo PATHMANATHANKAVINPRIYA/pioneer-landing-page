@@ -205,7 +205,7 @@ function OrganizationsCta() {
 
 export default function StudentOrganizationsPage() {
   return (
-    <main>
+    <main id="main-content">
       <OrganizationsHero />
       <GetInvolved />
       <WhyGetInvolved />

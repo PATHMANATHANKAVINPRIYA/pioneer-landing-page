@@ -66,7 +66,7 @@ const highlights = [
 
 export default function StudentClubPage() {
   return (
-    <main>
+    <main id="main-content">
       <section className="pioneer-hero home-hero" aria-labelledby="student-club-heading">
         <Image
           src="/images/student-club-hero.jpg"
@@ -78,7 +78,7 @@ export default function StudentClubPage() {
         />
         <div className="home-hero-scrim" aria-hidden="true" />
         <div className="home-hero-content mx-auto flex w-full max-w-7xl flex-col items-start px-4 py-12 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-          <p className="home-hero-eyebrow home-reveal m-0 mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] backdrop-blur-sm sm:text-xs">
+          <p className="home-hero-eyebrow home-reveal m-0 mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] backdrop-blur-sm sm:text-xs">
             <span className="size-1.5 shrink-0 rounded-full bg-success" aria-hidden="true" />
             Community
           </p>

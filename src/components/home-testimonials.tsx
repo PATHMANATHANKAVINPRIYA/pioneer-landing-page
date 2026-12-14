@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { ChevronRight, Quote, Star } from "lucide-react";
 import testimonialsData from "@/data/testimonials.json";
 
@@ -155,8 +155,6 @@ export default function HomeTestimonials() {
 
   if (data.reviews.length === 0) return null;
 
-  const items = [...data.reviews, ...data.reviews];
-
   return (
     <section className="bg-background px-4 py-20 sm:px-8 sm:py-24" aria-labelledby="testimonials-heading">
       <div className="mx-auto max-w-7xl">
@@ -293,7 +291,7 @@ export default function HomeTestimonials() {
             href={data.googleReviewsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 text-sm font-semibold text-pioneer-brand no-underline hover:underline"
+            className="group inline-flex min-h-6 items-center gap-2 py-1 text-sm font-semibold text-pioneer-brand no-underline hover:underline"
           >
             Read Our Google Reviews
             <ChevronRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />

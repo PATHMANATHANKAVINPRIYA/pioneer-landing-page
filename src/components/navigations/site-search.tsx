@@ -175,11 +175,11 @@ export default function SiteSearch() {
         aria-label={`Search the site (${shortcutLabel})`}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="inline-flex min-h-7 items-center gap-1.5 rounded-full px-2 text-[11px] font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+        className="inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
       >
         <Search aria-hidden="true" className="size-3.5 shrink-0" />
         <span className="hidden lg:inline">Search</span>
-        <kbd className="hidden items-center rounded border border-white/25 px-1 py-0.5 text-[9px] font-semibold leading-none text-white/60 xl:inline-flex">
+        <kbd className="hidden items-center rounded border border-white/25 px-1 py-0.5 text-xs font-semibold leading-none text-white/60 xl:inline-flex">
           {shortcutLabel}
         </kbd>
       </button>
@@ -232,7 +232,7 @@ export default function SiteSearch() {
               <div className="max-h-[min(58vh,25rem)] overflow-y-auto overscroll-contain">
                 {!trimmedQuery ? (
                   <div className="p-3">
-                    <p className="px-1 pb-2 text-[11px] font-semibold text-muted-foreground">
+                    <p className="px-1 pb-2 text-xs font-semibold text-muted-foreground">
                       Popular searches
                     </p>
                     <div className="flex flex-wrap gap-1.5 px-1">
@@ -248,7 +248,7 @@ export default function SiteSearch() {
                       ))}
                     </div>
 
-                    <p className="mt-4 border-t border-border px-1 pb-2 pt-3 text-[11px] font-semibold text-muted-foreground">
+                    <p className="mt-4 border-t border-border px-1 pb-2 pt-3 text-xs font-semibold text-muted-foreground">
                       Quick links
                     </p>
                     <div className="grid gap-0.5 sm:grid-cols-2">
@@ -277,7 +277,7 @@ export default function SiteSearch() {
                           onMouseEnter={() => setActive(index)}
                           onClick={close}
                           className={cn(
-                            "flex items-center gap-3 rounded-xl px-3 py-2.5 no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring",
+                            "flex items-center gap-3 rounded-lg px-3 py-2.5 no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring",
                             isActive
                               ? "bg-secondary text-pioneer-brand"
                               : "text-popover-foreground hover:bg-muted",
@@ -285,11 +285,11 @@ export default function SiteSearch() {
                         >
                           <span className="min-w-0 flex-1">
                             <span className="block truncate text-sm font-medium">{entry.title}</span>
-                            <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">
+                            <span className="mt-0.5 block truncate text-xs text-muted-foreground">
                               {entry.description ?? entry.section}
                             </span>
                           </span>
-                          <span className="hidden shrink-0 text-[11px] font-medium text-muted-foreground sm:inline">
+                          <span className="hidden shrink-0 text-xs font-medium text-muted-foreground sm:inline">
                             {entry.section}
                           </span>
                         </Link>
@@ -323,25 +323,25 @@ export default function SiteSearch() {
                 )}
               </div>
 
-              <div className="hidden items-center justify-between gap-3 border-t border-border bg-muted/50 px-4 py-2.5 text-[11px] text-muted-foreground sm:flex">
+              <div className="hidden items-center justify-between gap-3 border-t border-border bg-muted/50 px-4 py-2.5 text-xs text-muted-foreground sm:flex">
                 <span className="flex items-center gap-3">
                   <span className="flex items-center gap-1">
-                    <kbd className="rounded border border-border bg-background px-1 py-0.5 font-sans text-[10px] font-semibold text-foreground">
+                    <kbd className="rounded border border-border bg-background px-1 py-0.5 font-sans text-xs font-semibold text-foreground">
                       ↑
                     </kbd>
-                    <kbd className="rounded border border-border bg-background px-1 py-0.5 font-sans text-[10px] font-semibold text-foreground">
+                    <kbd className="rounded border border-border bg-background px-1 py-0.5 font-sans text-xs font-semibold text-foreground">
                       ↓
                     </kbd>
                     <span>navigate</span>
                   </span>
                   <span className="flex items-center gap-1">
-                    <kbd className="rounded border border-border bg-background px-1 py-0.5 font-sans text-[10px] font-semibold text-foreground">
+                    <kbd className="rounded border border-border bg-background px-1 py-0.5 font-sans text-xs font-semibold text-foreground">
                       ↵
                     </kbd>
                     <span>open</span>
                   </span>
                   <span className="flex items-center gap-1">
-                    <kbd className="rounded border border-border bg-background px-1 py-0.5 font-sans text-[10px] font-semibold text-foreground">
+                    <kbd className="rounded border border-border bg-background px-1 py-0.5 font-sans text-xs font-semibold text-foreground">
                       esc
                     </kbd>
                     <span>close</span>

@@ -42,11 +42,12 @@ export function FormField({ id, label, required, optional, error, hint, classNam
   );
 }
 
-/** Props to spread on an input so it is linked to its FormField error. */
-export function fieldA11y(id: string, error?: string) {
+/** Props to spread on an input so it is linked to its FormField error and optional hint. */
+export function fieldA11y(id: string, error?: string, hasHint = false) {
+  const describedBy = error ? `${id}-error` : hasHint ? `${id}-hint` : undefined;
   return {
     id,
     "aria-invalid": error ? true : undefined,
-    "aria-describedby": error ? `${id}-error` : undefined,
+    "aria-describedby": describedBy,
   } as const;
 }

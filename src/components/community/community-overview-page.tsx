@@ -270,7 +270,7 @@ function FacultyPanel({ faculty }: { faculty: Faculty }) {
                           {member.programme}
                         </p>
 
-                        <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[11px] text-muted-foreground">
+                        <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted-foreground">
                           <span className="inline-flex items-center gap-1.5">
                             <GraduationCap aria-hidden="true" className="size-3.5 shrink-0" />
                             <span className="break-all">{member.id}</span>
@@ -299,9 +299,9 @@ function FacultyPanel({ faculty }: { faculty: Faculty }) {
 
 export default function CommunityOverviewPage() {
   return (
-    <main>
+    <main id="main-content">
       <section
-        className="overflow-hidden bg-gradient-to-br from-secondary via-muted to-background px-4 py-10 sm:px-8 sm:py-16"
+        className="overflow-hidden bg-muted px-4 py-10 sm:px-8 sm:py-16"
         aria-labelledby="community-heading"
       >
         <div className="mx-auto max-w-7xl">
@@ -405,7 +405,7 @@ export default function CommunityOverviewPage() {
                   <TabsTrigger
                     key={faculty.name}
                     value={faculty.name}
-                    className="flex-none rounded-full border border-pioneer-border bg-card px-4 py-2 text-xs font-medium text-pioneer-text shadow-none data-active:border-primary data-active:bg-primary data-active:text-primary-foreground"
+                    className="flex-none min-h-9 rounded-full border border-pioneer-border bg-card px-4 py-2 text-xs font-medium text-pioneer-text shadow-none data-active:border-primary data-active:bg-primary data-active:text-primary-foreground"
                   >
                     {faculty.name}
                   </TabsTrigger>

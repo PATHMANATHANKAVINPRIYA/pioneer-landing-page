@@ -168,7 +168,7 @@ function EventCard({ event }: { event: CampusEvent }) {
         <CardContent className="flex gap-4 p-4">
           <div className="flex size-14 shrink-0 flex-col items-center justify-center rounded-xl bg-pioneer-to text-white" aria-hidden="true">
             <span className="text-lg font-bold leading-none">{start.getDate()}</span>
-            <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider">
+            <span className="mt-0.5 text-xs font-semibold uppercase tracking-wider">
               {start.toLocaleDateString("en-GB", { month: "short" })}
             </span>
           </div>
@@ -257,10 +257,10 @@ export default function EventsCalendarPage() {
   }, [filtered, today]);
 
   return (
-    <main>
+    <main id="main-content">
       {/* Hero */}
       <section
-        className="border-b-[3px] border-primary/80 bg-gradient-to-br from-secondary via-muted to-background px-4 py-10 sm:px-8 sm:py-14"
+        className="border-b-[3px] border-primary/80 bg-muted px-4 py-10 sm:px-8 sm:py-14"
         aria-labelledby="events-heading"
       >
         <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">

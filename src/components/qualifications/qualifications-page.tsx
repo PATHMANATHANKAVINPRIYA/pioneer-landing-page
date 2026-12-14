@@ -18,10 +18,10 @@ const PREVIEW_COUNT = 2;
 
 export default function QualificationsPage() {
   return (
-    <main>
+    <main id="main-content">
       {/* Hero */}
       <section
-        className="bg-gradient-to-br from-secondary via-muted to-background px-4 py-10 sm:px-8 sm:py-14"
+        className="bg-muted px-4 py-10 sm:px-8 sm:py-14"
         aria-labelledby="qualifications-heading"
       >
         <div className="mx-auto max-w-6xl">
@@ -88,12 +88,12 @@ export default function QualificationsPage() {
               const blue = i % 2 === 0;
 
               return (
-                <li key={area.slug} id={area.slug} className="scroll-mt-28">
+                <li key={area.slug} id={area.slug} className="scroll-mt-[7.25rem]">
                   <Card className="group relative h-full gap-0 overflow-hidden rounded-2xl border-pioneer-border py-0 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                     {/* Image */}
                     <Link
                       href={areaHref}
-                      className="relative block aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-secondary to-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                      className="relative block aspect-[16/10] w-full overflow-hidden bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                       aria-label={`Explore ${area.title} qualifications`}
                     >
                       {area.image ? (
@@ -191,7 +191,7 @@ export default function QualificationsPage() {
             <li className="md:col-span-2 lg:col-span-1">
               <Card className="h-full gap-0 overflow-hidden rounded-2xl border-0 bg-pioneer-to py-0 text-white shadow-md">
                 <CardContent className="flex h-full flex-col gap-4 p-6">
-                  <p className="m-0 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75">
+                  <p className="m-0 text-xs font-semibold uppercase tracking-[0.16em] text-white/75">
                     Need Guidance?
                   </p>
                   <h3 className="m-0 text-2xl font-bold leading-snug text-white text-balance">

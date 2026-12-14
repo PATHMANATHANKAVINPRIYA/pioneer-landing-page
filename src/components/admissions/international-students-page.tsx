@@ -67,10 +67,10 @@ const CHIP = ["bg-primary/10 text-pioneer-brand", "bg-success/10 text-green-text
 
 export default function InternationalStudentsPage() {
   return (
-    <main>
+    <main id="main-content">
       {/* Hero: text left, two photos right */}
       <section
-        className="bg-gradient-to-br from-secondary via-muted to-background px-4 py-10 sm:px-8 sm:py-14"
+        className="bg-muted px-4 py-10 sm:px-8 sm:py-14"
         aria-labelledby="international-heading"
       >
         <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12">

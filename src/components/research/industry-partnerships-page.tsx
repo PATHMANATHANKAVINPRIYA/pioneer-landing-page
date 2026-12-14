@@ -22,7 +22,7 @@ const CHIP = {
 
 export default function IndustryPartnershipsPage() {
   return (
-    <main>
+    <main id="main-content">
       {/* Hero: text + stats on the left, photo on the right */}
       <section className="bg-muted px-4 py-10 sm:px-8 sm:py-16" aria-labelledby="partnerships-heading">
         <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2 lg:gap-12">

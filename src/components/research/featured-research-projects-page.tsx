@@ -66,7 +66,7 @@ export default function FeaturedResearchProjectsPage() {
   );
 
   return (
-    <main>
+    <main id="main-content">
       <style>{`
         .card-shift-bg {
           background-image: linear-gradient(

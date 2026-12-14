@@ -100,7 +100,7 @@ const supportSteps = [
 
 export default function StudyAbroadPage() {
   return (
-    <main>
+    <main id="main-content">
       <section className="bg-muted px-4 py-10 sm:px-8 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>

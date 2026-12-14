@@ -169,7 +169,7 @@ function ResearchAreasSection() {
 
 export default function ResearchPage() {
   return (
-    <main>
+    <main id="main-content">
       <ResearchHero />
       <ResearchAreasSection />
     </main>

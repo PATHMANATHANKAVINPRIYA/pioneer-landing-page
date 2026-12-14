@@ -144,7 +144,7 @@ function DiningHighlights() {
 
 export default function DiningServicesPage() {
   return (
-    <main>
+    <main id="main-content">
       <DiningHero />
       <DiningHighlights />
     </main>

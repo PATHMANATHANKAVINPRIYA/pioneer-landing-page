@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main>
+    <main id="main-content">
       <section className="bg-muted px-4 py-14 sm:px-8 sm:py-20">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
           <div className="order-2 flex flex-col items-start lg:order-1">

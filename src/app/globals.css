@@ -185,6 +185,13 @@
     line-height: 1.55;
   }
 
+  html,
+  body {
+    /* Guards against accidental horizontal scroll from decorative or wide
+       content; page-level layouts should still be fixed at the source. */
+    overflow-x: clip;
+  }
+
   h1,
   h2,
   h3 {
@@ -257,7 +264,7 @@ html.theme-switching *::after {
 }
 
 .home-section {
-  scroll-margin-top: 7rem;
+  scroll-margin-top: 7.25rem;
 }
 
 .home-kicker {
@@ -364,7 +371,7 @@ html.theme-switching *::after {
 }
 
 .home-learning-item {
-  scroll-margin-top: 7rem;
+  scroll-margin-top: 7.25rem;
 }
 
 .home-learning-dot {
@@ -377,7 +384,7 @@ html.theme-switching *::after {
 }
 
 .home-campus-section {
-  scroll-margin-top: 7rem;
+  scroll-margin-top: 7.25rem;
   background-color: var(--brand-surface);
   color: var(--neutral-white);
 }
@@ -514,7 +521,7 @@ html.theme-switching *::after {
 }
 
 main > section:not(.pioneer-hero) {
-  scroll-margin-top: 7rem;
+  scroll-margin-top: 7.25rem;
   border-bottom: 1px solid var(--pioneer-border);
 }
 
@@ -550,7 +557,7 @@ main > section.home-flush {
   border-bottom: 2px solid color-mix(in srgb, var(--success-green) 70%, transparent);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 73.75rem) {
   #primary-navigation > ul {
     gap: 0.125rem;
   }
@@ -602,15 +609,7 @@ main > section.home-flush {
   }
 }
 
-/* The two-row header is taller between md and xl; keep in-page anchors clear. */
-@media (min-width: 48rem) and (max-width: 79.999rem) {
-  .home-section,
-  .home-learning-item,
-  .home-campus-section,
-  main > section:not(.pioneer-hero) {
-    scroll-margin-top: 9rem;
-  }
-}
+/* Keep in-page anchors clear of the sticky header at every breakpoint. */
 
 .home-logo-marquee {
   position: relative;

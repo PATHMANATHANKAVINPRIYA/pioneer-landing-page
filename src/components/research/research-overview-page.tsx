@@ -114,10 +114,10 @@ function SectionHead({
 
 export default function ResearchOverviewPage() {
   return (
-    <main>
+    <main id="main-content">
       {/* Hero */}
       <section
-        className="bg-gradient-to-br from-secondary via-muted to-background px-4 py-10 sm:px-8 sm:py-14"
+        className="bg-muted px-4 py-10 sm:px-8 sm:py-14"
         aria-labelledby="research-overview-heading"
       >
         <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2 lg:gap-12">
@@ -275,7 +275,7 @@ export default function ResearchOverviewPage() {
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <SectionHead kicker="Featured Research Projects" id="projects-heading" title="Research in Action" />
-            <Link href="/research/featured-research-projects" className="inline-flex items-center gap-2 text-sm font-semibold text-pioneer-brand no-underline">
+            <Link href="/research/featured-research-projects" className="inline-flex min-h-6 items-center gap-2 py-1 text-sm font-semibold text-pioneer-brand no-underline">
               View all projects
               <ArrowRight aria-hidden="true" className="size-4" />
             </Link>

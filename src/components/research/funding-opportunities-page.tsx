@@ -17,7 +17,7 @@ const TONES = {
 
 export default function FundingOpportunitiesPage() {
   return (
-    <main>
+    <main id="main-content">
       <section className="bg-muted px-4 py-10 sm:px-8 sm:py-14" aria-labelledby="funding-heading">
         <div className="mx-auto max-w-5xl text-center">
           <p className="home-kicker m-0 mb-4 inline-flex items-center gap-1.5">

@@ -17,7 +17,7 @@ const TONES = {
 
 export default function PublicationsPage() {
   return (
-    <main>
+    <main id="main-content">
       {/* Hero: dark navy, text left, photo right */}
       <section
         className="bg-pioneer-to px-4 py-10 text-pioneer-foreground sm:px-8 sm:py-14"
