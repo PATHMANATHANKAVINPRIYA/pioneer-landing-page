@@ -18,6 +18,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { qualificationAreas } from "@/lib/qualifications-data";
+import HomeTestimonials from "@/components/home-testimonials";
 
 /* ---------------- data ---------------- */
 
@@ -598,6 +599,7 @@ export default function HomePage() {
       <Pathways />
       <Intakes />
       <Partners />
+      <HomeTestimonials />
       <CallToAction />
       <Contact />
     </main>

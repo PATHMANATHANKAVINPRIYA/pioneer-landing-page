@@ -7,6 +7,17 @@ const nextConfig: NextConfig = {
     // Legacy `/programmes/*` URLs. Config redirects are served as real HTTP
     // 308s, unlike a page-level redirect() which streams a client redirect.
     return [
+      // Branch pages were consolidated into the Contact page.
+      {
+        source: "/branches/hatton",
+        destination: "/contact",
+        permanent: true,
+      },
+      {
+        source: "/branches",
+        destination: "/contact",
+        permanent: true,
+      },
       // Student Organizations lives under Campus Life; keep old community links working.
       {
         source: "/community/student-organizations",
@@ -40,6 +51,10 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "images.unsplash.com",
+      },
+      {
+        protocol: "https",
+        hostname: "lh3.googleusercontent.com",
       },
     ],
   },

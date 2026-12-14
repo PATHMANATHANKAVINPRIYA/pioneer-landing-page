@@ -102,13 +102,6 @@ export const NAV: Array<NavItem | string> = [
       { title: "Canada", id: "study-abroad-canada", href: "/study-abroad/canada" },
     ],
   },
-  {
-    title: "Branches",
-    children: [
-      { title: "Branch Network", id: "branches", href: "/branches" },
-      { title: "Hatton (Now Open)", id: "hatton-branch", href: "/branches/hatton" },
-    ],
-  },
   { title: "Contact", id: "contact", href: "/contact" },
 ];
 
