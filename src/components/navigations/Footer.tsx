@@ -8,13 +8,14 @@ const FOOTER_GROUPS = [
   {
     title: "Explore",
     links: [
-      ["About Pioneer", "/about"],
-      ["Mission & Values", "/about/mission-and-values"],
-      ["Our History & Heritage", "/about/history-and-heritage"],
-      ["Rankings & Accreditations", "/about/rankings-and-accreditations"],
-      ["Qualifications", "/qualifications"],
+      ["About", "/about"],
+      ["Programmes", "/qualifications"],
+      ["Research", "/research"],
       ["Campus Life", "/campus-life"],
-      ["Branch Network", "/contact#branches"],
+      ["Community", "/community"],
+      ["Admissions", "/admissions"],
+      ["Study Abroad", "/study-abroad"],
+      ["Contact", "/contact"],
     ],
   },
   {
@@ -22,10 +23,10 @@ const FOOTER_GROUPS = [
     links: [
       ["How to Apply", "/admissions"],
       ["Apply Now", "/apply-now"],
-      ["Study Abroad", "/study-abroad"],
       ["Language Studies", "/qualifications/language"],
-      ["Research & Innovation", "/research"],
-      ["Contact Us", "/contact"],
+      ["Mission & Values", "/about/mission-and-values"],
+      ["Rankings & Accreditations", "/about/rankings-and-accreditations"],
+      ["Branch Network", "/contact#branches"],
     ],
   },
 ] as const;

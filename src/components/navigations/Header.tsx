@@ -30,7 +30,7 @@ const THEME_OPTIONS = [
 const subscribeToNothing = () => () => {};
 
 const TOP_LIST =
-  "m-0 flex list-none flex-col gap-0.5 p-0 md:flex-row md:flex-nowrap md:items-center md:justify-center md:gap-0";
+  "m-0 flex list-none flex-col gap-0.5 p-0 md:flex-row md:flex-nowrap md:items-center md:justify-center md:gap-0 lg:gap-0.5";
 const SUBMENU_LIST =
   "nav-submenu m-0 ml-2 flex list-none flex-col gap-0.5 border-l border-border pl-3 md:ml-0";
 
@@ -156,7 +156,7 @@ function NavEntry({
           className={[
             "flex min-h-10 flex-1 items-center whitespace-nowrap rounded-xl px-3 py-2 text-[15px] no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring focus-visible:ring-inset",
             isTop
-              ? `font-medium md:min-h-8 md:flex-none md:justify-center md:gap-1 md:rounded-full md:px-1 md:py-1.5 md:text-[11px] lg:min-h-9 lg:px-2 lg:text-[12px] xl:min-h-9 xl:px-2 xl:text-[13px] ${active ? "text-pioneer-brand" : "text-foreground/80 hover:text-pioneer-brand"
+              ? `font-medium md:min-h-9 md:flex-none md:justify-center md:gap-0.5 md:rounded-full md:px-1.5 md:py-1.5 md:text-[12px] lg:px-2 lg:text-[13px] 2xl:px-2.5 2xl:text-sm ${active ? "text-pioneer-brand" : "text-foreground/80 hover:text-pioneer-brand"
               }`
               : `text-sm ${active
                 ? "bg-secondary font-medium text-pioneer-brand"
@@ -168,7 +168,7 @@ function NavEntry({
           {hasChildren && (
             <ChevronDown
               aria-hidden="true"
-              className={`hidden size-3.5 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none md:block ${submenuOpen ? "rotate-180" : ""
+              className={`hidden size-3 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none md:block ${submenuOpen ? "rotate-180" : ""
                 }`}
             />
           )}
@@ -182,7 +182,7 @@ function NavEntry({
             onClick={() => setSubmenuOpen((current) => !current)}
             className={[
               "inline-flex shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-pioneer-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pioneer-ring focus-visible:ring-inset",
-              isTop ? "mr-1.5 size-8 md:hidden" : "mr-1 size-8",
+              isTop ? "mr-1.5 size-9 md:hidden" : "mr-1 size-8",
             ].join(" ")}
           >
             <ChevronDown
@@ -208,9 +208,9 @@ function NavEntry({
 }
 
 const utilityLink =
-  "inline-flex min-h-7 items-center gap-1.5 rounded-full px-2 text-[11px] font-medium leading-4 text-white/80 no-underline transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70";
+  "inline-flex min-h-7 items-center gap-1.5 whitespace-nowrap rounded-full px-2 text-xs font-medium leading-4 text-white/85 no-underline transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70";
 const utilityAction =
-  "inline-flex min-h-7 items-center rounded-full px-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-white no-underline transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70";
+  "inline-flex min-h-7 items-center rounded-full px-2 text-xs font-semibold uppercase tracking-wide text-white no-underline transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70";
 
 function ThemeMenu() {
   const { preference, setTheme } = useTheme();
@@ -246,10 +246,10 @@ function ThemeMenu() {
     <details ref={menuRef} className="group relative" onKeyDown={handleKeyDown}>
       <summary
         aria-label={`Theme preference: ${selectedOption.label}. Choose theme`}
-        className="flex size-8 cursor-pointer list-none items-center justify-center gap-1 rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 [&::-webkit-details-marker]:hidden sm:w-auto sm:px-2"
+        className="flex size-8 cursor-pointer list-none items-center justify-center gap-1 rounded-full text-white/85 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 [&::-webkit-details-marker]:hidden sm:w-auto sm:px-2"
       >
         <CurrentIcon aria-hidden="true" className="size-4 shrink-0" />
-        <span className="hidden text-[11px] font-medium sm:inline">
+        <span className="hidden text-xs font-medium sm:inline">
           {selectedOption.label.split(" ")[0]}
         </span>
         <ChevronDown aria-hidden="true" className="hidden size-3.5 transition-transform group-open:rotate-180 sm:block" />
@@ -310,9 +310,9 @@ export default function Header() {
       <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 text-foreground shadow-[0_18px_40px_-32px_color-mix(in_srgb,var(--brand-blue)_90%,transparent)] dark:shadow-none backdrop-blur-xl">
         {/* Top Utility Bar */}
         <div className="site-header-utility relative z-40 text-white">
-          <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-3 px-3 sm:px-6">
+          <div className="mx-auto flex h-9 max-w-[84rem] items-center justify-between gap-3 px-2 sm:px-6">
             <div className="flex min-w-0 items-center gap-0.5 sm:gap-2">
-              <span className="hidden items-center gap-1.5 pr-1 text-[11px] font-medium text-white/75 lg:inline-flex">
+              <span className="hidden items-center gap-1.5 whitespace-nowrap px-2 text-xs font-medium text-white/80 lg:inline-flex">
                 <MapPin aria-hidden="true" className="size-3.5" />
                 Kandy, Sri Lanka
               </span>
@@ -333,7 +333,7 @@ export default function Header() {
               </a>
             </div>
 
-            <p className="m-0 hidden min-w-0 flex-1 truncate px-2 text-center text-[11px] font-medium text-white/85 md:block">
+            <p className="m-0 hidden min-w-0 flex-1 truncate text-center text-xs font-medium text-white/85 xl:block">
               &ldquo;We Pioneer Education Provides Recognized Qualifications
               Worldwide&rdquo;
             </p>
@@ -358,8 +358,8 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Main Navigation */}
-        <div className="relative z-10 mx-auto flex h-16 max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 sm:h-[4.5rem] sm:px-6 md:h-auto md:gap-x-3 md:px-3 md:py-2 lg:gap-x-4 lg:px-4 lg:py-2 xl:h-[4.75rem] xl:flex-nowrap xl:gap-4 xl:px-6 xl:py-0">
+        {/* Main Navigation: two rows from 768px, one row from 1180px */}
+        <div className="relative z-10 mx-auto flex h-16 max-w-[84rem] flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 sm:h-[4.5rem] sm:px-8 md:h-auto md:py-2.5 min-[1180px]:h-[4.75rem] min-[1180px]:flex-nowrap min-[1180px]:py-0">
           {/* Logo */}
           <Link
             href="/"
@@ -374,7 +374,7 @@ export default function Header() {
                 width={300}
                 height={91}
                 preload
-                className="h-9 w-auto object-contain sm:h-10 md:h-8 lg:h-9 xl:h-11"
+                className="h-9 w-auto object-contain sm:h-10 2xl:h-11"
               />
             </span>
           </Link>
@@ -384,7 +384,7 @@ export default function Header() {
             id="primary-navigation"
             aria-label="Primary navigation"
             className={`${open ? "flex" : "hidden"
-              } absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-7.25rem)] flex-col gap-2 overflow-y-auto overscroll-contain border-b border-border bg-background p-3 shadow-[0_28px_50px_-24px_rgba(17,24,39,0.45)] md:static md:order-3 md:flex md:max-h-none md:basis-full md:flex-row md:items-center md:justify-center md:gap-0 md:overflow-visible md:border-0 md:bg-transparent md:p-0 md:shadow-none xl:order-2 xl:flex-1 xl:basis-0`}
+              } absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-7.25rem)] flex-col gap-2 overflow-y-auto overscroll-contain border-b border-border bg-background p-3 shadow-[0_28px_50px_-24px_rgba(17,24,39,0.45)] md:static md:order-3 md:flex md:max-h-none md:basis-full md:flex-row md:items-center md:justify-center md:gap-0 md:overflow-visible md:border-0 md:bg-transparent md:p-0 md:shadow-none min-[1180px]:order-2 min-[1180px]:flex-1 min-[1180px]:basis-0`}
           >
             <NavItems items={NAV} pathname={pathname} onNavigate={() => setOpen(false)} />
 
@@ -401,16 +401,16 @@ export default function Header() {
           </nav>
 
           {/* Actions */}
-          <div className="order-2 flex shrink-0 items-center gap-1.5 sm:gap-2 xl:order-3">
+          <div className="order-2 flex shrink-0 items-center gap-2 min-[1180px]:order-3">
             <Link
               href="/apply-now"
-              className="group inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground no-underline shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:min-h-10 sm:px-4 sm:text-sm md:px-3 md:text-xs lg:px-4 lg:text-sm"
+              className="group inline-flex min-h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-primary px-3 text-[13px] font-semibold text-primary-foreground no-underline shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:px-4 sm:text-sm"
               onClick={() => setOpen(false)}
             >
               Apply Now
               <ArrowRight
                 aria-hidden="true"
-                className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 sm:size-4"
+                className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
               />
             </Link>
 
