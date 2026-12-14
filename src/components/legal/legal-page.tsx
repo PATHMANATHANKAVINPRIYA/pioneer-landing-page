@@ -19,7 +19,7 @@ type LegalPageProps = {
 /** Shared layout for policy pages: hero, table of contents, numbered sections. */
 export default function LegalPage({ kicker, title, intro, lastUpdated, notice, sections }: LegalPageProps) {
   return (
-    <main>
+    <main id="main-content">
       <section className="bg-muted px-4 py-10 sm:px-8 sm:py-16">
         <div className="mx-auto max-w-7xl">
           <Badge variant="secondary" className="bg-success/15 text-green-text">{kicker}</Badge>
@@ -54,7 +54,7 @@ export default function LegalPage({ kicker, title, intro, lastUpdated, notice, s
             ) : null}
 
             {sections.map((section, index) => (
-              <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`} className="scroll-mt-28 border-b border-pioneer-border py-7 first:pt-0 last:border-b-0">
+              <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`} className="scroll-mt-[7.25rem] border-b border-pioneer-border py-7 first:pt-0 last:border-b-0">
                 <h2 id={`${section.id}-heading`} className="m-0 text-xl font-semibold text-pioneer-heading sm:text-2xl">
                   {index + 1}. {section.heading}
                 </h2>

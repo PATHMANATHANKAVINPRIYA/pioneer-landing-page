@@ -11,7 +11,7 @@ const highlights = [
 
 export default function StudentAchievementsPage() {
   return (
-    <main>
+    <main id="main-content">
       <section className="border-b border-border bg-background px-4 py-10 sm:px-8 sm:py-16">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">

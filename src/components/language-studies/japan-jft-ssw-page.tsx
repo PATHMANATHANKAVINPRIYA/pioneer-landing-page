@@ -20,7 +20,7 @@ const entryRequirements = [
 
 export default function JapanJftSswPage() {
   return (
-    <main>
+    <main id="main-content">
       <section className="bg-brand-surface px-4 py-12 text-primary-foreground sm:px-8 sm:py-20">
         <div className="mx-auto max-w-7xl">
           <Badge variant="secondary" className="mt-6 bg-primary-foreground/15 text-primary-foreground">
@@ -81,7 +81,7 @@ export default function JapanJftSswPage() {
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <p className="m-0 text-base font-semibold text-pioneer-heading">{step.title}</p>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-[11px] font-medium text-pioneer-text">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-pioneer-text">
                               <Clock3 aria-hidden="true" className="size-3" />
                               {step.period}
                             </span>

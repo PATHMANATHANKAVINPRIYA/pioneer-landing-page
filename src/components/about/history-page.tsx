@@ -235,7 +235,7 @@ function HistoryCta() {
 
 export default function HistoryPage() {
   return (
-    <main>
+    <main id="main-content">
       <HistoryHero />
       <HighlightsSection />
       <MilestonesSection />

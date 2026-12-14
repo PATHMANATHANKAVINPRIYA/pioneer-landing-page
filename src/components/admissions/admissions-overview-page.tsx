@@ -126,10 +126,10 @@ export default function AdmissionsOverviewPage() {
   const ordered = [...stats.filter((s) => s.percent !== undefined), ...stats.filter((s) => s.percent === undefined)];
 
   return (
-    <main>
+    <main id="main-content">
       {/* Hero */}
       <section
-        className="bg-gradient-to-br from-secondary via-muted to-background px-4 py-10 sm:px-8 sm:py-14"
+        className="bg-muted px-4 py-10 sm:px-8 sm:py-14"
         aria-labelledby="admissions-heading"
       >
         <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2 lg:gap-12">
@@ -250,7 +250,7 @@ export default function AdmissionsOverviewPage() {
                           >
                             {index + 1}
                           </span>
-                          <span className={cn("text-[10px] font-semibold uppercase tracking-wider", TEXT[t])}>
+                          <span className={cn("text-xs font-semibold uppercase tracking-wider", TEXT[t])}>
                             Step {index + 1}
                           </span>
                         </div>
@@ -305,10 +305,10 @@ export default function AdmissionsOverviewPage() {
             <CardContent className="p-4 sm:p-6">
               {/* Header row: month axis (desktop) */}
               <div className="hidden items-center gap-6 border-b border-pioneer-border pb-3 md:grid md:grid-cols-[15rem_1fr]" aria-hidden="true">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-pioneer-text">
+                <span className="text-xs font-semibold uppercase tracking-wider text-pioneer-text">
                   Application round
                 </span>
-                <ol className="m-0 grid list-none grid-cols-7 p-0 text-center text-[11px] font-medium text-pioneer-text">
+                <ol className="m-0 grid list-none grid-cols-7 p-0 text-center text-xs font-medium text-pioneer-text">
                   {MONTHS.map((m) => (
                     <li key={m}>{m}</li>
                   ))}
@@ -334,7 +334,7 @@ export default function AdmissionsOverviewPage() {
                       <div className="relative h-9" aria-hidden="true">
                         <span
                           className={cn(
-                            "absolute top-1/2 flex h-8 -translate-y-1/2 items-center justify-center overflow-hidden whitespace-nowrap rounded-full border px-6 text-[11px] font-medium",
+                            "absolute top-1/2 flex h-8 -translate-y-1/2 items-center justify-center overflow-hidden whitespace-nowrap rounded-full border px-6 text-xs font-medium",
                             PILL[t]
                           )}
                           style={{ left: `${left}%`, width: `${width}%`, minWidth: "7rem" }}
@@ -358,7 +358,7 @@ export default function AdmissionsOverviewPage() {
         <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
           <Card className="gap-0 border-pioneer-border py-0 shadow-sm">
             <CardContent className="p-6 sm:p-8">
-              <p className="m-0 text-[11px] font-semibold uppercase tracking-wider text-green-text">Application Requirements</p>
+              <p className="m-0 text-xs font-semibold uppercase tracking-wider text-green-text">Application Requirements</p>
               <h2 className="mb-0 mt-2 text-2xl font-bold leading-tight text-pioneer-heading text-balance sm:text-3xl">
                 Required Materials
               </h2>
@@ -375,7 +375,7 @@ export default function AdmissionsOverviewPage() {
 
           <Card className="gap-0 border-pioneer-border py-0 shadow-sm">
             <CardContent className="p-6 sm:p-8">
-              <p className="m-0 text-[11px] font-semibold uppercase tracking-wider text-pioneer-brand">Application Requirements</p>
+              <p className="m-0 text-xs font-semibold uppercase tracking-wider text-pioneer-brand">Application Requirements</p>
               <h2 className="mb-0 mt-2 text-2xl font-bold leading-tight text-pioneer-heading text-balance sm:text-3xl">
                 Optional Materials
               </h2>

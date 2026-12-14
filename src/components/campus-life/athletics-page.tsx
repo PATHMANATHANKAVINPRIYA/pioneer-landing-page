@@ -153,7 +153,7 @@ function AthleticsHighlights() {
 
 export default function AthleticsPage() {
   return (
-    <main>
+    <main id="main-content">
       <AthleticsHero />
       <AthleticsHighlights />
     </main>

@@ -26,7 +26,7 @@ const areaLinks = [
 
 export default function FocusAreaPage({ area }: { area: FocusArea }) {
   return (
-    <main>
+    <main id="main-content">
       <section className="bg-muted px-4 py-10 sm:px-8 sm:py-16" aria-labelledby="focus-area-heading">
         <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[1fr_1fr]">
           <div>

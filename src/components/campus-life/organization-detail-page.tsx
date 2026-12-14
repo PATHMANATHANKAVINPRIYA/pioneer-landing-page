@@ -58,7 +58,7 @@ function HierarchyNode({
           <UserRound aria-hidden="true" className="size-4" />
         </span>
         <div className="min-w-0">
-          <p className="m-0 text-[11px] font-semibold uppercase tracking-[0.12em] text-pioneer-muted">{role}</p>
+          <p className="m-0 text-xs font-semibold uppercase tracking-[0.12em] text-pioneer-muted">{role}</p>
           <p className="m-0 mt-1 text-sm font-semibold leading-snug text-pioneer-heading sm:text-base">
             {name || "To be announced"}
           </p>
@@ -75,7 +75,7 @@ function ConnectorDown({ styles }: { styles: (typeof toneStyles)[OrganizationTon
 
 function LevelLabel({ label }: { label: string }) {
   return (
-    <p className="m-0 mb-3 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-pioneer-muted">
+    <p className="m-0 mb-3 text-center text-xs font-semibold uppercase tracking-[0.16em] text-pioneer-muted">
       {label}
     </p>
   );
@@ -95,7 +95,7 @@ export default function OrganizationDetailPage({
     .filter((r): r is NonNullable<typeof r> => Boolean(r));
 
   return (
-    <main>
+    <main id="main-content">
       <section
         className="bg-brand-surface px-4 py-10 text-primary-foreground sm:px-8 sm:py-16"
         aria-labelledby="organization-heading"

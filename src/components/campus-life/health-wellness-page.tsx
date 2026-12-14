@@ -143,7 +143,7 @@ function WellbeingSupport() {
 
 export default function HealthWellnessPage() {
   return (
-    <main>
+    <main id="main-content">
       <WellnessHero />
       <WellbeingSupport />
     </main>

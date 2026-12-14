@@ -15,7 +15,7 @@ const CHIP = ["bg-primary/10 text-pioneer-brand", "bg-success/10 text-green-text
 
 export default function FinancialAidPage() {
   return (
-    <main>
+    <main id="main-content">
       {/* Hero: navy, text left, photo right */}
       <section
         className="bg-pioneer-to px-4 py-10 text-pioneer-foreground sm:px-8 sm:py-14"
@@ -58,7 +58,7 @@ export default function FinancialAidPage() {
 
       {/* Support: text left, stacked cards right */}
       <section
-        className="bg-gradient-to-br from-background via-background to-secondary px-4 py-12 sm:px-8 sm:py-20"
+        className="bg-muted px-4 py-12 sm:px-8 sm:py-20"
         aria-labelledby="financial-support-heading"
       >
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-14">

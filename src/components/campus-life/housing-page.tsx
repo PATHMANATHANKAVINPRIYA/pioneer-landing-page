@@ -257,7 +257,7 @@ function HousingCta() {
 
 export default function HousingResidencePage() {
   return (
-    <main>
+    <main id="main-content">
       <HousingHero />
       <LivingOnCampus />
       <MoreCampusLife />

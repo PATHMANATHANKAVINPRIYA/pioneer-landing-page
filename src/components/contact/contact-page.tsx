@@ -98,7 +98,7 @@ export default function ContactPage() {
   }
 
   return (
-    <main>
+    <main id="main-content">
       <section className="bg-muted px-4 py-10 sm:px-8 sm:py-16">
         <div className="mx-auto max-w-7xl">
           <Badge variant="secondary" className="bg-success/15 text-green-text">Contact Us</Badge>
@@ -112,7 +112,7 @@ export default function ContactPage() {
       </section>
 
       <section className="bg-background px-4 py-12 sm:px-8 sm:py-16">
-        <div id="branches" className="mx-auto mt-0 max-w-7xl scroll-mt-28">
+        <div id="branches" className="mx-auto mt-0 max-w-7xl scroll-mt-[7.25rem]">
           <div className="max-w-2xl">
             <p className="home-kicker m-0 mb-3">Branch Network</p>
             <h2 className="m-0 text-2xl font-bold leading-tight text-pioneer-heading text-balance sm:text-3xl">
@@ -293,7 +293,7 @@ export default function ContactPage() {
                 </FormField>
 
                 <FormField id="inquiry" label="Inquiry details" required error={errors.inquiry} hint="Tell us what you'd like to know — at least 10 characters.">
-                  <Textarea {...fieldA11y("inquiry", errors.inquiry)} name="inquiry" rows={5} placeholder="How can we help you?" className="min-h-32 bg-background" value={form.inquiry} onChange={updateField} />
+                  <Textarea {...fieldA11y("inquiry", errors.inquiry, true)} name="inquiry" rows={5} placeholder="How can we help you?" className="min-h-32 bg-background" value={form.inquiry} onChange={updateField} />
                 </FormField>
 
                 <Button type="submit" size="lg" className="h-11 min-w-40" disabled={isSubmitting}>

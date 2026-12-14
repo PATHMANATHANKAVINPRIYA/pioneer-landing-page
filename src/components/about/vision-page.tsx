@@ -31,7 +31,7 @@ const pillars = [
 
 export default function VisionPage() {
   return (
-    <main>
+    <main id="main-content">
       <section className="bg-muted px-4 py-10 sm:px-8 sm:py-16" aria-labelledby="vision-heading">
         <div className="mx-auto max-w-7xl">
           <p className="home-kicker m-0 mb-4">About Pioneer</p>

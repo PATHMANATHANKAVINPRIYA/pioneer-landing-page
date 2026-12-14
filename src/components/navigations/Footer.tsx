@@ -79,7 +79,7 @@ export default function Footer() {
 
             <div className="mt-5 flex w-full max-w-sm flex-col gap-4">
               {OFFICES.map((office) => (
-                <div key={office.country} className="text-xs leading-6 text-pioneer-text">
+                <div key={office.country} className="text-sm leading-6 text-pioneer-text">
                   <p className="m-0 font-semibold text-pioneer-heading">{office.country}</p>
                   <p className="m-0">Company Number: {office.companyNumber}</p>
                   <p className="m-0">Registered address: {office.address}</p>

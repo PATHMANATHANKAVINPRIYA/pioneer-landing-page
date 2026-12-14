@@ -122,7 +122,7 @@ function SectionHeading({
       {action && (
         <Link
           href={action.href}
-          className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-pioneer-brand no-underline hover:underline"
+          className="group inline-flex min-h-6 shrink-0 items-center gap-2 py-1 text-sm font-semibold text-pioneer-brand no-underline hover:underline"
         >
           {action.label}
           <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
@@ -590,7 +590,7 @@ function Contact() {
 
 export default function HomePage() {
   return (
-    <main>
+    <main id="main-content">
       <Hero />
       <StatsBar />
       <SubjectAreas />

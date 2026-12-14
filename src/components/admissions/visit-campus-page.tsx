@@ -38,10 +38,10 @@ const CHIP = ["bg-primary/10 text-pioneer-brand", "bg-success/10 text-green-text
 
 export default function VisitCampusPage() {
   return (
-    <main>
+    <main id="main-content">
       {/* Hero */}
       <section
-        className="bg-gradient-to-br from-secondary via-muted to-background px-4 py-10 sm:px-8 sm:py-14"
+        className="bg-muted px-4 py-10 sm:px-8 sm:py-14"
         aria-labelledby="visit-campus-heading"
       >
         <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2 lg:gap-12">
@@ -114,7 +114,7 @@ export default function VisitCampusPage() {
 
           <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
             {highlights.map(({ id, title, description, Icon }, i) => (
-              <li key={title} id={id} className="scroll-mt-24">
+              <li key={title} id={id} className="scroll-mt-[7.25rem]">
                 <Card className="h-full gap-0 rounded-2xl border-pioneer-border py-0 shadow-sm transition-shadow hover:shadow-md motion-reduce:transition-none">
                   <CardContent className="flex h-full flex-col gap-3 p-5">
                     <span

@@ -35,10 +35,10 @@ const CHIP = {
 
 export default function ResearchCentersPage() {
   return (
-    <main>
+    <main id="main-content">
       {/* Hero */}
       <section
-        className="bg-gradient-to-br from-secondary via-muted to-background px-4 py-10 sm:px-8 sm:py-14"
+        className="bg-muted px-4 py-10 sm:px-8 sm:py-14"
         aria-labelledby="centers-heading"
       >
         <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2 lg:gap-12">

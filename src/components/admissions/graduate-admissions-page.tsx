@@ -39,10 +39,10 @@ const CHIP = ["bg-primary/10 text-pioneer-brand", "bg-success/10 text-green-text
 
 export default function GraduateAdmissionsPage() {
   return (
-    <main>
+    <main id="main-content">
       {/* Hero + overview (gradient background, centered) */}
       <section
-        className="bg-gradient-to-b from-secondary via-muted to-background px-4 pb-12 pt-10 sm:px-8 sm:pb-20 sm:pt-14"
+        className="bg-muted px-4 pb-12 pt-10 sm:px-8 sm:pb-20 sm:pt-14"
         aria-labelledby="graduate-heading"
       >
         <div className="mx-auto max-w-5xl">

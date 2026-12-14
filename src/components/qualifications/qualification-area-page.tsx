@@ -22,9 +22,9 @@ export default function QualificationAreaPage({ areaSlug }: { areaSlug: string }
   const tabs = getQualificationAreaTabs(area);
 
   return (
-    <main className="overflow-x-hidden">
+    <main id="main-content" className="overflow-x-hidden">
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-secondary via-muted to-background px-4 py-14 sm:px-8 sm:py-20">
+      <section className="relative isolate overflow-hidden bg-muted px-4 py-14 sm:px-8 sm:py-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 -z-10 size-96 rounded-full bg-primary/10 blur-3xl"
@@ -115,7 +115,7 @@ export default function QualificationAreaPage({ areaSlug }: { areaSlug: string }
       {/* Courses */}
       <section
         id="courses"
-        className="scroll-mt-24 bg-background px-4 py-14 sm:px-8 sm:py-20"
+        className="scroll-mt-[7.25rem] bg-background px-4 py-14 sm:px-8 sm:py-20"
         aria-labelledby={`${area.slug}-courses-heading`}
       >
         <div className="mx-auto max-w-7xl">

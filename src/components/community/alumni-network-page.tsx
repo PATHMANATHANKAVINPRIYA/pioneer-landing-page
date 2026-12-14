@@ -97,7 +97,7 @@ export default function AlumniNetworkPage() {
   }
 
   return (
-    <main>
+    <main id="main-content">
       {/* Full-bleed hero */}
       <section className="relative isolate overflow-hidden bg-pioneer-to text-white" aria-labelledby="alumni-heading">
         <Image src="/images/mission-campus.png" alt="Pioneer International Campus" fill priority sizes="100vw" className="object-cover" />
@@ -184,7 +184,7 @@ export default function AlumniNetworkPage() {
       {/* Stay in touch: contact + form */}
       <section
         id="stay-in-touch"
-        className="scroll-mt-20 px-4 pb-14 pt-16 sm:px-8 sm:pb-20 sm:pt-24"
+        className="scroll-mt-[7.25rem] px-4 pb-14 pt-16 sm:px-8 sm:pb-20 sm:pt-24"
         aria-labelledby="alumni-touch-heading"
       >
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
