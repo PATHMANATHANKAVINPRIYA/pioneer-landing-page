@@ -55,7 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <Toaster />
         </ThemeProvider>
-        <script src="http://localhost:3000/embed.js" data-bot-id="6e5f7ce7-ee3b-4be6-897f-1924a090755c" data-vendor-id="80eac621-018d-4415-b216-b564d0564c44" defer></script>
+        <script src="https://chatbot-user-ten.vercel.app/embed.js" data-bot-id="6b478ed4-d20c-4dc0-932c-632cddb3c604" data-vendor-id="85099ec8-644c-4e8b-9f1a-54273bbe26e2" defer></script>
       </body>
     </html>
   );
