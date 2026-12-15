@@ -49,13 +49,50 @@ const benchmarks: Array<{
   },
 ];
 
-const bodies: Array<{ label: string; name: string; tone: "partner" | "awarding" | "registered" }> = [
-  { label: "University Partner", name: "City University Malaysia", tone: "partner" },
-  { label: "University Partner", name: "Daffodil International University, Bangladesh", tone: "partner" },
-  { label: "Awarding Body", name: "QUALIFI, UK", tone: "awarding" },
-  { label: "Awarding Body", name: "UKCEA, UK", tone: "awarding" },
-  { label: "Awarding Body", name: "Pioneer Qualifications, UK", tone: "awarding" },
-  { label: "TVEC Registered Institute", name: "Pioneer Education (Pvt) Ltd — P09/0319", tone: "registered" },
+const bodies: Array<{
+  label: string;
+  name: string;
+  logo: string;
+  logoClassName?: string;
+  tone: "partner" | "awarding" | "registered";
+}> = [
+  {
+    label: "University Partner",
+    name: "City University Malaysia",
+    logo: "/images/accreditations/city-university-malaysia.png",
+    tone: "partner",
+  },
+  {
+    label: "University Partner",
+    name: "Daffodil International University, Bangladesh",
+    logo: "/images/accreditations/daffodil-international-university.png",
+    tone: "partner",
+  },
+  {
+    label: "Awarding Body",
+    name: "QUALIFI, UK",
+    logo: "/images/accreditations/qualifi.png",
+    logoClassName: "max-h-10",
+    tone: "awarding",
+  },
+  {
+    label: "Awarding Body",
+    name: "UKCEA, UK",
+    logo: "/images/accreditations/ukcka.png",
+    tone: "awarding",
+  },
+  {
+    label: "Awarding Body",
+    name: "Pioneer Qualifications, UK",
+    logo: "/images/accreditations/pioneer-qualifications.png",
+    tone: "awarding",
+  },
+  {
+    label: "TVEC Registered Institute",
+    name: "Pioneer Education (Pvt) Ltd – P09/0319",
+    logo: "/images/accreditations/pioneer-education.png",
+    tone: "registered",
+  },
 ];
 
 const toneClass = {
@@ -107,35 +144,35 @@ function RegistrationSection() {
           <CardContent className="flex flex-col items-start gap-4 p-6 text-card-foreground sm:p-8">
             <div className="flex w-full flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-pioneer-brand">
-                TVEC Registration · P09/0319
+                TVEC Registration – P09/0319
               </span>
-            <span className="text-xs font-medium text-pioneer-text">Valid until 23 April 2028</span>
-          </div>
-          <h2 className="m-0 text-2xl font-bold leading-tight text-pioneer-heading text-balance sm:text-3xl">
-            National Vocational &amp; Technical Registration
-          </h2>
-          <p className="m-0 text-sm leading-relaxed text-pioneer-text text-pretty sm:text-base">
-            Pioneer Education (Pvt) Ltd is registered with the Tertiary and Vocational Education Commission (TVEC) of Sri Lanka under registration number P09/0319, valid until 23 April 2028. This registration covers four certificate courses.
-          </p>
-          <p className="m-0 text-sm leading-relaxed text-pioneer-text text-pretty sm:text-base">
-            Through these courses, Pioneer focuses on practical knowledge and workplace skills that support students&apos; professional development. Pioneer also offers a separate range of foreign qualifications through overseas awarding bodies, expanding opportunities for further study and career progression.
-          </p>
-          <div className="w-full border-t border-pioneer-border pt-5">
-            <h3 className="m-0 mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-pioneer-text">
-              Registered certificate courses
-            </h3>
-            <ul className="m-0 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-2">
-              {registeredCourses.map((course) => (
-                <li
-                  key={course}
-                  className="flex items-center gap-2 rounded-xl bg-muted px-3 py-2.5 text-sm text-pioneer-heading"
-                >
-                  <Check aria-hidden="true" className="size-4 shrink-0 text-pioneer-brand" />
-                  {course}
-                </li>
-              ))}
-            </ul>
-          </div>
+              <span className="text-xs font-medium text-pioneer-text">Valid until 23 April 2028</span>
+            </div>
+            <h2 className="m-0 text-2xl font-bold leading-tight text-pioneer-heading text-balance sm:text-3xl">
+              National Vocational &amp; Technical Registration
+            </h2>
+            <p className="m-0 text-sm leading-relaxed text-pioneer-text text-pretty sm:text-base">
+              Pioneer Education (Pvt) Ltd is registered with the Tertiary and Vocational Education Commission (TVEC) of Sri Lanka under registration number P09/0319, valid until 23 April 2028. This registration covers four certificate courses.
+            </p>
+            <p className="m-0 text-sm leading-relaxed text-pioneer-text text-pretty sm:text-base">
+              Through these courses, Pioneer focuses on practical knowledge and workplace skills that support students&apos; professional development. Pioneer also offers a separate range of foreign qualifications through overseas awarding bodies, expanding opportunities for further study and career progression.
+            </p>
+            <div className="w-full border-t border-pioneer-border pt-5">
+              <h3 className="m-0 mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-pioneer-text">
+                Registered certificate courses
+              </h3>
+              <ul className="m-0 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-2">
+                {registeredCourses.map((course) => (
+                  <li
+                    key={course}
+                    className="flex items-center gap-2 rounded-xl bg-muted px-3 py-2.5 text-sm text-pioneer-heading"
+                  >
+                    <Check aria-hidden="true" className="size-4 shrink-0 text-pioneer-brand" />
+                    {course}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </CardContent>
         </Card>
 
@@ -206,33 +243,27 @@ function AwardingBodiesSection() {
         </div>
 
         <div className="mv-reveal overflow-hidden rounded-2xl border border-pioneer-border bg-card text-card-foreground">
-          <table className="w-full border-collapse text-left text-sm">
-            <caption className="sr-only">Pioneer partners, awarding bodies, and registration</caption>
-            <thead>
-              <tr className="border-b border-pioneer-border bg-muted">
-                <th scope="col" className="px-4 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-pioneer-text">
-                  Type
-                </th>
-                <th scope="col" className="px-4 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-pioneer-text">
-                  Name
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {bodies.map(({ label, name, tone }) => (
-                <tr key={name} className="border-b border-pioneer-border last:border-b-0">
-                  <td className="px-4 py-3.5 align-top">
-                    <span className={`inline-block rounded-lg px-2.5 py-1 text-xs font-semibold leading-tight ${toneClass[tone]}`}>
-                      {label}
-                    </span>
-                  </td>
-                  <th scope="row" className="px-4 py-3.5 align-top text-sm font-semibold text-pioneer-heading">
-                    {name}
-                  </th>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <ul className="m-0 list-none divide-y divide-pioneer-border p-0">
+            {bodies.map(({ label, name, logo, logoClassName, tone }) => (
+              <li key={name} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-5">
+                <div className="flex h-16 w-full shrink-0 items-center justify-center rounded-xl border border-pioneer-border bg-white p-2 sm:w-36">
+                  <Image
+                    src={logo}
+                    alt={`${name} logo`}
+                    width={180}
+                    height={80}
+                    className={`h-auto max-h-12 w-auto max-w-full object-contain ${logoClassName ?? ""}`}
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <span className={`inline-block rounded-lg px-2.5 py-1 text-xs font-semibold leading-tight ${toneClass[tone]}`}>
+                    {label}
+                  </span>
+                  <p className="m-0 mt-2 text-sm font-semibold leading-snug text-pioneer-heading sm:text-base">{name}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
