@@ -466,31 +466,48 @@ function Intakes() {
   );
 }
 
+
 function Partners() {
-  const logos = [...partnerLogos, ...partnerLogos];
+  const repeatedLogos = [...partnerLogos, ...partnerLogos, ...partnerLogos];
+
   return (
-    <section className="border-y border-pioneer-border bg-muted px-4 py-12 sm:px-8" aria-label="Academic partners and awarding bodies">
+    <section
+      className="border-y border-pioneer-border bg-muted px-4 py-12 sm:px-8"
+      aria-label="Academic partners and awarding bodies"
+    >
       <div className="mx-auto max-w-7xl">
         <p className="m-0 mb-8 text-center text-sm font-medium text-pioneer-muted">
           In partnership with recognised awarding bodies and universities
         </p>
-        <div className="home-logo-marquee overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
-          <ul className="home-logo-marquee-track m-0 flex w-max list-none items-center gap-6 p-0 sm:gap-10">
-            {logos.map((logo, index) => (
-              <li
-                key={`${logo.src}-${index}`}
-                aria-hidden={index >= partnerLogos.length ? "true" : undefined}
-                className="flex h-20 w-40 shrink-0 items-center justify-center rounded-xl bg-white px-4 py-3 shadow-sm ring-1 ring-black/5"
+
+        <div className="home-logo-marquee">
+          <div className="home-logo-marquee-track">
+            {[0, 1].map((group) => (
+              <div
+                key={group}
+                className="home-logo-marquee-group"
+                aria-hidden={group === 1}
               >
-                <Image src={logo.src} alt={index >= partnerLogos.length ? "" : logo.alt} width={180} height={90} className="h-auto max-h-14 w-auto max-w-full object-contain" />
-              </li>
+                {repeatedLogos.map((logo, index) => (
+                  <div className="home-logo-marquee-item" key={`${logo.src}-${index}`}>
+                    <Image
+                      src={logo.src}
+                      alt={group === 0 ? logo.alt : ""}
+                      width={180}
+                      height={90}
+                      className="h-auto max-h-14 w-auto max-w-full object-contain"
+                    />
+                  </div>
+                ))}
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
     </section>
   );
 }
+
 
 function CallToAction() {
   return (
