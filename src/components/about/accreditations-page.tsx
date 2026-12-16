@@ -123,7 +123,7 @@ function AccreditationHero() {
         </div>
         <div className="home-reveal home-reveal-delay-2 relative aspect-[4/3] w-full overflow-hidden rounded-2xl sm:aspect-[16/10]">
           <Image
-            src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1600&q=80"
+            src="/images/pages/rankings-and-accreditations.jpg"
             alt="Students studying together in a bright, multi-level university library"
             fill
             priority

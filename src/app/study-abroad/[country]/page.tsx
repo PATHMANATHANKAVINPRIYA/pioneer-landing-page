@@ -10,7 +10,7 @@ const countries: Record<string, StudyAbroadCountry> = {
     title: "Study in Australia",
     description:
       "Experience world-class education, a welcoming culture, and exciting opportunities in Australia.",
-    image: "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?auto=format&fit=crop&w=1600&q=80",
+    image: "/images/pages/study-in-australia.jpg",
     highlights: [
       "Globally recognized universities and qualifications",
       "Multicultural cities and student-friendly communities",
@@ -24,7 +24,7 @@ const countries: Record<string, StudyAbroadCountry> = {
     title: "Study in the UK",
     description:
       "Discover internationally respected education and rich academic traditions in the United Kingdom.",
-    image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1600&q=80",
+    image: "/images/pages/study-in-uk.jpg",
     highlights: [
       "Internationally respected degrees and institutions",
       "Strong academic heritage and modern learning environments",
@@ -38,7 +38,7 @@ const countries: Record<string, StudyAbroadCountry> = {
     title: "Study in Canada",
     description:
       "Build your future in Canada with quality education, diversity, and a supportive environment.",
-    image: "https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=1600&q=80",
+    image: "/images/pages/study-in-canada.jpg",
     highlights: [
       "High-quality education and welcoming communities",
       "Safe, diverse, and student-focused cities",

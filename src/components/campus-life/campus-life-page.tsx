@@ -136,7 +136,7 @@ function Hero() {
         </div>
         <div className="home-reveal home-reveal-delay-2 relative aspect-[4/3] w-full overflow-hidden rounded-3xl ring-4 ring-primary-foreground/10">
           <Image
-            src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80"
+            src="/images/pages/campus-life-overview.jpg"
             alt="Students sitting together at outdoor tables on the Pioneer campus"
             fill
             priority
