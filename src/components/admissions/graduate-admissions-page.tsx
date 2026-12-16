@@ -64,7 +64,7 @@ export default function GraduateAdmissionsPage() {
 
           <div className="relative mt-8 aspect-[16/8] overflow-hidden rounded-3xl border border-pioneer-border shadow-md sm:aspect-[2.6/1]">
             <Image
-              src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=1600&q=80"
+              src="/images/pages/graduate-admissions.jpg"
               alt="Postgraduate students and faculty collaborating around a table"
               fill
               priority

@@ -69,7 +69,7 @@ export default function VisitCampusPage() {
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-pioneer-border shadow-md">
             <Image
-              src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80"
+              src="/images/pages/visit-campus.jpg"
               alt="Students and a staff member working together at a table by a large window"
               fill
               priority

@@ -154,7 +154,7 @@ export default function ResearchOverviewPage() {
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-pioneer-border shadow-md">
             <Image
-              src="/images/accreditation-library.png"
+              src="/images/pages/research-overview.jpg"
               alt="Researchers collaborating around a table with laptops"
               fill
               priority

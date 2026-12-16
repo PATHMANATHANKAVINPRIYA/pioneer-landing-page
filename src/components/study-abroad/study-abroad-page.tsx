@@ -19,7 +19,7 @@ const destinations = [
     name: "Australia",
     slug: "australia",
     image:
-      "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?auto=format&fit=crop&w=1600&q=80",
+      "/images/pages/study-in-australia.jpg",
     description:
       "Study in a vibrant, multicultural country known for top universities, innovation, and an outstanding student lifestyle.",
     tag: "Popular Destination",
@@ -28,7 +28,7 @@ const destinations = [
     name: "United Kingdom",
     slug: "uk",
     image:
-      "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1600&q=80",
+      "/images/pages/study-in-uk.jpg",
     description:
       "Experience world-renowned education, rich history, and globally respected qualifications in the UK.",
     tag: "Global Recognition",
@@ -37,7 +37,7 @@ const destinations = [
     name: "Canada",
     slug: "canada",
     image:
-      "https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=1600&q=80",
+      "/images/pages/study-in-canada.jpg",
     description:
       "Choose Canada for high-quality education, welcoming communities, and a supportive environment for international students.",
     tag: "Student Friendly",
@@ -134,7 +134,7 @@ export default function StudyAbroadPage() {
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-pioneer-border bg-card shadow-sm">
             <Image
-              src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1600&q=80"
+              src="/images/pages/study-abroad.jpg"
               alt="International students studying together"
               fill
               sizes="(min-width: 1024px) 45vw, 100vw"

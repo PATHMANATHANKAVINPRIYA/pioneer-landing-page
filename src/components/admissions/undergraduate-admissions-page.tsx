@@ -87,7 +87,7 @@ export default function UndergraduateAdmissionsPage() {
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-pioneer-border shadow-md">
             <Image
-              src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80"
+              src="/images/pages/how-to-apply.jpg"
               alt="Students walking together through a bright campus building"
               fill
               priority

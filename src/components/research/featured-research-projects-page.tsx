@@ -126,7 +126,7 @@ export default function FeaturedResearchProjectsPage() {
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-pioneer-border shadow-md">
             {/* Replace with your own image in /public/images */}
             <Image
-              src="/images/vision-mentoring.png"
+              src="/images/pages/featured-research-project.jpg"
               alt="Researchers collaborating around a table with laptops"
               fill
               priority
