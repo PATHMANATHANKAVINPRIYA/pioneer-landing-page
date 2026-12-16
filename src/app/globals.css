@@ -611,17 +611,48 @@ main > section.home-flush {
 
 /* Keep in-page anchors clear of the sticky header at every breakpoint. */
 
+
 .home-logo-marquee {
+  width: 100%;
+  overflow: hidden;
   position: relative;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
 }
 
 .home-logo-marquee-track {
-  animation: home-logo-scroll 28s linear infinite;
+  display: flex;
+  width: max-content;
+  animation: home-logo-scroll 50s linear infinite;
   will-change: transform;
 }
 
-.home-logo-marquee:hover .home-logo-marquee-track,
-.home-logo-marquee:focus-within .home-logo-marquee-track {
+.home-logo-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+}
+
+.home-logo-marquee-item {
+  display: flex;
+  flex: 0 0 160px;
+  height: 85px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+}
+
+.home-logo-marquee:hover .home-logo-marquee-track {
   animation-play-state: paused;
 }
 
@@ -629,10 +660,18 @@ main > section.home-flush {
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-50%);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .home-logo-marquee-track {
+    animation: none !important;
+  }
+}
+
 
 /* Brand loading splash for full page loads (refresh/reload). */
 .page-loader {
