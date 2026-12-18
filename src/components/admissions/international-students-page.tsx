@@ -108,7 +108,7 @@ export default function InternationalStudentsPage() {
           <div className="grid grid-cols-[1.15fr_1fr] gap-3">
             <div className="relative aspect-[3/4] overflow-hidden rounded-3xl border border-pioneer-border shadow-md">
               <Image
-                src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80"
+                src="/images/International Students 01.jpg"
                 alt="International students studying together in an open campus space"
                 fill
                 priority
@@ -118,7 +118,7 @@ export default function InternationalStudentsPage() {
             </div>
             <div className="relative aspect-[3/4] overflow-hidden rounded-3xl border border-pioneer-border shadow-md">
               <Image
-                src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1600&q=80"
+                src="/images/International Students 02.jpg"
                 alt="A classroom discussion with a whiteboard and sticky notes"
                 fill
                 priority
