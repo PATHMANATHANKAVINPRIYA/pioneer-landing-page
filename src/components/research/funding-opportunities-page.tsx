@@ -36,7 +36,7 @@ export default function FundingOpportunitiesPage() {
 
           <div className="relative mt-8 aspect-[16/8] overflow-hidden rounded-3xl border border-pioneer-border shadow-md sm:aspect-[2.8/1]">
             <Image
-              src="/images/accreditation-library.png"
+              src="/images/funding-opportunities-hero.jpg"
               alt="Researchers collaborating around a table with laptops"
               fill
               priority
