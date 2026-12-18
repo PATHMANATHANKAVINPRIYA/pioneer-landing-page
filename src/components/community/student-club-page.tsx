@@ -69,7 +69,7 @@ export default function StudentClubPage() {
     <main id="main-content">
       <section className="pioneer-hero home-hero" aria-labelledby="student-club-heading">
         <Image
-          src="/images/student-club-hero.jpg"
+          src="/images/Students_interacting_on_universi…_3a438bcb_2K.jpg"
           alt="Students enjoying time together on campus"
           fill
           priority

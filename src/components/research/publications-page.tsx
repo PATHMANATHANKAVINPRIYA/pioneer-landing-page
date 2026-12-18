@@ -25,7 +25,7 @@ export default function PublicationsPage() {
       >
         <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2 lg:gap-12">
           <div>
-            <p className="m-0 mb-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-medium text-pioneer-heading">
+            <p className="m-0 mb-4 inline-flex items-center home-kicker  gap-1.5 px-3 py-1 text-xs font-medium text-pioneer-heading">
               <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
               Research &amp; Innovation
             </p>
@@ -46,7 +46,7 @@ export default function PublicationsPage() {
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/20 shadow-lg">
             <Image
-              src="/images/accreditation-library.png"
+              src="/images/publications-hero.jpg"
               alt="Researchers reviewing papers and data around a table"
               fill
               priority
