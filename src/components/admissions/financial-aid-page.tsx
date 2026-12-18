@@ -45,7 +45,7 @@ export default function FinancialAidPage() {
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/20 shadow-lg">
             <Image
-              src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=80"
+              src="/images/Financial Aid & Scholarships.jpg"
               alt="Students collaborating around a table in a bright campus space"
               fill
               priority

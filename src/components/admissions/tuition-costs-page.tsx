@@ -81,7 +81,7 @@ export default function TuitionCostsPage() {
           <div className="flex flex-col gap-3">
             <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-pioneer-border shadow-md">
               <Image
-                src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=80"
+                src="/images/Tuition & Costs.jpg"
                 alt="Students studying together in a bright, open campus space"
                 fill
                 priority

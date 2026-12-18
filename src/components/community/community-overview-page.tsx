@@ -32,18 +32,12 @@ const stats = [
   { value: "1,200+", label: "Annual Events" },
 ];
 
-const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80";
-const BUSINESS_IMAGE =
-  "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80";
-const COMPUTING_IMAGE =
-  "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80";
-const EDUCATION_IMAGE =
-  "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=80";
-const LANGUAGES_IMAGE =
-  "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1200&q=80";
-const SCIENCE_IMAGE =
-  "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=80";
+const HERO_IMAGE = "/images/Find Your Community.jpg";
+const BUSINESS_IMAGE = "/images/Business & Entrepreneurship Club.jpg";
+const COMPUTING_IMAGE = "/images/Computing & Cyber Club.jpg";
+const EDUCATION_IMAGE = "/images/Education & Leadership Club.jpg";
+const LANGUAGES_IMAGE = "/images/Languages & Communication Club.jpg";
+const SCIENCE_IMAGE = "/images/International Students 01.jpg";
 
 const people: Array<{ name: string; id: string }> = [
   { name: "Mohammad Rauf", id: "KAN/FB-MASTERS/0001/25.1" },
