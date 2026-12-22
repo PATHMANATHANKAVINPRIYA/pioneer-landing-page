@@ -64,8 +64,8 @@ export default function ResearchCentersPage() {
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-pioneer-border shadow-md">
             <Image
-              src="/images/accreditation-library.png"
-              alt="Researchers collaborating around a table with laptops"
+              src="/images/research/research-centers.jpg"
+              alt="Pioneer research centers and collaborative innovation spaces"
               fill
               priority
               sizes="(min-width: 1024px) 560px, 100vw"

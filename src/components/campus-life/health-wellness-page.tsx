@@ -55,8 +55,8 @@ function WellnessHero() {
       <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[1fr_1.2fr] lg:gap-12">
         <div className="home-reveal group relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-lg">
           <Image
-            src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1600&q=80"
-            alt="Two students talking in a quiet courtyard lounge surrounded by plants"
+            src="/images/campus-life/health-wellness.jpg"
+            alt="Students in a calm campus space focused on health and wellbeing"
             fill
             priority
             sizes="(min-width: 768px) 45vw, 100vw"
