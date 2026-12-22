@@ -61,8 +61,8 @@ export default function InnovationHubPage() {
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-pioneer-border shadow-md">
             <Image
-              src="/images/pioneer-learning-hero.png"
-              alt="Students and faculty collaborating at the Innovation Hub"
+              src="/images/research/innovation-hub.jpg"
+              alt="Students and faculty collaborating at the Pioneer Innovation Hub"
               fill
               priority
               sizes="(min-width: 1024px) 560px, 100vw"

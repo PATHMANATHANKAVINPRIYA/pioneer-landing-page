@@ -112,8 +112,8 @@ function HousingHero() {
         </div>
         <div className="home-reveal home-reveal-delay-2 group relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-lg">
           <Image
-            src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=1600&q=80"
-            alt="Students studying and relaxing together in a bright shared living space with large windows"
+            src="/images/campus-life/housing-residence.jpg"
+            alt="Comfortable student housing and residence spaces at Pioneer"
             fill
             priority
             sizes="(min-width: 768px) 50vw, 100vw"

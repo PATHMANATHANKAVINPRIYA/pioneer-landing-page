@@ -73,8 +73,8 @@ function OrganizationsHero() {
         </div>
         <div className="home-reveal home-reveal-delay-2 group relative aspect-[16/10] w-full overflow-hidden rounded-2xl">
           <Image
-            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80"
-            alt="Students collaborating around a table with a whiteboard in a student hub"
+            src="/images/campus-life/student-organizations.jpg"
+            alt="Students collaborating and taking part in campus organizations at Pioneer"
             fill
             priority
             sizes="(min-width: 768px) 55vw, 100vw"

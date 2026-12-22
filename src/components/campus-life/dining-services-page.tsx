@@ -69,8 +69,8 @@ function DiningHero() {
 
         <div className="home-reveal home-reveal-delay-2 group relative mt-10 aspect-[16/7] w-full overflow-hidden rounded-3xl shadow-lg sm:mt-12">
           <Image
-            src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1600&q=80"
-            alt="Students eating and talking at wooden tables in a bright campus cafe with large windows overlooking greenery"
+            src="/images/campus-life/dining-services.jpg"
+            alt="Students enjoying food and conversation in Pioneer campus dining spaces"
             fill
             priority
             sizes="(min-width: 1280px) 1200px, 100vw"

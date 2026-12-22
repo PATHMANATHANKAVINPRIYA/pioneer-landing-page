@@ -88,8 +88,8 @@ function AthleticsHero() {
         </div>
         <div className="home-reveal home-reveal-delay-2 relative aspect-[16/10] w-full overflow-hidden rounded-2xl">
           <Image
-            src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1600&q=80"
-            alt="Students playing badminton and basketball on an outdoor sports court beside the campus sports complex"
+            src="/images/campus-life/athletics.jpg"
+            alt="Students participating in athletics and campus sports activities at Pioneer"
             fill
             priority
             sizes="(min-width: 1024px) 55vw, 100vw"

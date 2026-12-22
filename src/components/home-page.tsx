@@ -311,8 +311,8 @@ function About() {
         <div className="relative">
           <div className="overflow-hidden rounded-3xl border border-pioneer-border shadow-xl shadow-brand-navy/10">
             <Image
-              src="/images/vision-mentoring.png"
-              alt="A lecturer mentoring students at Pioneer International Campus"
+              src="/images/education-next-step.jpg"
+              alt="Students learning together at Pioneer International Campus"
               width={1408}
               height={768}
               sizes="(min-width: 1024px) 50vw, 100vw"
